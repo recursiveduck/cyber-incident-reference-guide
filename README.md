@@ -71,7 +71,7 @@ A working professional reference of notable cyber incidents for study, compariso
 | 39 | [Hot Topic Credential-Stuffing Breach](#39-hot-topic-credential-stuffing-breach) | 2024 | Credential stuffing | Large-scale account-data exposure |
 | 40 | [Casio Legacy and Ransomware Incidents](#40-casio-legacy-and-ransomware-incidents) | 2023–2024 | Misconfiguration / Ransomware | Repeated data and operational compromise |
 | 41 | [Fortitude Master-Copy Theft at Netflix](#41-fortitude-master-copy-theft-at-netflix) | 2026 | Physical theft / Removable-media exposure | Loss of control over unreleased intellectual property |
-| 42 | [Minnesota Community Water-System Cyberattacks](#42-minnesota-community-water-system-cyberattacks) | 2026 | OT / Critical-infrastructure disruption | Disruption of municipal water-system controls |
+| 42 | [U.S. Water-System Cyberattack Campaign](#42-us-water-system-cyberattack-campaign) | 2026 | OT / Critical-infrastructure disruption | Multi-state disruption of municipal water-system controls |
 
 ---
 
@@ -1750,22 +1750,24 @@ A working professional reference of notable cyber incidents for study, compariso
 
 ## 41. Fortitude Master-Copy Theft at Netflix
 
-- **Date / Period:** June 2026 theft; lawsuit filed July 29, 2026
-- **Target / Sector:** Netflix offices and the producers of *Fortitude*; media, entertainment, and intellectual property
-- **Vector and Vulnerability:** The producers allege that an unencrypted hard drive containing a master-quality copy of the unreleased film was hand-delivered to Netflix for acquisition review and was later stolen with other drives from office desks. This was primarily a physical-security and removable-media handling incident rather than a network intrusion.
-- **Attribution:** The thief or thieves have not been publicly identified. The underlying civil dispute remains unresolved. Netflix disputes that it bears the risk of loss and says the film was delivered without proper industry-standard safeguards.
+- **Date / Period:** June 2026 theft; lawsuit filed July 29, 2026; public reporting July–August 2026
+- **Target / Sector:** Netflix offices and the producers of *Fortitude*; media, entertainment, intellectual property, and third-party information custody
+- **Vector and Vulnerability:** According to the producers’ civil complaint, an unencrypted master-quality copy of the unreleased film was hand-delivered to Netflix for acquisition review. Netflix later informed the filmmakers that multiple drives had been stolen from desks at its Hollywood facility, including the drive containing *Fortitude*. This was primarily a physical-security, removable-media, and information-custody incident rather than a network intrusion.
+- **Attribution:** The thief or thieves have not been publicly identified. The civil dispute remains unresolved. Netflix disputes that it bears the risk of loss and states that the film was delivered without proper industry-standard safeguards.  
+  Confidence: **confirmed theft and loss of the drive; disputed civil responsibility and damages**
 - **Tools / Tactics Used:**
   - Physical theft of portable storage
   - Unauthorized possession of unencrypted media
-  - Potential piracy or unauthorized distribution risk
-  - Exploitation of weak chain-of-custody and storage practices
-- **Interesting Takeaway / Distinctive Feature:** The stolen hardware was comparatively inexpensive, but the information stored on it represented a film reportedly produced for more than $45 million. The incident shows that the value of an information asset is independent of the value of its storage device.
+  - Loss of control over unreleased intellectual property
+  - Potential piracy or unauthorized-distribution exposure
+  - Exploitation of weak physical storage or chain-of-custody practices
+- **Interesting Takeaway / Distinctive Feature:** The storage device itself was inexpensive compared with the information it contained. The producers say more than $45 million had been invested in the film, yet control of a master-quality copy depended on the physical custody of a portable drive. The incident is a useful reminder that information value and hardware value are entirely different things.
 - **Human Factors:**
-  - A master copy was transported on portable media
-  - The delivered copy was reportedly unencrypted
-  - High-value media was allegedly stored on or near ordinary office desks
-  - Responsibility for custody and security was disputed between the content owner and prospective distributor
-  - Business convenience appears to have displaced formal chain-of-custody controls
+  - A master copy was transferred on portable physical media
+  - The copy was reportedly unencrypted
+  - High-value third-party media was reportedly kept on or near ordinary office desks
+  - Responsibility for custody and security was not understood the same way by the content owner and prospective distributor
+  - Business convenience appears to have displaced stronger chain-of-custody controls
 - **Security Principle Reinforced:**
   - Encryption at rest
   - Removable-media governance
@@ -1774,72 +1776,492 @@ A working professional reference of notable cyber incidents for study, compariso
   - Data loss prevention
   - Third-party information-sharing agreements
   - Digital watermarking and forensic tracing
+  - Clear custody and risk-transfer terms
 - **Primary Failure Mode:** Physical-security, media-handling, and third-party governance failure
-- **Estimated Loss / Impact:** The producers seek at least **$105 million** in damages and allege that the risk of piracy damaged the film’s commercial and distribution value. No public evidence establishes that the film has been leaked, that the claimed value has actually been lost, or that the lawsuit’s allegations have been proven.
+- **Estimated Loss / Impact:** The producers seek at least **$105 million** in damages and argue that the theft impaired the film’s commercial value because of the continuing risk of piracy. No public evidence establishes that the film has actually leaked, that the claimed commercial loss has occurred, or that Netflix is legally responsible for the alleged damages.
 - **Lessons Learned:**
   1. A digital asset does not stop being a cybersecurity responsibility when it is placed on physical media.
   2. Master-quality intellectual property should be encrypted, uniquely watermarked, inventoried, and transferred through a documented chain of custody.
   3. Receiving organizations need secure intake, storage, return, and destruction procedures for third-party media.
-  4. Contracts should clearly allocate custody, security obligations, incident reporting, insurance, and risk of loss before sensitive material is transferred.
-  5. Incident impact may arise from loss of confidentiality and control even when backup copies remain available.
+  4. Contracts or transfer agreements should explicitly allocate custody, security obligations, incident reporting, insurance, and risk of loss before sensitive material changes hands.
+  5. Confidentiality loss can create serious business impact even when availability and backup copies are unaffected.
+  6. Security controls should be based on the value of the information, not the replacement cost of the storage device.
 - **Control Mapping:**
   - **NIST CSF:** GV.SC, ID.AM, PR.AA, PR.DS, PR.PS, DE.CM, RS.CO
   - **CIS Controls:** 1, 3, 5, 6, 8, 10, 15
-  - **Cybersecurity Concepts:** Encryption at rest, removable media, chain of custody, intellectual-property protection, third-party risk, data loss prevention
+  - **Cybersecurity Concepts:** Encryption at rest, removable media, chain of custody, intellectual-property protection, third-party risk, data loss prevention, information classification
 - **Sources:**
-  - **Primary / Legal Context:** Civil complaint filed by the producers should be added when a stable court-record link becomes available.
+  - **Primary / Legal Context:** Civil complaint filed by the producers; allegations remain subject to litigation.
   - **Additional Context:** [Reuters — Producer sues Netflix for $105 million over missing Nicolas Cage movie](https://www.reuters.com/legal/litigation/producer-sues-netflix-105-million-over-missing-nicolas-cage-movie-2026-07-30/)
   - **Additional Context:** [The Guardian — Netflix sued for $105m over stolen Nicolas Cage war thriller](https://www.theguardian.com/film/2026/jul/30/netflix-sued-nicolas-cage-war-thriller)
 
 ---
 
-## 42. Minnesota Community Water-System Cyberattacks
+## 42. U.S. Water-System Cyberattack Campaign
 
-- **Date / Period:** July 26–27, 2026
-- **Target / Sector:** More than 30 community water systems in Minnesota; municipal water and wastewater critical infrastructure
-- **Vector and Vulnerability:** Public reporting indicates that attackers targeted technology used to remotely monitor or control water-system equipment. Detailed initial-access methods and affected product information had not been fully disclosed as of August 3, 2026. Internet exposure, remote-access weaknesses, shared technology, credentials, or common configurations remain important investigative questions rather than established facts for every victim.
-- **Attribution:** The FBI, Minnesota authorities, and federal agencies were investigating. Iranian involvement was publicly suspected, but no conclusive attribution had been announced. Reporting also noted the possibility of actors using Iranian identities as a false flag.
+- **Date / Period:** Late July–August 2026; broader Iranian-affiliated OT threat activity had been the subject of a federal warning in April 2026
+- **Target / Sector:** Drinking-water and wastewater utilities across the United States, particularly smaller municipal systems and internet-connected operational technology
+- **Vector and Vulnerability:** Federal authorities reported malicious remote access to internet-exposed industrial control and operational-technology devices, particularly programmable logic controllers (PLCs) and related remote-monitoring equipment. Authorities warned that undocumented cellular modems, vendor connections, exposed controllers, weak credential practices, and internet-accessible OT can create attack paths. The precise initial-access method has not been publicly established for every affected utility.
+- **Attribution:** Federal investigators are examining whether Iran-backed or Iran-affiliated actors are responsible. As of August 2026, the campaign had **not been formally attributed**, and investigators were also considering whether an actor could have attempted to appear Iran-based. The tactics resemble earlier Iranian-linked activity against exposed water-system controllers, but similarity does not establish attribution.  
+  Confidence: **ongoing investigation / suspected Iranian affiliation / not formally attributed**
 - **Tools / Tactics Used:**
-  - Coordinated targeting of multiple municipal systems
-  - Interference with remote monitoring or control technology
-  - Password and configuration changes reported across the broader campaign
-  - Disruption of automated operating controls
-  - Possible targeting of internet-accessible operational technology
-- **Interesting Takeaway / Distinctive Feature:** A campaign using relatively accessible remote-control pathways reportedly reached dozens of small public utilities in roughly 48 hours. The physical consequences were limited partly because stored water, local personnel, resets, and manual intervention provided resilience.
+  - Remote access to internet-connected PLCs and OT devices
+  - Loss or alteration of monitoring and control functionality
+  - Interference with pumps, valves, pressure control, telemetry, or communications
+  - Configuration and credential changes reported in the broader threat activity
+  - Targeting of public-facing or remotely reachable operational technology
+  - Possible use of cellular or vendor-installed remote-access pathways
+- **Interesting Takeaway / Distinctive Feature:** What first appeared to be a Minnesota cluster developed into a broader national campaign. Federal authorities initially reported affected systems in at least seven states; by August 6, reporting indicated incidents in **at least 12 states**. The campaign demonstrates that geographically separate municipal utilities can share the same systemic weakness: relatively small, remotely managed OT environments connected to public networks for operational convenience.
 - **Human Factors:**
-  - Small utilities often operate with limited cybersecurity staffing and budgets
-  - Operational convenience can encourage direct or weakly protected remote access
-  - Legacy equipment may remain in service because replacement is costly and disruptive
-  - Communities may depend on vendors or shared technology without full visibility into exposure
-  - Manual operating knowledge can erode when automation works reliably for long periods
+  - Small utilities often have limited cybersecurity staffing, budgets, and specialized OT expertise
+  - Remote connectivity is operationally useful and may be installed by vendors or integrators without complete asset documentation
+  - Legacy equipment can remain in service for years because replacement is expensive and disruptive
+  - Default, weak, shared, or long-lived credentials can persist in operational environments
+  - Automation can reduce routine use of manual procedures, making retained operator knowledge especially important during an incident
+  - Local personnel may be the first to recognize abnormal physical behavior before automated alerts fire
 - **Security Principle Reinforced:**
   - IT/OT segmentation
-  - Secure remote access and MFA
   - Removal of unnecessary internet exposure
-  - OT asset inventory
-  - Configuration and credential management
+  - Secure remote access and MFA
+  - OT asset and external-connection inventory
+  - Strong credential and configuration management
+  - Vendor and integrator access governance
   - Manual fallback capability
-  - Incident coordination and information sharing
+  - Out-of-band communications
+  - Incident reporting and cross-jurisdiction information sharing
   - Critical-infrastructure resilience
-- **Primary Failure Mode:** OT exposure and remote-access governance failure, with investigation still ongoing
-- **Estimated Loss / Impact:** More than 30 systems were targeted. Braham’s well and water-treatment operating controls were briefly shut down, leaving the city reliant on water stored in its tower until operations were restored. Some communities requested temporary water conservation. Authorities reported no confirmed contamination or major sustained public-health consequence.
+- **Primary Failure Mode:** OT exposure, remote-access governance, and asset-visibility failure
+- **Estimated Loss / Impact:** By August 6, 2026, cyber incidents had been reported in **at least 12 states**. More than 30 Minnesota community water systems were affected. Some utilities lost remote monitoring or control capability and shifted to manual operation. In Braham, Minnesota, operators restored the affected system from backup and restarted the plant in roughly 90 minutes. Plymouth temporarily disconnected compromised PLCs at water towers and sewer lift stations and operated manually. In Clayton County, Georgia, unauthorized cyber activity was associated with a temporary water-pressure drop and a precautionary boil-water advisory. Officials reported no confirmed compromise of drinking-water safety.
 - **Lessons Learned:**
-  1. A compromise does not need to contaminate water to create a serious public-safety and continuity risk.
-  2. Internet-accessible PLCs, HMIs, telemetry systems, and vendor remote-access paths require explicit justification and strong protection.
-  3. Utilities should maintain tested manual controls, local operating knowledge, stored-water contingencies, and out-of-band communications.
-  4. Common vendors, configurations, and remote-management platforms can create correlated risk across otherwise separate municipalities.
-  5. OT response plans must prioritize safe physical operation, not merely restoration of network connectivity.
-  6. Attribution should remain provisional until technical and government evidence supports a stronger conclusion.
+  1. Internet-connected OT should be treated as externally exposed critical infrastructure, not merely specialized equipment.
+  2. Publicly reachable PLCs, HMIs, telemetry systems, cellular modems, and vendor remote-access paths require explicit business justification, inventory, authentication, logging, and periodic review.
+  3. A cyberattack does not need to contaminate water to create a public-safety event; loss of monitoring, pressure, pumping, or operator control can be sufficient.
+  4. Manual controls, local operating knowledge, stored-water capacity, tested backups, and out-of-band communications are cybersecurity controls because they preserve safe physical operations when automation fails.
+  5. Common equipment, vendors, configurations, and remote-management practices can create correlated risk across otherwise unrelated municipalities.
+  6. OT incident response must prioritize safe physical operation before restoration of normal connectivity.
+  7. Asset inventories must include connections installed by vendors and integrators, including cellular modems that may not appear in ordinary enterprise network scans.
+  8. Attribution should remain explicitly provisional until technical and government evidence supports a stronger conclusion.
 - **Control Mapping:**
   - **NIST CSF:** GV.SC, ID.AM, ID.RA, PR.AA, PR.IR, PR.PS, DE.CM, RS.MI, RC.RP
   - **CIS Controls:** 1, 4, 5, 6, 8, 12, 13, 15, 17
-  - **Cybersecurity Concepts:** Operational technology, SCADA/ICS security, critical infrastructure, remote access, segmentation, manual fallback, resilience, false-flag attribution
+  - **Cybersecurity Concepts:** Operational technology, SCADA/ICS security, critical infrastructure, PLC security, remote access, segmentation, asset inventory, manual fallback, resilience, third-party access, attribution confidence
 - **Sources:**
-  - **Official / Primary:** Add Minnesota IT Services, CISA, FBI, or WaterISAC advisories when stable public incident notices become available.
-  - **Additional Context:** [Reuters — Minnesota IT officials disclose coordinated cyberattack on more than 30 local water systems](https://www.reuters.com/legal/litigation/minnesota-it-officials-disclose-coordinated-cyberattack-more-than-30-local-water-2026-07-28/)
-  - **Additional Context:** [Associated Press — Cyberattacks on Minnesota water systems investigated](https://apnews.com/article/5bb1dcbaab8e3231889700c38a21e8ea)
-  - **Additional Context:** [Reuters — U.S. cyber defense agency warns hackers are increasingly targeting water systems](https://www.reuters.com/world/us-cyber-defense-agency-warns-increased-hacker-targeting-water-utilities-2026-07-30/)
+  - **Official / Primary:** [EPA — EPA, FBI, CISA, NSA Joint Cybersecurity Advisory Regarding Iranian-Affiliated Cyber Attacks, April 7, 2026](https://www.epa.gov/newsreleases/epa-fbi-cisa-nsa-issue-joint-cybersecurity-advisory-water-system-regarding-iranian)
+  - **Official / Primary:** [CISA — Water and Wastewater Systems Sector cybersecurity resources](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-systems-sector)
+  - **Additional Context:** [CBS News — U.S. investigating if Iran was behind cyberattack on water systems in 7 states](https://www.cbsnews.com/news/us-investigating-iran-cyberattack-minnesota-water-systems/)
+  - **Additional Context:** [CBS News — At least 12 states report cyberattacks on water systems possibly linked to Iran-backed hackers](https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/)
+  - **Additional Context:** [Reuters — Trump says Iran not to blame for Minnesota cyberattack](https://www.reuters.com/world/us/trump-says-iran-not-blame-minnesota-cyber-attack-2026-07-31/)
 
+---
+
+## AI Research Prompt Template — Cyber Incident Reference
+
+Use the following prompt with an AI research tool to identify, verify, and prepare candidate incidents for inclusion in this reference.
+
+---
+
+### Prompt
+
+Research notable cybersecurity incidents suitable for inclusion in a professional **Cyber Incident Reference Guide**.
+
+The purpose of the guide is not merely to collect famous breaches. Select incidents that provide useful lessons in cybersecurity operations, architecture, governance, resilience, incident response, human decision-making, threat behavior, or control effectiveness.
+
+### Research Standards
+
+Use current web research.
+
+Prioritize sources in this order:
+
+1. Government agencies, regulators, court records, official victim disclosures, SEC filings, and other primary records.
+2. Original technical research from recognized cybersecurity organizations.
+3. Reputable journalism for context, chronology, and developments not available in primary sources.
+4. Books, documentaries, podcasts, videos, blogs, and social media only as leads or supplementary context.
+
+Do not treat a secondary retelling, YouTube video, criminal claim, anonymous post, or vendor marketing statement as established fact without independent verification.
+
+When reliable sources disagree, preserve the disagreement.
+
+Clearly distinguish among:
+
+* Confirmed facts
+* Government or industry attribution
+* Criminal claims
+* Allegations in litigation
+* Researcher assessments
+* Reasonable inference
+* Unknown or disputed facts
+
+Do not exaggerate technical sophistication, consequences, attribution, or victim impact.
+
+Avoid sensational language such as “unstoppable,” “undetectable,” “military-grade,” “never stood a chance,” or similar claims unless quoting and critically evaluating a source.
+
+Do not assume that malware sophistication was the most important element. Look equally for weaknesses in:
+
+* Identity and access management
+* Network architecture
+* Remote access
+* Patch and vulnerability management
+* Configuration management
+* Third-party relationships
+* Supply chains
+* Business processes
+* Human decision-making
+* Help-desk procedures
+* Monitoring and detection
+* Incident escalation
+* Recovery planning
+* Operational resilience
+* Physical security
+* Data handling
+* Governance
+* Asset inventory
+* Legacy systems
+* Vendor management
+* Documentation
+* Training
+* Organizational incentives
+
+### Candidate Selection
+
+Prefer incidents that demonstrate at least one distinctive or broadly useful cybersecurity lesson.
+
+Examples include:
+
+* A simple weakness producing disproportionate consequences
+* Abuse of legitimate administrative tools
+* Failure of a trusted relationship
+* Supply-chain compromise
+* Identity or authentication failure
+* Successful or failed network segmentation
+* Delayed detection
+* Failure to act on alerts
+* Poor asset visibility
+* Human decisions that materially changed the outcome
+* Operational technology or critical-infrastructure effects
+* Effective manual fallback or resilience measures
+* Novel attacker tradecraft
+* Unusual recovery problems
+* Long-term evolution of a malware or criminal ecosystem
+* A case where accepted assumptions proved wrong
+* An incident that demonstrates why a particular security control matters
+
+Do not select incidents merely because they received extensive media attention.
+
+### For Each Candidate Incident
+
+Provide the following fields.
+
+#### Event Name
+
+Use a concise professional title.
+
+#### Date / Period
+
+Identify the principal operational, discovery, disclosure, or response period.
+
+#### Target / Sector
+
+Identify affected organizations, systems, industries, or critical-infrastructure sectors.
+
+#### Vector and Vulnerability
+
+Explain the initial-access method and the technical, procedural, organizational, or human weakness that enabled it.
+
+If the initial-access method is unknown, say so.
+
+Do not infer a vulnerability simply because it would be plausible.
+
+#### Attribution
+
+Identify the publicly reported actor and explain the basis for attribution.
+
+Assign one of the following confidence descriptions:
+
+* **Confirmed**
+* **High**
+* **Moderate**
+* **Low**
+* **Disputed**
+* **Unknown**
+
+Do not convert suspicion into attribution.
+
+#### Tools / Tactics Used
+
+Identify relevant malware, exploits, legitimate tools, protocols, administrative utilities, persistence mechanisms, credential techniques, lateral-movement methods, command-and-control techniques, or operational procedures.
+
+Where useful, distinguish between:
+
+* Initial access
+* Execution
+* Persistence
+* Privilege escalation
+* Credential access
+* Discovery
+* Lateral movement
+* Command and control
+* Exfiltration
+* Impact
+
+MITRE ATT&CK terminology may be used where appropriate, but do not force every incident into ATT&CK language.
+
+#### Interesting Takeaway / Distinctive Feature
+
+Explain what makes the incident particularly useful as a professional reference.
+
+Focus on the deeper lesson rather than the dramatic headline.
+
+Ask:
+
+**What happened here that a cybersecurity practitioner should remember five years from now?**
+
+#### Human Factors
+
+Identify human or organizational conditions that contributed to the incident or affected its outcome.
+
+Examples:
+
+* Default credentials
+* Password reuse
+* Ignored alerts
+* Failure to patch
+* Excessive permissions
+* Weak help-desk verification
+* Poor change control
+* Informal workarounds
+* Operational convenience
+* Inadequate staffing
+* Lack of training
+* Poor documentation
+* Failure to define responsibility
+* Vendor dependence
+* Management decisions
+* Failure to test recovery
+* Excessive trust in familiar systems or tools
+
+Do not force a human-error explanation when none exists.
+
+If exploitation required no user action, say so.
+
+#### Security Principle Reinforced
+
+Identify the cybersecurity practices whose importance the incident demonstrates.
+
+Examples include:
+
+* Least privilege
+* MFA
+* Phishing-resistant authentication
+* Network segmentation
+* IT/OT separation
+* Zero trust
+* Patch management
+* Secure configuration
+* Privileged access management
+* Asset inventory
+* Attack-surface management
+* Secure software development
+* Software supply-chain security
+* Logging and monitoring
+* Incident response
+* Business continuity
+* Offline backups
+* Manual fallback
+* Data minimization
+* Encryption
+* Chain of custody
+* Vendor risk management
+* Defense in depth
+* Threat hunting
+
+#### Primary Failure Mode
+
+Choose the principal category or categories most responsible for the incident:
+
+* Technical
+* Configuration
+* Vulnerability management
+* Identity
+* Human decision
+* Process
+* Governance
+* Detection
+* Incident response
+* Recovery
+* Resilience
+* Third party
+* Supply chain
+* Physical security
+* Asset visibility
+* Legacy systems
+
+Briefly explain the choice.
+
+#### Estimated Loss / Impact
+
+Report measurable consequences where reliable information exists.
+
+Possible measures include:
+
+* Financial losses
+* Systems affected
+* People affected
+* Records exposed
+* Operational downtime
+* Physical consequences
+* Service disruption
+* Recovery costs
+* Legal or regulatory consequences
+* Strategic or intelligence impact
+
+Clearly label estimates.
+
+Do not combine incompatible figures from different sources into a false total.
+
+#### Lessons Learned
+
+Provide 3–8 specific, actionable lessons.
+
+Avoid generic advice such as “organizations should take cybersecurity seriously.”
+
+Each lesson should connect directly to facts demonstrated by the incident.
+
+#### Control Mapping
+
+Map the incident to relevant control frameworks.
+
+##### NIST Cybersecurity Framework 2.0
+
+Identify applicable functions, categories, or subcategories where reasonably supported:
+
+* **Govern**
+* **Identify**
+* **Protect**
+* **Detect**
+* **Respond**
+* **Recover**
+
+Use specific NIST CSF 2.0 identifiers when confident.
+
+Do not invent identifiers.
+
+##### CIS Critical Security Controls v8
+
+Identify the most relevant CIS Controls.
+
+Prefer a small number of meaningful mappings over listing every remotely applicable control.
+
+##### Cybersecurity Concepts
+
+Identify broader concepts demonstrated by the incident, such as:
+
+* Defense in depth
+* Zero trust
+* Least privilege
+* Shared responsibility
+* Supply-chain risk
+* Living off the land
+* Credential stuffing
+* Social engineering
+* Attack surface
+* Data classification
+* Resilience
+* Operational technology
+* Secure SDLC
+* Threat intelligence
+* Incident command
+* Digital forensics
+* Business continuity
+* Authentication
+* Authorization
+* Segmentation
+* Persistence
+* Lateral movement
+* Detection engineering
+
+### Sources
+
+For every incident provide:
+
+* **Official / Primary**
+* **Technical Analysis**
+* **Additional Context**
+
+Prefer direct links to the specific advisory, filing, report, court record, or research article rather than an organization’s general homepage.
+
+If no strong primary source exists, say so.
+
+### Quality-Control Review
+
+Before recommending an incident for inclusion, perform a final check:
+
+1. Are the dates accurate?
+2. Is the initial-access method actually known?
+3. Is attribution described at the correct confidence level?
+4. Have criminal or activist claims been independently verified?
+5. Are victim counts and financial losses supported?
+6. Are allegations clearly separated from established facts?
+7. Are technical descriptions accurate without unnecessary sensationalism?
+8. Does the incident provide a distinctive cybersecurity lesson?
+9. Do the NIST CSF and CIS mappings actually relate to the failure or successful control?
+10. Are human factors identified without automatically blaming users?
+11. Did any resilience, recovery, segmentation, or manual fallback controls work successfully?
+12. Is there an important disagreement among reliable sources that should be preserved?
+
+### Output Format
+
+First produce a **Candidate Incident Table** with:
+
+| Event | Year | Type | Primary Impact | Distinctive Lesson | Recommendation |
+| ----- | ---: | ---- | -------------- | ------------------ | -------------- |
+
+Use these recommendation levels:
+
+* **Strong Include**
+* **Include**
+* **Possible Include**
+* **Do Not Include**
+
+Then prepare full reference entries only for incidents rated **Strong Include** or **Include**, using the structure below:
+
+```markdown
+## Event Name
+
+- **Date / Period:**
+- **Target / Sector:**
+- **Vector and Vulnerability:**
+- **Attribution:**  
+  Confidence: **confirmed / high / moderate / low / disputed / unknown**
+- **Tools / Tactics Used:**
+  -
+- **Interesting Takeaway / Distinctive Feature:**
+- **Human Factors:**
+  -
+- **Security Principle Reinforced:**
+  -
+- **Primary Failure Mode:**
+- **Estimated Loss / Impact:**
+- **Lessons Learned:**
+  1.
+- **Control Mapping:**
+  - **NIST CSF:**
+  - **CIS Controls:**
+  - **Cybersecurity Concepts:**
+- **Sources:**
+  - **Official / Primary:**
+  - **Technical Analysis:**
+  - **Additional Context:**
+```
+
+### Final Standard
+
+The resulting entry should be suitable for a long-term professional cybersecurity reference.
+
+The goal is not to tell the most dramatic version of the story.
+
+The goal is to produce the **most defensible, useful, technically accurate version of the incident and explain what it teaches**.
+
+---
 
 ## Blank Entry Template
 
@@ -1874,3 +2296,4 @@ Copy this section when adding a new incident.
   - **Additional Context:**
 ```
 
+Updated: August 8, 2026
