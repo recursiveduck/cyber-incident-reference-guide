@@ -1,12 +1,22 @@
 # Cyber Incident Reference Guide
 
+[Incident index](#incident-index) | [Entry template](#blank-entry-template) | [Research prompt](#ai-research-prompt-template--cyber-incident-reference) | [Methods and lessons](#study-notes-methods-and-organizational-lessons) | [Updating this guide](#updating-this-guide)
+
+**Related repositories:** [Malware guide](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide) | [Reference Links](https://github.com/recursiveduck/Reference_Links)
+
+This is an independently maintained study and research guide. The malware guide explains relevant tools and families; Reference Links is a separate bookmark directory. Entries can be added here without adding anything to either companion repository.
+
 A working professional reference of notable cyber incidents for study, comparison, defensive analysis, and control validation.
 
 > **Use note:** Cyber incidents are often reconstructed from incomplete evidence. Attribution, initial-access details, victim counts, and loss estimates may change as investigations mature. Treat disputed claims and estimated losses accordingly.
 
 > **Source standard:** Primary: official advisories, court records, regulatory filings, victim disclosures, and original technical research. Secondary: Documentaries, books, and journalism for context.
 
+> **Reading the analysis:** Defensive lessons, failure-mode labels, and framework mappings are study interpretations, not findings issued by NIST, CIS, or the affected organization. A possible capability or plausible weakness is not proof that it was used in a particular incident. Dates such as “present” refer to the entry's source period; the maintenance date does not mean every campaign or source has been re-investigated.
+
 ## Field Guide
+
+> **Framework key:** NIST mappings use CSF 2.0 category identifiers; CIS numbers identify v8 Controls, not individual safeguards. Legacy `ID.BE` references were moved to `GV.OC`, and `RC.IM` to `ID.IM`. See [NIST's transition reference](https://www.nist.gov/document/nist-csf-20-core-withdrawn-csf-11-elements). Mappings are selective study aids.
 
 | Field | Purpose |
 |---|---|
@@ -28,50 +38,64 @@ A working professional reference of notable cyber incidents for study, compariso
 
 ## Incident Index
 
+Listed by the first year shown. Entry numbers remain stable so new cases can be appended without renumbering existing entries or changing their links. Campaigns, multi-year entries, and the MGM/Caesars comparison remain distinct from individual incidents.
+
 | # | Event | Year | Type | Primary Impact |
 |---:|---|---:|---|---|
 | 1 | [Morris Worm](#1-morris-worm) | 1988 | Internet worm | Early large-scale internet disruption |
+| 48 | [MafiaBoy DDoS](#48-mafiaboy-distributed-denial-of-service-attacks) | 2000 | DDoS | Major website outages |
+| 49 | [ILOVEYOU Outbreak](#49-iloveyou--loveletter-worm-outbreak) | 2000 | Email worm | Mail disruption and file damage |
+| 47 | [Operation Shady RAT](#47-operation-shady-rat) | 2006–2011 | Persistent espionage | Long-term unauthorized access |
 | 2 | [Estonia DDoS Attacks](#2-estonia-ddos-attacks) | 2007 | DDoS / Hybrid conflict | National digital-service disruption |
 | 3 | [Stuxnet](#3-stuxnet) | 2007–2010 | ICS sabotage | Physical degradation of industrial equipment |
+| 21 | [Operation Aurora](#21-operation-aurora) | 2009–2010 | Corporate espionage | Source-code and account compromise |
+| 22 | [RSA SecurID Breach](#22-rsa-securid-breach) | 2011 | Security-vendor compromise | Authentication supply-chain risk |
+| 23 | [DigiNotar Compromise](#23-diginotar-certificate-authority-compromise) | 2011 | PKI compromise | Fraudulent certificates and trust collapse |
+| 50 | [Sony PSN / Qriocity](#50-sony-playstation-network--qriocity-breach) | 2011 | Account-data breach | Data exposure and prolonged outage |
+| 24 | [Shamoon](#24-shamoon) | 2012 | Destructive malware | Large-scale workstation wiping |
 | 4 | [Dark Seoul](#4-dark-seoul) | 2013 | Destructive malware | Banking and media disruption |
 | 5 | [Target Payment-Card Breach](#5-target-payment-card-breach) | 2013 | Retail intrusion | Payment-card and customer-data theft |
+| 25 | [Carbanak](#25-carbanak) | 2013–2018 | Financial intrusion | Direct theft from bank operations |
 | 6 | [Sony Pictures Attack](#6-sony-pictures-entertainment-attack) | 2014 | Destructive intrusion / Leak | Business disruption and public data release |
 | 7 | [OPM Data Breaches](#7-opm-data-breaches) | 2014–2015 | Espionage / Data theft | Exposure of sensitive personnel records |
+| 26 | [Anthem Breach](#26-anthem-data-breach) | 2014–2015 | Data theft / Espionage | Health and identity-data exposure |
 | 8 | [Ukraine Power Grid Attack](#8-ukraine-power-grid-attack) | 2015 | ICS disruption | Electrical outages |
 | 9 | [Bangladesh Bank Heist](#9-bangladesh-bank-heist) | 2016 | SWIFT fraud | $81 million stolen |
+| 30 | [Uber Incidents](#30-uber-2016-and-2022-incidents) | 2016 / 2022 | Credential abuse / Social engineering | Data exposure and internal-system access |
+| 37 | [FASTCash ATM Campaigns](#37-fastcash-atm-campaigns) | 2016–present | Payment-switch compromise | Coordinated fraudulent ATM withdrawals |
+| 38 | [TrickBot / Wizard Spider](#38-trickbot--wizard-spider) | 2016–2022 | Malware ecosystem | Credential theft and ransomware enablement |
 | 10 | [WannaCry](#10-wannacry) | 2017 | Ransomware worm | Global operational disruption |
 | 11 | [NotPetya](#11-notpetya) | 2017 | Supply-chain wiper | Global destructive impact |
 | 12 | [Equifax Breach](#12-equifax-breach) | 2017 | Web-application compromise | Sensitive consumer-data exposure |
 | 13 | [SolarWinds Orion](#13-solarwinds-orion-compromise) | 2019–2020 | Supply-chain espionage | Long-term government and enterprise access |
+| 51 | [Raptor Train / Flax Typhoon](#51-raptor-train--flax-typhoon-botnet) | 2020–2024 | IoT botnet | Compromised-device infrastructure |
 | 14 | [Colonial Pipeline](#14-colonial-pipeline-ransomware-incident) | 2021 | Ransomware / Credential abuse | Fuel-distribution disruption |
 | 15 | [Log4Shell Exploitation](#15-log4shell-exploitation) | 2021–present | Mass vulnerability exploitation | Broad global exposure |
-| 16 | [MOVEit Mass Exploitation](#16-moveit-transfer-mass-exploitation) | 2023 | Zero-day data theft | Large-scale third-party data exposure |
-| 17 | [MGM Resorts Attack](#17-mgm-resorts-cyberattack) | 2023 | Social engineering / Ransomware | Casino and hotel operational disruption |
-| 18 | [Change Healthcare Attack](#18-change-healthcare-ransomware-attack) | 2024 | Ransomware / Healthcare disruption | Nationwide payment and claims interruption |
 | 19 | [Volt Typhoon](#19-volt-typhoon-critical-infrastructure-campaign) | 2021–present | Critical-infrastructure pre-positioning | Strategic persistence |
-| 20 | [Salt Typhoon](#20-salt-typhoon-telecommunications-campaign) | 2022–present | Telecom espionage | Communications and lawful-intercept exposure |
-| 21 | [Operation Aurora](#21-operation-aurora) | 2009–2010 | Corporate espionage | Source-code and account compromise |
-| 22 | [RSA SecurID Breach](#22-rsa-securid-breach) | 2011 | Security-vendor compromise | Authentication supply-chain risk |
-| 23 | [DigiNotar Compromise](#23-diginotar-certificate-authority-compromise) | 2011 | PKI compromise | Fraudulent certificates and trust collapse |
-| 24 | [Shamoon](#24-shamoon) | 2012 | Destructive malware | Large-scale workstation wiping |
-| 25 | [Carbanak](#25-carbanak) | 2013–2018 | Financial intrusion | Direct theft from bank operations |
-| 26 | [Anthem Breach](#26-anthem-data-breach) | 2014–2015 | Data theft / Espionage | Health and identity-data exposure |
 | 27 | [Microsoft Exchange ProxyLogon](#27-microsoft-exchange-proxylogon-campaigns) | 2021 | Mass server exploitation | Email-server compromise |
 | 28 | [Kaseya VSA](#28-kaseya-vsa-ransomware-attack) | 2021 | Managed-service supply chain | Downstream ransomware deployment |
 | 29 | [Codecov Supply-Chain Compromise](#29-codecov-supply-chain-compromise) | 2021 | CI/CD credential theft | Development-secret exposure |
-| 30 | [Uber Incidents](#30-uber-2016-and-2022-incidents) | 2016 / 2022 | Credential abuse / Social engineering | Data exposure and internal-system access |
+| 20 | [Salt Typhoon](#20-salt-typhoon-telecommunications-campaign) | 2022–present | Telecom espionage | Communications and lawful-intercept exposure |
 | 31 | [Okta Support-System Breaches](#31-okta-support-system-breaches) | 2022–2023 | Identity-provider compromise | Customer-session and support-data exposure |
+| 16 | [MOVEit Mass Exploitation](#16-moveit-transfer-mass-exploitation) | 2023 | Zero-day data theft | Large-scale third-party data exposure |
+| 17 | [MGM Resorts Attack](#17-mgm-resorts-cyberattack) | 2023 | Social engineering / Ransomware | Casino and hotel operational disruption |
 | 32 | [3CX Supply-Chain Compromise](#32-3cx-supply-chain-compromise) | 2023 | Cascading supply chain | Trojanized communications software |
 | 33 | [Caesars Entertainment Incident](#33-caesars-entertainment-social-engineering-incident) | 2023 | Social engineering / Extortion | Loyalty-program data theft |
 | 34 | [Microsoft Storm-0558](#34-microsoft-storm-0558-cloud-email-compromise) | 2023 | Cloud identity compromise | Government email access |
-| 35 | [Snowflake Customer Compromises](#35-snowflake-customer-account-compromises) | 2024 | Credential reuse / Cloud data theft | Multi-organization data exposure |
 | 36 | [MGM and Caesars Comparative Case Study](#36-mgm-and-caesars-comparative-case-study) | 2023 | Identity and response comparison | Different outcomes from similar access methods |
-| 37 | [FASTCash ATM Campaigns](#37-fastcash-atm-campaigns) | 2016–present | Payment-switch compromise | Coordinated fraudulent ATM withdrawals |
-| 38 | [TrickBot / Wizard Spider](#38-trickbot--wizard-spider) | 2016–2022 | Malware ecosystem | Credential theft and ransomware enablement |
-| 39 | [Hot Topic Credential-Stuffing Breach](#39-hot-topic-credential-stuffing-breach) | 2024 | Credential stuffing | Large-scale account-data exposure |
+| 39 | [Hot Topic Account Attacks and Data Breach](#39-hot-topic-credential-stuffing-breach) | 2023–2024 | Account attacks / Data theft | Separate account and dataset exposure |
 | 40 | [Casio Legacy and Ransomware Incidents](#40-casio-legacy-and-ransomware-incidents) | 2023–2024 | Misconfiguration / Ransomware | Repeated data and operational compromise |
+| 18 | [Change Healthcare Attack](#18-change-healthcare-ransomware-attack) | 2024 | Ransomware / Healthcare disruption | Nationwide payment and claims interruption |
+| 35 | [Snowflake Customer Compromises](#35-snowflake-customer-account-compromises) | 2024 | Credential reuse / Cloud data theft | Multi-organization data exposure |
+| 54 | [RA World / Espionage Tooling](#54-ra-world-ransomware-and-espionage-tool-overlap) | 2024–2025 | Ransomware / Tool overlap | Extortion and attribution questions |
+| 44 | [eMudhra CA Keys](#44-emudhra-intermediate-ca-key-compromise) | 2025–2026 | PKI trust failure | Compromised intermediate-CA trust |
+| 52 | [UAT-6382 / Cityworks](#52-uat-6382-exploitation-of-cityworks) | 2025 | Application exploitation | Municipal network footholds |
+| 53 | [Weaver Ant](#53-weaver-ant-telecommunications-espionage) | 2025 (disclosed) | Telecom espionage | Persistent web-shell access |
 | 41 | [Fortitude Master-Copy Theft at Netflix](#41-fortitude-master-copy-theft-at-netflix) | 2026 | Physical theft / Removable-media exposure | Loss of control over unreleased intellectual property |
 | 42 | [U.S. Water-System Cyberattack Campaign](#42-us-water-system-cyberattack-campaign) | 2026 | OT / Critical-infrastructure disruption | Multi-state disruption of municipal water-system controls |
+| 43 | [Dread / GoBalance](#43-dread--gobalance-onion-service-identity-takeovers) | 2026 | Key / Service identity | Address takeover and impersonation |
+| 45 | [PHP2Shell Runtime RCE](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) | 2026 | Runtime RCE | Emergency patching and exploitation reports |
+| 46 | [French Refrigeration / Danfoss](#46-french-supermarket-refrigeration-system-attacks--danfoss) | 2026 | OT / Refrigeration | Reported food spoilage and disruption |
 
 ---
 
@@ -107,13 +131,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Internet-scale incidents require dedicated coordination mechanisms.
   4. Testing must include failure and runaway-behavior scenarios.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.AA, PR.PS, DE.CM, RS.CO
-  - **CIS Controls:** 4, 5, 7, 8, 13
+  - **NIST CSF 2.0:** ID.AM, PR.AA, PR.PS, DE.CM, RS.CO
+  - **CIS Controls v8:** 4, 5, 7, 8, 13
   - **Cybersecurity Concepts:** Secure configuration, password policy, network monitoring, incident coordination
 - **Sources:**
-  - **Official / Primary:** [FBI — The Morris Worm: 30 Years Since First Major Attack on the Internet](https://www.fbi.gov/news/stories/morris-worm-30-years-since-first-major-attack-on-internet-110218)
+  - **Official / Primary:** [FBI – The Morris Worm: 30 Years Since First Major Attack on the Internet](https://www.fbi.gov/news/stories/morris-worm-30-years-since-first-major-attack-on-internet-110218)
   - **Technical Analysis:** [CERT/CC historical material](https://www.sei.cmu.edu/about/divisions/cert/)
   - **Additional Context:** [U.S. v. Morris](https://law.justia.com/cases/federal/appellate-courts/F2/928/504/452539/)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -149,13 +175,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Government, financial, telecom, and media sectors need shared response procedures.
   4. Attribution language must separate technical evidence from political sponsorship.
 - **Control Mapping:**
-  - **NIST CSF:** GV.OC, ID.RA, PR.IR, DE.CM, RS.CO, RC.RP
-  - **CIS Controls:** 12, 13, 17
+  - **NIST CSF 2.0:** GV.OC, ID.RA, PR.IR, DE.CM, RS.CO, RC.RP
+  - **CIS Controls v8:** 12, 13, 17
   - **Cybersecurity Concepts:** DDoS protection, resilience, continuity planning, cross-sector coordination
 - **Sources:**
-  - **Official / Primary:** [NATO — Strengthening Cyber Defence in Estonia](https://www.nato.int/cps/en/natohq/news_110499.htm)
-  - **Technical Analysis:** [NATO CCDCOE — Cyber Attacks Against Estonia](https://ccdcoe.org/library/publications/cyber-attacks-against-estonia-legal-lessons/)
-  - **Additional Context:** [NATO — Cooperative Cyber Defence Centre of Excellence](https://www.nato.int/cps/en/natohq/topics_78170.htm)
+  - **Official / Primary:** [NATO – Strengthening Cyber Defence in Estonia](https://www.nato.int/cps/en/natohq/news_110499.htm)
+  - **Technical Analysis:** [NATO CCDCOE – Cyber Attacks Against Estonia](https://ccdcoe.org/library/publications/cyber-attacks-against-estonia-legal-lessons/)
+  - **Additional Context:** [NATO – Cooperative Cyber Defence Centre of Excellence](https://www.nato.int/cps/en/natohq/topics_78170.htm)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -173,7 +201,7 @@ A working professional reference of notable cyber incidents for study, compariso
   - Rootkit functionality
   - False process data shown to operators
   - Highly selective target validation
-- **Interesting Takeaway / Distinctive Feature:** Stuxnet altered physical processes while feeding operators normal-looking telemetry. The attack did not merely hide malware—it hid physical sabotage inside apparently normal operations.
+- **Interesting Takeaway / Distinctive Feature:** Stuxnet altered physical processes while feeding operators normal-looking telemetry. The attack did not merely hide malware – it hid physical sabotage inside apparently normal operations.
 - **Human Factors:**
   - Belief that an air-gapped environment was inherently safe
   - Dependence on removable media and contractor access
@@ -193,13 +221,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. PLC logic and engineering projects require integrity verification.
   4. Removable media and trusted maintenance pathways are critical attack surfaces.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.PS, PR.DS, DE.CM, RS.AN
-  - **CIS Controls:** 1, 2, 4, 10, 12, 13
+  - **NIST CSF 2.0:** ID.AM, PR.PS, PR.DS, DE.CM, RS.AN
+  - **CIS Controls v8:** 1, 2, 4, 10, 12, 13
   - **Cybersecurity Concepts:** Air-gap limitations, ICS security, code signing, defense in depth, process integrity
 - **Sources:**
-  - **Official / Primary:** [CISA — Stuxnet Malware Mitigation](https://www.cisa.gov/news-events/ics-advisories/icsa-10-238-01b)
-  - **Technical Analysis:** [CISA — Primary Stuxnet Advisory](https://www.cisa.gov/news-events/ics-advisories/icsa-10-272-01)
-  - **Additional Context:** [Stanford CISAC — Stuxnet: The World's First Cyber Weapon](https://cisac.fsi.stanford.edu/news/stuxnet)
+  - **Official / Primary:** [CISA – Stuxnet Malware Mitigation](https://www.cisa.gov/news-events/ics-advisories/icsa-10-238-01b)
+  - **Technical Analysis:** [CISA – Primary Stuxnet Advisory](https://www.cisa.gov/news-events/ics-advisories/icsa-10-272-01)
+  - **Additional Context:** [Stanford CISAC – Stuxnet: The World's First Cyber Weapon](https://cisac.fsi.stanford.edu/news/stuxnet)
+
+**Related reading:** [Stuxnet malware behavior](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#1-stuxnet).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -236,13 +268,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Recovery must include complete workstation rebuilding.
   4. Public claims of responsibility may be operational deception.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.PS, DE.CM, RS.MI, RC.RP
-  - **CIS Controls:** 4, 5, 8, 10, 11, 13
+  - **NIST CSF 2.0:** PR.AA, PR.PS, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 4, 5, 8, 10, 11, 13
   - **Cybersecurity Concepts:** Secure software distribution, privileged access, destructive-malware recovery, false flags
 - **Sources:**
-  - **Official / Primary:** [DOJ — North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
-  - **Technical Analysis:** [CISA — North Korea Cyber Threat Overview](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/north-korea)
-  - **Additional Context:** [Council on Foreign Relations — Dark Seoul](https://www.cfr.org/cyber-operations/dark-seoul)
+  - **Official / Primary:** [DOJ – North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+  - **Technical Analysis:** [CISA – North Korea Cyber Threat Overview](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/north-korea)
+  - **Additional Context:** [Council on Foreign Relations – Dark Seoul](https://www.cfr.org/cyber-operations/dark-seoul)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -279,13 +313,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Detection technology is useless without clear escalation and action.
   4. Access should expire when the business need ends.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.AA, PR.IR, DE.CM, RS.AN
-  - **CIS Controls:** 5, 6, 8, 12, 13, 15
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.IR, DE.CM, RS.AN
+  - **CIS Controls v8:** 5, 6, 8, 12, 13, 15
   - **Cybersecurity Concepts:** Vendor risk, least privilege, segmentation, SIEM alert response, PCI security
 - **Sources:**
-  - **Official / Primary:** [U.S. Senate — A “Kill Chain” Analysis of the 2013 Target Data Breach](https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883)
-  - **Technical Analysis:** [KrebsOnSecurity — Target Breach Coverage](https://krebsonsecurity.com/tag/target/)
-  - **Additional Context:** [FTC — Data Security Resources](https://www.ftc.gov/business-guidance/privacy-security/data-security)
+  - **Official / Primary:** [U.S. Senate – A “Kill Chain” Analysis of the 2013 Target Data Breach](https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883)
+  - **Technical Analysis:** [KrebsOnSecurity – Target Breach Coverage](https://krebsonsecurity.com/tag/target/)
+  - **Additional Context:** [FTC – Data Security Resources](https://www.ftc.gov/business-guidance/privacy-security/data-security)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -322,13 +358,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Destructive attacks require offline recovery capability.
   4. Sensitive executive communications need stronger controls and shorter retention.
 - **Control Mapping:**
-  - **NIST CSF:** GV.PO, PR.DS, PR.IR, RS.CO, RC.CO
-  - **CIS Controls:** 3, 5, 6, 11, 17
+  - **NIST CSF 2.0:** GV.PO, PR.DS, PR.IR, RS.CO, RC.CO
+  - **CIS Controls v8:** 3, 5, 6, 11, 17
   - **Cybersecurity Concepts:** Data minimization, crisis communications, destructive attack recovery, privacy
 - **Sources:**
-  - **Official / Primary:** [DOJ — Update in Sony Investigation](https://www.justice.gov/archives/opa/pr/update-sony-investigation)
-  - **Technical Analysis:** [FBI — Sony Cyber Incident Attribution](https://www.fbi.gov/news/press-releases/update-on-sony-investigation)
-  - **Additional Context:** [DOJ — North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+  - **Official / Primary:** [DOJ – Update in Sony Investigation](https://www.justice.gov/archives/opa/pr/update-sony-investigation)
+  - **Technical Analysis:** [FBI – Sony Cyber Incident Attribution](https://www.fbi.gov/news/press-releases/update-on-sony-investigation)
+  - **Additional Context:** [DOJ – North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -366,13 +404,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. MFA and privileged-access controls are foundational.
   4. Breach harm may remain useful to foreign intelligence for decades.
 - **Control Mapping:**
-  - **NIST CSF:** GV.RM, ID.AM, PR.AA, PR.DS, DE.CM
-  - **CIS Controls:** 1, 3, 5, 6, 8, 12
+  - **NIST CSF 2.0:** GV.RM, ID.AM, PR.AA, PR.DS, DE.CM
+  - **CIS Controls v8:** 1, 3, 5, 6, 8, 12
   - **Cybersecurity Concepts:** Zero trust, data classification, legacy modernization, identity security
 - **Sources:**
-  - **Official / Primary:** [GAO — OPM Has Improved Controls, but Further Efforts Are Needed](https://www.gao.gov/products/gao-17-614)
-  - **Technical Analysis:** [GAO — Identity Theft Services Following OPM Breaches](https://www.gao.gov/products/gao-17-254)
-  - **Additional Context:** [GAO — Personnel Vetting Cybersecurity](https://www.gao.gov/products/gao-24-106179)
+  - **Official / Primary:** [GAO – OPM Has Improved Controls, but Further Efforts Are Needed](https://www.gao.gov/products/gao-17-614)
+  - **Technical Analysis:** [GAO – Identity Theft Services Following OPM Breaches](https://www.gao.gov/products/gao-17-254)
+  - **Additional Context:** [GAO – Personnel Vetting Cybersecurity](https://www.gao.gov/products/gao-24-106179)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -410,13 +450,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Recovery communications and call centers may also be attacked.
   4. OT incident response must account for coordinated attacks on multiple supporting systems.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.IR, DE.CM, RS.MI, RC.RP
-  - **CIS Controls:** 5, 6, 12, 13, 17
+  - **NIST CSF 2.0:** PR.AA, PR.IR, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 5, 6, 12, 13, 17
   - **Cybersecurity Concepts:** IT/OT segmentation, MFA, manual fallback, critical infrastructure resilience
 - **Sources:**
-  - **Official / Primary:** [CISA — Cyber-Attack Against Ukrainian Critical Infrastructure](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01)
-  - **Technical Analysis:** [E-ISAC/SANS — Analysis of the Cyber Attack on the Ukrainian Power Grid](https://www.nerc.com/pa/CI/ESISAC/Documents/E-ISAC_SANS_Ukraine_DUC_18Mar2016.pdf)
-  - **Additional Context:** [MITRE ATT&CK — Sandworm Team](https://attack.mitre.org/groups/G0034/)
+  - **Official / Primary:** [CISA – Cyber-Attack Against Ukrainian Critical Infrastructure](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01)
+  - **Technical Analysis (original report URL now redirects to an E-ISAC landing page):** [E-ISAC/SANS – Analysis of the Cyber Attack on the Ukrainian Power Grid](https://www.nerc.com/pa/CI/ESISAC/Documents/E-ISAC_SANS_Ukraine_DUC_18Mar2016.pdf). Locate the specific March 18, 2016 report before treating the redirect as access to its contents.
+  - **Additional Context:** [MITRE ATT&CK – Sandworm Team](https://attack.mitre.org/groups/G0034/)
+
+**Related reading:** [BlackEnergy](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#19-blackenergy). For a later, different grid attack capability, compare [Industroyer](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#20-industroyer--crashoverride); it is not the payload used in the 2015 case.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -433,7 +477,7 @@ A working professional reference of notable cyber incidents for study, compariso
   - Fraudulent authenticated messages
   - Evidence suppression
   - Mule accounts and laundering networks
-- **Interesting Takeaway / Distinctive Feature:** The attackers studied the complete business process—not only the software—and timed transactions around weekends and banking workflows. A spelling anomaly in one transfer instruction helped stop much of the attempted theft.
+- **Interesting Takeaway / Distinctive Feature:** The attackers studied the complete business process – not only the software – and timed transactions around weekends and banking workflows. A spelling anomaly in one transfer instruction helped stop much of the attempted theft.
 - **Human Factors:**
   - Weak network segmentation
   - Insufficient independent verification of high-value transfers
@@ -453,13 +497,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Security controls must reflect business processes and timing.
   4. Small anomalies should be treated as potentially significant.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.IR, DE.AE, RS.AN
-  - **CIS Controls:** 5, 6, 8, 12, 13
+  - **NIST CSF 2.0:** PR.AA, PR.IR, DE.AE, RS.AN
+  - **CIS Controls v8:** 5, 6, 8, 12, 13
   - **Cybersecurity Concepts:** Dual control, transaction verification, financial fraud detection, segmentation
 - **Sources:**
-  - **Official / Primary:** [DOJ — Three North Korean Military Hackers Indicted](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and)
-  - **Technical Analysis:** [SWIFT — Customer Security Programme](https://www.swift.com/myswift/customer-security-programme-csp)
-  - **Additional Context:** [DOJ — North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+  - **Official / Primary:** [DOJ – Three North Korean Military Hackers Indicted](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and)
+  - **Technical Analysis:** [SWIFT – Customer Security Programme](https://www.swift.com/myswift/customer-security-programme-csp)
+  - **Additional Context:** [DOJ – North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -497,13 +543,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Segmentation limits worm propagation.
   4. Recovery capability must be tested before an outbreak.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.PS, PR.IR, DE.CM, RC.RP
-  - **CIS Controls:** 1, 2, 4, 7, 10, 11, 12
+  - **NIST CSF 2.0:** ID.AM, PR.PS, PR.IR, DE.CM, RC.RP
+  - **CIS Controls v8:** 1, 2, 4, 7, 10, 11, 12
   - **Cybersecurity Concepts:** Patch management, legacy-system risk, segmentation, ransomware recovery
 - **Sources:**
-  - **Official / Primary:** [CISA — Indicators Associated With WannaCry Ransomware](https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware)
-  - **Technical Analysis:** [Microsoft — Customer Guidance for WannaCrypt Attacks](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010)
-  - **Additional Context:** [DOJ — North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+  - **Official / Primary:** [CISA – Indicators Associated With WannaCry Ransomware](https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware)
+  - **Technical Analysis:** [Microsoft – Security Bulletin MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010)
+  - **Additional Context:** [DOJ – North Korean Regime-Backed Programmer Charged](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and)
+
+**Related reading:** [WannaCry propagation and defenses](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#2-wannacry).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -542,13 +592,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Business continuity must account for loss of identity, endpoints, and management systems together.
   4. Apparent ransomware may be deliberate destruction.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.AA, PR.IR, DE.CM, RC.RP
-  - **CIS Controls:** 5, 6, 11, 12, 13, 15, 17
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.IR, DE.CM, RC.RP
+  - **CIS Controls v8:** 5, 6, 11, 12, 13, 15, 17
   - **Cybersecurity Concepts:** Supply-chain security, PAM, segmentation, wiper recovery, resilience
 - **Sources:**
-  - **Official / Primary:** [CISA — Russian State-Sponsored Cyber Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/russia)
-  - **Technical Analysis:** [CISA — Petya Ransomware](https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware)
-  - **Additional Context:** [Council on Foreign Relations — NotPetya](https://www.cfr.org/cyber-operations/notpetya)
+  - **Official / Primary:** [CISA – Russian State-Sponsored Cyber Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/russia)
+  - **Technical Analysis:** [CISA – Petya Ransomware](https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware)
+  - **Additional Context:** [Council on Foreign Relations – NotPetya](https://www.cfr.org/cyber-operations/notpetya)
+
+**Related reading:** [NotPetya behavior and recovery](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#3-notpetya).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -585,13 +639,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Monitoring dependencies such as certificates are security controls.
   4. Irreplaceable identity data should be minimized and strongly segmented.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, ID.RA, PR.PS, DE.CM, RS.AN
-  - **CIS Controls:** 1, 3, 4, 7, 8, 13
+  - **NIST CSF 2.0:** ID.AM, ID.RA, PR.PS, DE.CM, RS.AN
+  - **CIS Controls v8:** 1, 3, 4, 7, 8, 13
   - **Cybersecurity Concepts:** Patch governance, certificate management, data minimization, attack-surface management
 - **Sources:**
-  - **Official / Primary:** [FTC — Equifax to Pay at Least $575 Million](https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach)
-  - **Technical Analysis:** [GAO — Actions Taken by Equifax and Federal Agencies](https://www.gao.gov/products/gao-18-559)
-  - **Additional Context:** [DOJ — Chinese Military Personnel Charged](https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking)
+  - **Official / Primary:** [FTC – Equifax to Pay at Least $575 Million](https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach)
+  - **Technical Analysis:** [GAO – Actions Taken by Equifax and Federal Agencies](https://www.gao.gov/products/gao-18-559)
+  - **Additional Context:** [DOJ – Chinese Military Personnel Charged](https://www.justice.gov/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -630,13 +686,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Identity compromise may survive malware removal.
   4. Organizations need rapid software-version and dependency identification.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.PS, PR.AA, DE.CM, RS.MI
-  - **CIS Controls:** 2, 5, 6, 8, 15, 16
+  - **NIST CSF 2.0:** GV.SC, PR.PS, PR.AA, DE.CM, RS.MI
+  - **CIS Controls v8:** 2, 5, 6, 8, 15, 16
   - **Cybersecurity Concepts:** Secure SDLC, supply-chain risk, identity security, zero trust, SBOM
 - **Sources:**
-  - **Official / Primary:** [CISA — Active Exploitation of SolarWinds Software](https://www.cisa.gov/news-events/alerts/2020/12/13/active-exploitation-solarwinds-software)
-  - **Technical Analysis:** [Microsoft — Deep Dive into the Solorigate Second-Stage Activation](https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/)
-  - **Additional Context:** [GAO — Federal Response to SolarWinds and Exchange Incidents](https://www.gao.gov/products/gao-22-104746)
+  - **Official / Primary:** [CISA – Active Exploitation of SolarWinds Software](https://www.cisa.gov/news-events/alerts/2020/12/13/active-exploitation-solarwinds-software)
+  - **Technical Analysis:** [Microsoft – Analyzing Solorigate: the Compromised DLL](https://www.microsoft.com/en-us/security/blog/2020/12/18/analyzing-solorigate-the-compromised-dll-file-that-started-a-sophisticated-cyberattack-and-how-microsoft-defender-helps-protect/)
+  - **Additional Context:** [GAO – Federal Response to SolarWinds and Exchange Incidents](https://www.gao.gov/products/gao-22-104746)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -672,14 +730,20 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Require MFA on all external access.
   3. Map operational dependence on billing, scheduling, and business systems.
   4. Exercise shutdown and restart decisions before a crisis.
+  5. Define incident-information sharing and decision authority with public partners before an emergency.
+  6. Verify compliance through evidence of control operation, and revisit requirements as systems and threats change.
+- **Governance / Public-Private Coordination (study interpretation):** A private operator must preserve safety and restore service while public agencies address broader infrastructure effects, investigation, and public communication. Those responsibilities can create friction without implying that either side caused the intrusion. Establish liaison roles, information-sharing expectations, legal review, and shutdown/restart authority in advance. Following the attack, DHS/TSA announced additional pipeline cybersecurity requirements on May 27, 2021; do not apply those later requirements retroactively as proof of a pre-incident violation.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.IR, ID.BE, RS.MI, RC.RP
-  - **CIS Controls:** 5, 6, 11, 12, 17
+  - **NIST CSF 2.0:** PR.AA, PR.IR, GV.OC, RS.MI, RC.RP
+  - **CIS Controls v8:** 5, 6, 11, 12, 17
   - **Cybersecurity Concepts:** MFA, account lifecycle, IT/OT dependencies, ransomware resilience
 - **Sources:**
-  - **Official / Primary:** [DOJ — Seizure of Cryptocurrency Paid to DarkSide](https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside)
-  - **Technical Analysis:** [CISA — DarkSide Ransomware: Best Practices for Preventing Business Disruption](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a)
-  - **Additional Context:** [U.S. Senate Hearing — Colonial Pipeline Cyber Attack](https://www.hsgac.senate.gov/hearings/threats-to-critical-infrastructure-examining-the-colonial-pipeline-cyber-attack/)
+  - **Official / Primary (post-incident governance):** [DHS/TSA: new pipeline cybersecurity requirements, May 27, 2021](https://www.tsa.gov/news/press/releases/2021/05/27/dhs-announces-new-cybersecurity-requirements-critical-pipeline)
+  - **Official / Primary:** [DOJ – Seizure of Cryptocurrency Paid to DarkSide](https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside)
+  - **Technical Analysis:** [CISA – DarkSide Ransomware: Best Practices for Preventing Business Disruption](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a)
+  - **Additional Context:** [U.S. Senate Hearing – Colonial Pipeline Cyber Attack](https://www.hsgac.senate.gov/hearings/threats-to-critical-infrastructure-examining-the-colonial-pipeline-cyber-attack/)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -697,7 +761,7 @@ A working professional reference of notable cyber incidents for study, compariso
   - Web shells
   - Credential theft
   - Ransomware and botnet deployment
-- **Interesting Takeaway / Distinctive Feature:** A logging library—normally invisible to users and deeply embedded in software dependencies—became a global remote-code-execution pathway. Many organizations did not know where the component existed.
+- **Interesting Takeaway / Distinctive Feature:** A logging library – normally invisible to users and deeply embedded in software dependencies – became a global remote-code-execution pathway. Many organizations did not know where the component existed.
 - **Human Factors:**
   - Incomplete software inventories
   - Hidden transitive dependencies
@@ -718,13 +782,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Suppliers must communicate affected versions clearly.
   4. Temporary mitigations need verification and replacement with permanent fixes.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, ID.RA, PR.PS, DE.CM, RS.MI
-  - **CIS Controls:** 1, 2, 7, 13, 16
+  - **NIST CSF 2.0:** ID.AM, ID.RA, PR.PS, DE.CM, RS.MI
+  - **CIS Controls v8:** 1, 2, 7, 13, 16
   - **Cybersecurity Concepts:** SBOM, dependency risk, vulnerability management, compensating controls
 - **Sources:**
-  - **Official / Primary:** [CISA — Apache Log4j Vulnerability Guidance](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance)
-  - **Technical Analysis:** [Apache Logging Services — Log4j Security Vulnerabilities](https://logging.apache.org/log4j/2.x/security.html)
-  - **Additional Context:** [FTC — Warning on Log4j Remediation](https://www.ftc.gov/business-guidance/blog/2022/01/ftc-warns-companies-remediate-log4j-security-vulnerability)
+  - **Official / Primary:** [CISA – Apache Log4j Vulnerability Guidance](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance)
+  - **Technical Analysis:** [Apache Logging Services – Log4j Security Vulnerabilities](https://logging.apache.org/log4j/2.x/security.html)
+  - **Additional Context:** [FTC – Warning on Log4j Remediation](https://www.ftc.gov/business-guidance/blog/2022/01/ftc-warns-companies-remediate-log4j-security-vulnerability)
+
+**Additional comparison:** [PHP2Shell](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) presents a different runtime/dependency response problem; the vulnerabilities are unrelated.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -761,13 +829,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Zero-day response needs emergency isolation procedures.
   4. Notification responsibilities should be defined contractually.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, ID.AM, ID.RA, PR.DS, RS.CO
-  - **CIS Controls:** 1, 3, 7, 13, 15
+  - **NIST CSF 2.0:** GV.SC, ID.AM, ID.RA, PR.DS, RS.CO
+  - **CIS Controls v8:** 1, 3, 7, 13, 15
   - **Cybersecurity Concepts:** Third-party risk, attack-surface management, SQL injection, data minimization
 - **Sources:**
-  - **Official / Primary:** [CISA KEV — CVE-2023-34362](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-  - **Technical Analysis:** [Progress — MOVEit Transfer Security Updates](https://www.progress.com/security/moveit-transfer-and-moveit-cloud-vulnerability)
-  - **Additional Context:** [CISA — Ransomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)
+  - **Official / Primary:** [CISA KEV – CVE-2023-34362](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+  - **Vendor Reference (original incident URL now redirects to a general trust center):** [Progress – MOVEit Transfer Security Updates](https://www.progress.com/security/moveit-transfer-and-moveit-cloud-vulnerability)
+  - **Additional Context:** [CISA – Ransomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -805,13 +875,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. MFA should resist push fatigue and social engineering.
   4. Hotels and casinos need manual workarounds for digital-service outages.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.AT, DE.CM, RS.CO, RC.RP
-  - **CIS Controls:** 5, 6, 8, 14, 17
+  - **NIST CSF 2.0:** PR.AA, PR.AT, DE.CM, RS.CO, RC.RP
+  - **CIS Controls v8:** 5, 6, 8, 14, 17
   - **Cybersecurity Concepts:** Social engineering, identity proofing, help-desk security, phishing-resistant MFA
 - **Sources:**
   - **Official / Primary:** [MGM Resorts SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/789570/000119312523251667/d461062d8k.htm)
-  - **Technical Analysis:** [CISA — Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
-  - **Additional Context:** [FBI — Scattered Spider Cybercriminal Group](https://www.fbi.gov/news/stories/fbi-shares-tactics-of-notorious-hacker-group-scattered-spider)
+  - **Technical Analysis:** [CISA – Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
+  - **Additional Context:** [FBI – Scattered Spider Cybercriminal Group](https://www.fbi.gov/news/stories/fbi-shares-tactics-of-notorious-hacker-group-scattered-spider)
+
+**Related reading:** [BlackCat / ALPHV](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#26-blackcat--alphv) and the [MGM/Caesars comparison](#36-mgm-and-caesars-comparative-case-study).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -848,13 +922,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Vendor concentration risk should be treated as operational risk.
   4. Healthcare continuity planning must include prolonged clearinghouse failure.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, ID.BE, PR.AA, PR.IR, RC.RP
-  - **CIS Controls:** 5, 6, 11, 15, 17
+  - **NIST CSF 2.0:** GV.SC, GV.OC, PR.AA, PR.IR, RC.RP
+  - **CIS Controls v8:** 5, 6, 11, 15, 17
   - **Cybersecurity Concepts:** MFA, systemic risk, healthcare resilience, business associates, third-party dependency
 - **Sources:**
-  - **Official / Primary:** [HHS — Change Healthcare Cybersecurity Incident FAQs](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html)
-  - **Technical Analysis:** [CISA — ALPHV Blackcat Ransomware Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a)
-  - **Additional Context:** [CMS — Change Healthcare Incident Response and Flexibilities](https://www.hhs.gov/guidance/document/change-healthcare-cybersecurity-incident-cms-response-and-state-flexibilities)
+  - **Official / Primary:** [HHS – Change Healthcare Cybersecurity Incident FAQs](https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html)
+  - **Technical Analysis:** [CISA – ALPHV Blackcat Ransomware Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-353a)
+  - **Additional Context:** [CMS – Change Healthcare Incident Response and Flexibilities](https://www.hhs.gov/guidance/document/change-healthcare-cybersecurity-incident-cms-response-and-state-flexibilities)
+
+**Related reading:** [BlackCat / ALPHV](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#26-blackcat--alphv).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -892,13 +970,17 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Baselines are needed to detect misuse of legitimate tools.
   4. Eviction requires credential rotation and trust rebuilding.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.AA, DE.CM, RS.AN, RS.MI
-  - **CIS Controls:** 1, 4, 5, 8, 12, 13
+  - **NIST CSF 2.0:** ID.AM, PR.AA, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 1, 4, 5, 8, 12, 13
   - **Cybersecurity Concepts:** Living off the land, threat hunting, edge security, critical infrastructure pre-positioning
 - **Sources:**
-  - **Official / Primary:** [CISA — PRC State-Sponsored Actors Compromise U.S. Critical Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a)
-  - **Technical Analysis:** [CISA — Volt Typhoon Malware Analysis Report](https://www.cisa.gov/news-events/analysis-reports/ar24-038a)
-  - **Additional Context:** [Microsoft — Volt Typhoon Targets U.S. Critical Infrastructure](https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/)
+  - **Official / Primary:** [CISA – PRC State-Sponsored Actors Compromise U.S. Critical Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a)
+  - **Technical Analysis:** [CISA – Volt Typhoon Malware Analysis Report](https://www.cisa.gov/news-events/analysis-reports/ar24-038a)
+  - **Additional Context:** [Microsoft – Volt Typhoon Targets U.S. Critical Infrastructure](https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure-with-living-off-the-land-techniques/)
+
+**Additional comparison:** [Shady RAT](#47-operation-shady-rat) and [Raptor Train](#51-raptor-train--flax-typhoon-botnet) offer distinct persistence and infrastructure comparisons, not interchangeable actor labels.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -935,13 +1017,15 @@ A working professional reference of notable cyber incidents for study, compariso
   3. Lawful-intercept and administrative systems require exceptional protection.
   4. Long-term persistence must be addressed through architecture and credential redesign, not only malware removal.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.AA, PR.PS, DE.CM, RS.MI
-  - **CIS Controls:** 1, 4, 5, 6, 8, 12, 13
+  - **NIST CSF 2.0:** ID.AM, PR.AA, PR.PS, DE.CM, RS.MI
+  - **CIS Controls v8:** 1, 4, 5, 6, 8, 12, 13
   - **Cybersecurity Concepts:** Network-device security, telecom security, management-plane isolation, privileged access, espionage
 - **Sources:**
-  - **Official / Primary:** [CISA — Enhanced Visibility and Hardening Guidance for Communications Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-336a)
-  - **Technical Analysis:** [CISA — Countering Chinese State-Sponsored Actors Compromise of Networks](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a)
-  - **Additional Context:** [FBI — PRC-Affiliated Cyber Activity Targeting Telecommunications](https://www.fbi.gov/investigate/cyber/alerts)
+  - **Official / Primary:** [CISA – Enhanced Visibility and Hardening Guidance for Communications Infrastructure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-336a)
+  - **Technical Analysis:** [CISA – Countering Chinese State-Sponsored Actors Compromise of Networks](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a)
+  - **Additional Context:** [FBI – PRC-Affiliated Cyber Activity Targeting Telecommunications](https://www.fbi.gov/investigate/cyber/alerts)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -976,13 +1060,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Zero-day exploitation must be assumed for high-value targets.
   3. Phishing-resistant authentication reduces the value of stolen credentials.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.PS, DE.CM, RS.AN
-  - **CIS Controls:** 4, 5, 6, 8, 16
+  - **NIST CSF 2.0:** PR.AA, PR.PS, DE.CM, RS.AN
+  - **CIS Controls v8:** 4, 5, 6, 8, 16
   - **Cybersecurity Concepts:** Secure SDLC, zero-day defense, spear-phishing, source-code protection
 - **Sources:**
-  - **Official / Primary:** [Google — A New Approach to China](https://googleblog.blogspot.com/2010/01/new-approach-to-china.html)
-  - **Technical Analysis:** [Microsoft — Security Bulletin MS10-002](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002)
-  - **Additional Context:** [CISA — Understanding Advanced Persistent Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories)
+  - **Official / Primary:** [Google – A New Approach to China](https://googleblog.blogspot.com/2010/01/new-approach-to-china.html)
+  - **Technical Analysis:** [Microsoft – Security Bulletin MS10-002](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002)
+  - **Additional Context:** [CISA – Understanding Advanced Persistent Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories)
+
+**Related reading:** [RSA](#22-rsa-securid-breach) offers a separate example of espionage targeting a trusted technology provider.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1015,13 +1103,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Security vendors are high-value supply-chain targets.
   3. Compromise of authentication seed material requires rapid customer notification and layered mitigation.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.AA, PR.AT, DE.CM, RS.CO
-  - **CIS Controls:** 5, 6, 8, 14, 15
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.AT, DE.CM, RS.CO
+  - **CIS Controls v8:** 5, 6, 8, 14, 15
   - **Cybersecurity Concepts:** Defense in depth, token security, vendor risk, spear-phishing
 - **Sources:**
-  - **Official / Primary:** [RSA — Anatomy of an Attack](https://blogs.rsa.com/anatomy-of-an-attack/)
-  - **Technical Analysis:** [CISA — Security Tips on Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
-  - **Additional Context:** [SEC — EMC 2011 Annual Report](https://www.sec.gov/Archives/edgar/data/790070/000119312512075837/d264432d10k.htm)
+  - **Official / Primary:** [RSA – Anatomy of an Attack](https://blogs.rsa.com/anatomy-of-an-attack/)
+  - **Technical Analysis:** [CISA – Security Tips on Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
+  - **Additional Context:** [SEC – EMC 2011 Annual Report](https://www.sec.gov/Archives/edgar/data/790070/000119312512075837/d264432d10k.htm)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1057,13 +1147,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Certificate issuance must be independently auditable.
   3. Delayed disclosure can turn a technical incident into an institutional collapse.
 - **Control Mapping:**
-  - **NIST CSF:** GV.RM, PR.PS, PR.DS, DE.CM, RS.CO
-  - **CIS Controls:** 4, 5, 8, 12, 13
+  - **NIST CSF 2.0:** GV.RM, PR.PS, PR.DS, DE.CM, RS.CO
+  - **CIS Controls v8:** 4, 5, 8, 12, 13
   - **Cybersecurity Concepts:** PKI, certificate transparency, trust anchors, segmentation, disclosure
 - **Sources:**
-  - **Official / Primary:** [ENISA — Operation Black Tulip](https://www.enisa.europa.eu/sites/default/files/all_files/Operation_Black_Tulip_v2.pdf)
-  - **Technical Analysis:** [Fox-IT — DigiNotar Certificate Authority Breach](https://www.fox-it.com/nl-en/diginotar-certificate-authority-breach-operation-black-tulip/)
-  - **Additional Context:** [Mozilla — DigiNotar Removal](https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/)
+  - **Official / Primary:** [ENISA – Operation Black Tulip](https://www.enisa.europa.eu/sites/default/files/all_files/Operation_Black_Tulip_v2.pdf)
+  - **Technical Analysis:** [Fox-IT – DigiNotar Certificate Authority Breach](https://www.fox-it.com/nl-en/diginotar-certificate-authority-breach-operation-black-tulip/)
+  - **Additional Context:** [Mozilla – DigiNotar Removal](https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/)
+
+**Additional comparison:** [eMudhra](#44-emudhra-intermediate-ca-key-compromise) and [Dread / GoBalance](#43-dread--gobalance-onion-service-identity-takeovers) show different mechanisms for losing cryptographic trust.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1098,13 +1192,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Large organizations need rapid bare-metal rebuild capability.
   3. Privileged credentials should not permit unrestricted enterprise deployment.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.IR, RS.MI, RC.RP
-  - **CIS Controls:** 5, 6, 10, 11, 12
+  - **NIST CSF 2.0:** PR.AA, PR.IR, RS.MI, RC.RP
+  - **CIS Controls v8:** 5, 6, 10, 11, 12
   - **Cybersecurity Concepts:** Wiper recovery, IT/OT segmentation, PAM, business continuity
 - **Sources:**
-  - **Official / Primary:** [CISA — Historical ICS Intrusion Campaigns](https://www.cisa.gov/news-events/alerts/2021/07/20/significant-historical-cyber-intrusion-campaigns-targeting-ics)
-  - **Technical Analysis:** [MITRE ATT&CK — Shamoon](https://attack.mitre.org/software/S0140/)
-  - **Additional Context:** [CISA — Iranian Cyber Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/iran)
+  - **Official / Primary:** [CISA – Historical ICS Intrusion Campaigns](https://www.cisa.gov/news-events/alerts/2021/07/20/significant-historical-cyber-intrusion-campaigns-targeting-ics)
+  - **Technical Analysis:** [MITRE ATT&CK – Shamoon](https://attack.mitre.org/software/S0140/)
+  - **Additional Context:** [CISA – Iranian Cyber Threats](https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors/iran)
+
+**Related reading:** [Shamoon / DistTrack](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#22-shamoon--disttrack).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1139,13 +1237,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Legitimate operator actions need anomaly detection and independent controls.
   3. Financial fraud monitoring must consider compromised internal systems.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AT, DE.AE, DE.CM, RS.AN
-  - **CIS Controls:** 5, 6, 8, 13, 14
+  - **NIST CSF 2.0:** PR.AT, DE.AE, DE.CM, RS.AN
+  - **CIS Controls v8:** 5, 6, 8, 13, 14
   - **Cybersecurity Concepts:** Business-process compromise, UBA, transaction fraud, session monitoring
 - **Sources:**
-  - **Official / Primary:** [Europol — Mastermind Behind EUR 1 Billion Cyber Bank Robbery Arrested](https://www.europol.europa.eu/media-press/newsroom/news/mastermind-behind-eur-1-billion-cyber-bank-robbery-arrested-in-spain)
-  - **Technical Analysis:** [Kaspersky — Carbanak APT](https://securelist.com/the-great-bank-robbery-the-carbanak-apt/68732/)
-  - **Additional Context:** [MITRE ATT&CK — Carbanak](https://attack.mitre.org/software/S0030/)
+  - **Official / Primary:** [Europol – Mastermind Behind EUR 1 Billion Cyber Bank Robbery Arrested](https://www.europol.europa.eu/media-press/newsroom/news/mastermind-behind-eur-1-billion-cyber-bank-robbery-arrested-in-spain)
+  - **Technical Analysis:** [Kaspersky – Carbanak APT](https://securelist.com/the-great-bank-robbery-the-carbanak-apt/68732/)
+  - **Additional Context:** [MITRE ATT&CK – Carbanak](https://attack.mitre.org/software/S0030/)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1179,13 +1279,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. MFA and database-access controls must protect administrative accounts.
   3. Data concentration magnifies breach consequence.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.DS, DE.CM, RS.CO
-  - **CIS Controls:** 3, 5, 6, 8, 13
+  - **NIST CSF 2.0:** PR.AA, PR.DS, DE.CM, RS.CO
+  - **CIS Controls v8:** 3, 5, 6, 8, 13
   - **Cybersecurity Concepts:** Healthcare security, MFA, data segmentation, identity theft
 - **Sources:**
-  - **Official / Primary:** [DOJ — Chinese Hackers Indicted for Anthem and Other Breaches](https://www.justice.gov/opa/pr/member-sophisticated-china-based-hacking-group-indicted-series-computer-intrusions)
-  - **Technical Analysis:** [HHS OCR — Anthem Settlement](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html)
-  - **Additional Context:** [FTC — Health Breach Guidance](https://www.ftc.gov/business-guidance/privacy-security/health-privacy)
+  - **Official / Primary:** [DOJ – Chinese Hackers Indicted for Anthem and Other Breaches](https://www.justice.gov/opa/pr/member-sophisticated-china-based-hacking-group-indicted-series-computer-intrusions)
+  - **Technical Analysis:** [HHS OCR – Anthem Settlement](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/anthem/index.html)
+  - **Additional Context:** [FTC – Health Breach Guidance](https://www.ftc.gov/business-guidance/privacy-security/health-privacy)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1219,13 +1321,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Internet-facing email servers need continuous monitoring.
   3. Emergency directives should include hunting and forensic steps.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, PR.PS, DE.CM, RS.AN, RS.MI
-  - **CIS Controls:** 1, 4, 7, 8, 13
+  - **NIST CSF 2.0:** ID.AM, PR.PS, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 1, 4, 7, 8, 13
   - **Cybersecurity Concepts:** Zero-day response, web shells, compromise assessment, patch management
 - **Sources:**
   - **Official / Primary:** [CISA Emergency Directive 21-02](https://www.cisa.gov/news-events/directives/ed-21-02-mitigate-microsoft-exchange-premises-product-vulnerabilities)
-  - **Technical Analysis:** [Microsoft — HAFNIUM Targeting Exchange Servers](https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/)
-  - **Additional Context:** [CISA — Microsoft Exchange Vulnerabilities](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-062a)
+  - **Technical Analysis:** [Microsoft – HAFNIUM Targeting Exchange Servers](https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/)
+  - **Additional Context:** [CISA – Microsoft Exchange Vulnerabilities](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-062a)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1258,13 +1362,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. MSP contracts should define incident notification and isolation procedures.
   3. Trusted deployment tools require behavioral controls.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.PS, DE.CM, RS.MI
-  - **CIS Controls:** 2, 4, 8, 10, 15
+  - **NIST CSF 2.0:** GV.SC, PR.PS, DE.CM, RS.MI
+  - **CIS Controls v8:** 2, 4, 8, 10, 15
   - **Cybersecurity Concepts:** MSP risk, supply-chain security, remote management, ransomware
 - **Sources:**
-  - **Official / Primary:** [CISA — Kaseya VSA Supply-Chain Ransomware Attack](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-201a)
-  - **Technical Analysis:** [Kaseya — Incident Overview](https://www.kaseya.com/potential-attack-on-kaseya-vsa/)
-  - **Additional Context:** [DOJ — REvil Ransomware Arrests and Seizures](https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya)
+  - **Official / Primary:** [CISA – Kaseya VSA Supply-Chain Ransomware Attack](https://www.cisa.gov/news-events/alerts/2021/07/02/kaseya-vsa-supply-chain-ransomware-attack)
+  - **Original Vendor Reference (returned 404 during this review):** [Kaseya – Incident Overview](https://www.kaseya.com/potential-attack-on-kaseya-vsa/). Use the CISA incident-specific source above while locating an archived vendor copy.
+  - **Additional Context:** [DOJ – REvil Ransomware Arrests and Seizures](https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1297,13 +1403,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. CI jobs should receive only the secrets they need.
   3. External scripts should be pinned, verified, and monitored for change.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.DS, PR.PS, DE.CM
-  - **CIS Controls:** 3, 6, 8, 16
+  - **NIST CSF 2.0:** GV.SC, PR.DS, PR.PS, DE.CM
+  - **CIS Controls v8:** 3, 6, 8, 16
   - **Cybersecurity Concepts:** CI/CD security, secret management, integrity checking, supply chain
 - **Sources:**
-  - **Official / Primary:** [Codecov — Security Update](https://about.codecov.io/security-update/)
-  - **Technical Analysis:** [CISA — Defending Against Software Supply Chain Attacks](https://www.cisa.gov/resources-tools/resources/defending-against-software-supply-chain-attacks)
-  - **Additional Context:** [NIST — Secure Software Development Framework](https://csrc.nist.gov/Projects/ssdf)
+  - **Official / Primary:** [Codecov – Security Update](https://about.codecov.io/security-update/)
+  - **Technical Analysis:** [CISA – Defending Against Software Supply Chain Attacks](https://www.cisa.gov/resources-tools/resources/defending-against-software-supply-chain-attacks)
+  - **Additional Context:** [NIST – Secure Software Development Framework](https://csrc.nist.gov/Projects/ssdf)
+
+**Related reading:** [W4SP / WASP](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#28-w4sp--wasp-stealer) shows a different developer execution path. This is a supply-chain comparison, not a claim that W4SP was used in Codecov.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1338,13 +1448,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Concealing a breach compounds legal and ethical consequences.
   3. Push-based MFA can be defeated through fatigue and social pressure.
 - **Control Mapping:**
-  - **NIST CSF:** GV.PO, PR.AA, PR.DS, RS.CO
-  - **CIS Controls:** 3, 5, 6, 8, 17
+  - **NIST CSF 2.0:** GV.PO, PR.AA, PR.DS, RS.CO
+  - **CIS Controls v8:** 3, 5, 6, 8, 17
   - **Cybersecurity Concepts:** Secrets management, MFA fatigue, disclosure ethics, cloud identity
 - **Sources:**
-  - **Official / Primary:** [DOJ — Former Uber CSO Convicted](https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach)
-  - **Technical Analysis:** [Uber — Security Update, September 2022](https://www.uber.com/newsroom/security-update/)
-  - **Additional Context:** [FTC — Uber Data Security Settlement](https://www.ftc.gov/news-events/news/press-releases/2018/04/uber-agrees-expanded-settlement-ftc-related-privacy-security-claims)
+  - **Official / Primary:** [DOJ – Former Uber CSO Convicted](https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach)
+  - **Technical Analysis:** [Uber – Security Update, September 2022](https://www.uber.com/us/en/newsroom/security-update/)
+  - **Additional Context:** [FTC – Uber Data Security Settlement](https://www.ftc.gov/news-events/news/press-releases/2018/04/uber-agrees-expanded-settlement-ftc-related-privacy-security-claims)
+
+**Related reading:** [Information-stealer families](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#malware-categories) explain the upstream credential risk. This does not establish a particular malware family in the Uber case.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1372,19 +1486,24 @@ A working professional reference of notable cyber incidents for study, compariso
   - Data sanitization
   - Third-party access control
 - **Primary Failure Mode:** Support-process and session-management failure
-- **Estimated Loss / Impact:** All Okta Workforce Identity Cloud and Customer Identity Solution customers had some support-system information exposed in the 2023 incident, though direct session hijacking affected a smaller subset.
+- **Estimated Loss / Impact:** Okta reported exposure of support-user names and email addresses across its Workforce Identity Cloud and Customer Identity Solution customer base, excluding FedRAMP High and DoD IL4 environments. Auth0/CIC support systems were not affected. This broad contact-data exposure was distinct from the smaller set of customer sessions targeted using stolen HAR-file tokens.
 - **Lessons Learned:**
   1. Support systems are part of the security boundary.
   2. Diagnostic files should be sanitized before upload.
   3. Session tokens require revocation and monitoring after exposure.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.AA, PR.DS, DE.CM, RS.CO
-  - **CIS Controls:** 3, 5, 6, 8, 15
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.DS, DE.CM, RS.CO
+  - **CIS Controls v8:** 3, 5, 6, 8, 15
   - **Cybersecurity Concepts:** Session security, support-system risk, third-party access, token revocation
 - **Sources:**
-  - **Official / Primary:** [Okta — October 2023 Security Incident](https://sec.okta.com/articles/2023/11/unauthorized-access-to-oktas-support-case-management-system-root-cause-and-remediation/)
-  - **Technical Analysis:** [CISA — Identity and Access Management Recommended Best Practices](https://www.cisa.gov/resources-tools/resources/identity-and-access-management-recommended-best-practices-guide-administrators)
-  - **Additional Context:** [Okta — January 2022 Compromise](https://www.okta.com/blog/2022/03/updated-okta-statement-on-lapsus/)
+  - **Official / Primary:** [Okta – October 2023 Security Incident](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/)
+  - **Official / Primary (scope update):** [Okta – November 29, 2023 Contact-Data Exposure Update](https://sec.okta.com/articles/october-security-incident-recommended-actions/)
+  - **General Defensive Guidance:** [CISA – Identity and Access Management Recommended Best Practices](https://www.cisa.gov/resources-tools/resources/identity-and-access-management-recommended-best-practices-guide-administrators)
+  - **Additional Context:** [Okta – January 2022 Compromise](https://www.okta.com/blog/2022/03/updated-okta-statement-on-lapsus/)
+
+**Related reading:** [Identity recovery](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#2-identity-must-be-recovered-separately-from-the-endpoint) connects token exposure to response.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1417,13 +1536,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Build systems need isolation from ordinary workstation activity.
   3. Digital signatures do not prove the build environment was uncompromised.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, ID.AM, PR.PS, DE.CM
-  - **CIS Controls:** 1, 2, 4, 8, 16
+  - **NIST CSF 2.0:** GV.SC, ID.AM, PR.PS, DE.CM
+  - **CIS Controls v8:** 1, 2, 4, 8, 16
   - **Cybersecurity Concepts:** Cascading supply chain, secure builds, developer security, code signing
 - **Sources:**
-  - **Official / Primary:** [3CX — Security Incident Update](https://www.3cx.com/blog/news/security-incident-updates/)
-  - **Technical Analysis:** [Mandiant — 3CX Software Supply Chain Compromise](https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise)
-  - **Additional Context:** [CISA — 3CX DesktopApp Compromise](https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp)
+  - **Official / Primary:** [3CX – Security Incident Update](https://www.3cx.com/blog/news/security-incident-updates/)
+  - **Technical Analysis:** [Mandiant – 3CX Software Supply Chain Compromise](https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise)
+  - **Additional Context:** [CISA – 3CX DesktopApp Compromise](https://www.cisa.gov/news-events/alerts/2023/03/30/supply-chain-attack-against-3cxdesktopapp)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1455,13 +1576,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Customer loyalty data requires strong segmentation and minimization.
   3. Similar entry methods can produce very different operational impacts.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, PR.AA, PR.DS, RS.CO
-  - **CIS Controls:** 3, 5, 6, 15, 17
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.DS, RS.CO
+  - **CIS Controls v8:** 3, 5, 6, 15, 17
   - **Cybersecurity Concepts:** Identity proofing, vendor risk, social engineering, extortion
 - **Sources:**
   - **Official / Primary:** [Caesars Entertainment SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1590895/000119312523234305/d524203d8k.htm)
-  - **Technical Analysis:** [CISA — Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
-  - **Additional Context:** [FBI — Scattered Spider Tactics](https://www.fbi.gov/news/stories/fbi-shares-tactics-of-notorious-hacker-group-scattered-spider)
+  - **Technical Analysis:** [CISA – Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
+  - **Additional Context:** [FBI – Scattered Spider Tactics](https://www.fbi.gov/news/stories/fbi-shares-tactics-of-notorious-hacker-group-scattered-spider)
+
+**Related reading:** [MGM incident](#17-mgm-resorts-cyberattack) and [comparative case study](#36-mgm-and-caesars-comparative-case-study).
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1494,13 +1619,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Token validation must enforce strict issuer and audience boundaries.
   3. Security-relevant cloud logs should be broadly available.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.DS, DE.CM, RS.AN
-  - **CIS Controls:** 5, 6, 8
+  - **NIST CSF 2.0:** PR.AA, PR.DS, DE.CM, RS.AN
+  - **CIS Controls v8:** 5, 6, 8
   - **Cybersecurity Concepts:** Cloud identity, token forgery, key management, tenant isolation
 - **Sources:**
-  - **Official / Primary:** [CISA Cyber Safety Review Board — Review of the Summer 2023 Microsoft Exchange Online Intrusion](https://www.cisa.gov/resources-tools/resources/cyber-safety-review-board-review-summer-2023-microsoft-exchange-online-intrusion)
-  - **Technical Analysis:** [Microsoft — Analysis of Storm-0558 Techniques](https://www.microsoft.com/en-us/security/blog/2023/07/14/analysis-of-storm-0558-techniques-for-unauthorized-email-access/)
-  - **Additional Context:** [CISA — Enhanced Monitoring to Detect APT Activity Targeting Outlook Online](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-193a)
+  - **Official / Primary:** [CISA Cyber Safety Review Board – Review of the Summer 2023 Microsoft Exchange Online Intrusion](https://www.cisa.gov/resources-tools/resources/cyber-safety-review-board-review-summer-2023-microsoft-exchange-online-intrusion)
+  - **Technical Analysis:** [Microsoft – Analysis of Storm-0558 Techniques](https://www.microsoft.com/en-us/security/blog/2023/07/14/analysis-of-storm-0558-techniques-for-unauthorized-email-access/)
+  - **Additional Context:** [CISA – Enhanced Monitoring to Detect APT Activity Targeting Outlook Online](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-193a)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1533,15 +1660,19 @@ A working professional reference of notable cyber incidents for study, compariso
 - **Lessons Learned:**
   1. Cloud platforms cannot compensate for unmanaged customer credentials.
   2. Infostealer exposure should trigger credential rotation.
-  3. Service accounts and contractors require the same MFA and lifecycle controls as employees.
+  3. Human contractor accounts require MFA and lifecycle controls; noninteractive service accounts need strong authentication and credential-lifecycle controls appropriate to their workloads.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, DE.CM, RS.AN, GV.SC
-  - **CIS Controls:** 5, 6, 8, 10, 15
+  - **NIST CSF 2.0:** PR.AA, DE.CM, RS.AN, GV.SC
+  - **CIS Controls v8:** 5, 6, 8, 10, 15
   - **Cybersecurity Concepts:** Shared responsibility, infostealers, cloud IAM, MFA, credential hygiene
 - **Sources:**
-  - **Official / Primary:** [Snowflake — Findings from Investigation of Targeted Campaign](https://www.snowflake.com/en/blog/unc5537-targeted-snowflake-customer-instances/)
-  - **Technical Analysis:** [Mandiant — UNC5537 Targets Snowflake Customer Instances](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)
-  - **Additional Context:** [CISA — Secure Cloud Business Applications](https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project)
+  - **Official / Primary:** [Snowflake – Findings from Investigation of Targeted Campaign](https://www.snowflake.com/en/blog/unc5537-targeted-snowflake-customer-instances/)
+  - **Technical Analysis:** [Mandiant – UNC5537 Targets Snowflake Customer Instances](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)
+  - **Additional Context:** [CISA – Secure Cloud Business Applications](https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba-project)
+
+**Related reading:** [Identity recovery after malware](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#2-identity-must-be-recovered-separately-from-the-endpoint). The general malware examples do not identify the family responsible for every stolen account.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1575,13 +1706,17 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Segmentation, containment, continuity, and executive decisions matter after compromise.
   3. Comparative incident analysis can reveal more than studying one event in isolation.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.IR, RS.MI, RC.RP
-  - **CIS Controls:** 5, 6, 12, 15, 17
+  - **NIST CSF 2.0:** PR.AA, PR.IR, RS.MI, RC.RP
+  - **CIS Controls v8:** 5, 6, 12, 15, 17
   - **Cybersecurity Concepts:** Identity proofing, resilience, containment, extortion decisions
 - **Sources:**
   - **Official / Primary:** [MGM SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/789570/000119312523251667/d461062d8k.htm)
   - **Official / Primary:** [Caesars SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1590895/000119312523234305/d524203d8k.htm)
-  - **Technical Analysis:** [CISA — Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
+  - **Technical Analysis:** [CISA – Scattered Spider Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
+
+**Related reading:** [MGM](#17-mgm-resorts-cyberattack) and [Caesars](#33-caesars-entertainment-social-engineering-incident) retain their individual case details. The comparison does not establish that payment alone caused either operational outcome.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1615,13 +1750,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Transaction approvals should be independently validated.
   3. Coordinated physical activity can be part of a cyberattack.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, PR.DS, DE.AE, DE.CM
-  - **CIS Controls:** 5, 6, 8, 12, 13
+  - **NIST CSF 2.0:** PR.AA, PR.DS, DE.AE, DE.CM
+  - **CIS Controls v8:** 5, 6, 8, 12, 13
   - **Cybersecurity Concepts:** Payment security, transaction integrity, cyber-enabled fraud, segmentation
 - **Sources:**
-  - **Official / Primary:** [CISA — FASTCash 2.0: North Korea's BeagleBoyz Robbing Banks](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-239a)
-  - **Technical Analysis:** [CISA — FASTCash for UNIX](https://www.cisa.gov/news-events/analysis-reports/ar18-275a)
-  - **Additional Context:** [DOJ — North Korean Military Hackers Indicted](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and)
+  - **Official / Primary:** [CISA – FASTCash 2.0: North Korea's BeagleBoyz Robbing Banks](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-239a)
+  - **Technical Analysis:** [CISA – FASTCash for UNIX](https://www.cisa.gov/news-events/analysis-reports/ar18-275a)
+  - **Additional Context:** [DOJ – North Korean Military Hackers Indicted](https://www.justice.gov/archives/opa/pr/three-north-korean-military-hackers-indicted-wide-ranging-scheme-commit-cyberattacks-and)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1657,53 +1794,67 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Removing one infected host is insufficient without enterprise hunting.
   3. Malware ecosystems blur the line between access brokers and ransomware groups.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AT, DE.CM, RS.AN, RS.MI
-  - **CIS Controls:** 8, 9, 10, 13, 17
+  - **NIST CSF 2.0:** PR.AT, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 8, 9, 10, 13, 17
   - **Cybersecurity Concepts:** Malware ecosystems, initial access brokers, lateral movement, ransomware precursors
 - **Sources:**
-  - **Official / Primary:** [DOJ — Trickbot Malware Cybercrime Enterprise Charges](https://www.justice.gov/opa/pr/latvian-national-charged-alleged-role-transnational-cybercrime-organization)
-  - **Technical Analysis:** [CISA — TrickBot Malware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-266a)
-  - **Additional Context:** [MITRE ATT&CK — Wizard Spider](https://attack.mitre.org/groups/G0102/)
+  - **Official / Primary:** [DOJ – Trickbot Malware Cybercrime Enterprise Charges](https://www.justice.gov/opa/pr/latvian-national-charged-alleged-role-transnational-cybercrime-organization)
+  - **Technical Analysis:** [CISA – TrickBot Malware](https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-076a)
+  - **Additional Context:** [MITRE ATT&CK – Wizard Spider](https://attack.mitre.org/groups/G0102/)
+
+**Related reading:** [TrickBot](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#4-trickbot), [Ryuk](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#23-ryuk), and [Conti](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#24-conti).
+
+[Back to index](#incident-index)
 
 ---
 
-## 39. Hot Topic Credential-Stuffing Breach
+<a id="39-hot-topic-credential-stuffing-breach"></a>
 
-- **Date / Period:** Attack activity reported in 2024
-- **Target / Sector:** Hot Topic, BoxLunch, and Torrid customer accounts
-- **Vector and Vulnerability:** Public reporting described credential stuffing using passwords obtained from prior unrelated breaches, with weak or absent MFA and account protections increasing exposure.
-- **Attribution:** A threat actor using the name Satanic claimed the data. No reliable public identity attribution.
+## 39. Hot Topic Account Attacks and Data Breach
+
+> **Correction for review (October 24, 2026):** The previous entry combined two different events. Hot Topic's notification describes credential-stuffing attacks in November 2023; the large dataset reported in October 2024 is a separate case. The 2024 access path should not be presented as confirmed consumer credential stuffing.
+
+- **Date / Period:** November 18–19 and 25, 2023 account attacks, notified in 2024; separate October 2024 data breach
+- **Target / Sector:** Hot Topic Rewards accounts in 2023; Hot Topic customer data and claimed related retail datasets in 2024
+- **Vector and Vulnerability:** Hot Topic confirmed automated use of valid credentials obtained from an unrelated source in the 2023 attacks. For the separate 2024 theft, Hudson Rock assessed a possible infostealer-related credential path. That assessment is not a victim-confirmed forensic reconstruction.
+- **Attribution:** An actor using the name Satanic advertised the 2024 data. That is a criminal claim, not verified identification of the intruder. No reliable public identity attribution is established here.
 - **Tools / Tactics Used:**
-  - Credential stuffing
-  - Automated login attempts
-  - Reused passwords
-  - Account-data collection
-  - Underground data sale
-- **Interesting Takeaway / Distinctive Feature:** The incident demonstrates how one organization can suffer a major breach without its own passwords necessarily being cracked or its core infrastructure directly exploited.
+  - Credential stuffing, automated login attempts, and reused passwords in the 2023 account attacks
+  - Suspected infostealer-obtained credentials in the 2024 case, based on researcher assessment
+  - Customer-data theft and underground data sale claims in 2024
+- **Interesting Takeaway / Distinctive Feature:** Consumer account takeover and theft of a large customer dataset are different events. Both can involve valid credentials, but one does not establish the access method used in the other.
 - **Human Factors:**
-  - Password reuse across services
-  - Consumer accounts lacked MFA
-  - Organizations often have limited visibility into credentials stolen elsewhere
+  - Password reuse creates account-takeover exposure
+  - Credentials stolen from an endpoint can create separate enterprise exposure
+  - Lack of visibility into credentials stolen elsewhere complicates defense
+  - Similar company names and publication dates can cause different incidents to be combined incorrectly
 - **Security Principle Reinforced:**
-  - Unique passwords
-  - Password managers
+  - Unique passwords and password managers
   - MFA
-  - Bot detection
-  - Breached-password screening
-- **Primary Failure Mode:** Credential reuse and account-protection failure
-- **Estimated Loss / Impact:** Public reporting described data associated with hundreds of millions of records, although counts and uniqueness require caution.
+  - Bot detection and breached-password screening
+  - Endpoint and enterprise-identity security
+  - Source verification before assigning an initial-access method
+- **Primary Failure Mode:** Credential reuse and account protection in the 2023 attacks; the complete 2024 access path remains unconfirmed in the primary material reviewed here
+- **Estimated Loss / Impact:** The 2023 notice said Hot Topic could not distinguish unauthorized logins from legitimate activity and did not establish confirmed account-data access. For October 2024, Have I Been Pwned records approximately 57 million unique email addresses. Much larger advertised record counts are not established counts of distinct people.
 - **Lessons Learned:**
-  1. Credential stuffing turns old breaches into new incidents.
+  1. Credential stuffing turns old breaches into new account-takeover attempts.
   2. MFA and breached-password detection reduce account-takeover risk.
-  3. Record counts should be validated before being treated as unique victims.
+  3. An infostealer infection can expose work credentials even when the enterprise platform itself is not exploited.
+  4. Record counts, unique email addresses, and unique people are different measures.
+  5. Keep incident dates, victim disclosures, researcher assessments, and criminal claims separate.
 - **Control Mapping:**
-  - **NIST CSF:** PR.AA, DE.CM, RS.AN
-  - **CIS Controls:** 5, 6, 8
-  - **Cybersecurity Concepts:** Credential stuffing, password reuse, bot mitigation, account takeover
+  - **NIST CSF 2.0:** PR.AA, DE.CM, RS.AN
+  - **CIS Controls v8:** 5, 6, 8, 10
+  - **Cybersecurity Concepts:** Credential stuffing, password reuse, bot mitigation, account takeover, infostealers, evidence quality
 - **Sources:**
-  - **Official / Primary:** [FTC — Credential Stuffing Guidance](https://www.ftc.gov/business-guidance/blog/2020/01/credential-stuffing-attack-was-sitting-ducks)
-  - **Technical Analysis:** [CISA — Implementing Phishing-Resistant MFA](https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa)
-  - **Additional Context:** [Have I Been Pwned — Password Reuse and Breach Awareness](https://haveibeenpwned.com/)
+  - **Official / Primary:** [Hot Topic notice filed with the California Attorney General: November 2023 account attacks](https://oag.ca.gov/system/files/Hot%20Topic%20Notice%20of%20Data%20Breach.pdf)
+  - **Original Research / Assessment:** [Hudson Rock: October 2024 suspected infostealer connection and criminal data-sale claims](https://www.infostealers.com/article/largest-retail-breach-in-history-350-million-hot-topic-customers-personal-and-payment-data-exposed-as-a-result-of-infostealer-infection/)
+  - **Dataset Reference:** [Have I Been Pwned: Hot Topic, October 2024](https://haveibeenpwned.com/breach/HotTopic)
+  - **General Guidance (original references; not evidence of the 2024 entry vector):** [FTC: Credential Stuffing Guidance](https://www.ftc.gov/business-guidance/blog/2020/01/credential-stuffing-attack-was-sitting-ducks), [CISA: Implementing Phishing-Resistant MFA](https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa), and [Have I Been Pwned](https://haveibeenpwned.com/)
+
+**Related reading:** [Infostealer and identity-remediation concepts](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#2-identity-must-be-recovered-separately-from-the-endpoint), without assigning an unconfirmed family.
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1738,13 +1889,15 @@ A working professional reference of notable cyber incidents for study, compariso
   2. Repeated incidents should trigger enterprise-wide root-cause and governance review.
   3. Legacy data should be retired when no longer needed.
 - **Control Mapping:**
-  - **NIST CSF:** ID.AM, GV.RM, PR.PS, DE.CM, RC.IM
-  - **CIS Controls:** 1, 2, 4, 7, 17
+  - **NIST CSF 2.0:** ID.AM, GV.RM, PR.PS, DE.CM, ID.IM
+  - **CIS Controls v8:** 1, 2, 4, 7, 17
   - **Cybersecurity Concepts:** Technical debt, secure development, change control, legacy risk, lessons learned
 - **Sources:**
-  - **Official / Primary:** [Casio — Unauthorized Access to ClassPad.net Development Environment](https://www.casio.com/intl/news/2023/1020-incident/)
-  - **Official / Primary:** [Casio — Investigation of Unauthorized System Access](https://www.casio.com/intl/news/2024/1011-incident/)
-  - **Technical Analysis:** [CISA — Ransomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)
+  - **Official / Primary:** [Casio – October 18, 2023 ClassPad.net Unauthorized-Access Notice](https://world.casio.com/news/2023/1018-incident/)
+  - **Official / Primary:** [Casio – October 11, 2024 Ransomware and Information-Leak Notice](https://world.casio.com/news/2024/1011-incident/)
+  - **Technical Analysis:** [CISA – Ransomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1753,8 +1906,8 @@ A working professional reference of notable cyber incidents for study, compariso
 - **Date / Period:** June 2026 theft; lawsuit filed July 29, 2026; public reporting July–August 2026
 - **Target / Sector:** Netflix offices and the producers of *Fortitude*; media, entertainment, intellectual property, and third-party information custody
 - **Vector and Vulnerability:** According to the producers’ civil complaint, an unencrypted master-quality copy of the unreleased film was hand-delivered to Netflix for acquisition review. Netflix later informed the filmmakers that multiple drives had been stolen from desks at its Hollywood facility, including the drive containing *Fortitude*. This was primarily a physical-security, removable-media, and information-custody incident rather than a network intrusion.
-- **Attribution:** The thief or thieves have not been publicly identified. The civil dispute remains unresolved. Netflix disputes that it bears the risk of loss and states that the film was delivered without proper industry-standard safeguards.  
-  Confidence: **confirmed theft and loss of the drive; disputed civil responsibility and damages**
+- **Attribution:** The thief or thieves have not been publicly identified. The cited July 2026 reporting describes an unresolved civil dispute; its later procedural status has not been rechecked here. Netflix disputes that it bears the risk of loss and states that the film was delivered without proper industry-standard safeguards.  
+  Confidence: **reported theft and loss of the drive; disputed civil responsibility and damages; the complaint itself was not directly reviewed for this update**
 - **Tools / Tactics Used:**
   - Physical theft of portable storage
   - Unauthorized possession of unencrypted media
@@ -1787,13 +1940,15 @@ A working professional reference of notable cyber incidents for study, compariso
   5. Confidentiality loss can create serious business impact even when availability and backup copies are unaffected.
   6. Security controls should be based on the value of the information, not the replacement cost of the storage device.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, ID.AM, PR.AA, PR.DS, PR.PS, DE.CM, RS.CO
-  - **CIS Controls:** 1, 3, 5, 6, 8, 10, 15
+  - **NIST CSF 2.0:** GV.SC, ID.AM, PR.AA, PR.DS, PR.PS, DE.CM, RS.CO
+  - **CIS Controls v8:** 1, 3, 5, 6, 8, 10, 15
   - **Cybersecurity Concepts:** Encryption at rest, removable media, chain of custody, intellectual-property protection, third-party risk, data loss prevention, information classification
 - **Sources:**
-  - **Primary / Legal Context:** Civil complaint filed by the producers; allegations remain subject to litigation.
-  - **Additional Context:** [Reuters — Producer sues Netflix for $105 million over missing Nicolas Cage movie](https://www.reuters.com/legal/litigation/producer-sues-netflix-105-million-over-missing-nicolas-cage-movie-2026-07-30/)
-  - **Additional Context:** [The Guardian — Netflix sued for $105m over stolen Nicolas Cage war thriller](https://www.theguardian.com/film/2026/jul/30/netflix-sued-nicolas-cage-war-thriller)
+  - **Primary / Legal Context (not directly reviewed):** Civil complaint filed by the producers, described in the reporting below; allegations remain subject to litigation.
+  - **Additional Context:** [Reuters – Producer sues Netflix for $105 million over missing Nicolas Cage movie](https://www.reuters.com/legal/litigation/producer-sues-netflix-105-million-over-missing-nicolas-cage-movie-2026-07-30/)
+  - **Additional Context:** [The Guardian – Netflix sued for $105m over stolen Nicolas Cage war thriller](https://www.theguardian.com/film/2026/jul/30/netflix-sued-nicolas-cage-war-thriller)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -1842,19 +1997,558 @@ A working professional reference of notable cyber incidents for study, compariso
   7. Asset inventories must include connections installed by vendors and integrators, including cellular modems that may not appear in ordinary enterprise network scans.
   8. Attribution should remain explicitly provisional until technical and government evidence supports a stronger conclusion.
 - **Control Mapping:**
-  - **NIST CSF:** GV.SC, ID.AM, ID.RA, PR.AA, PR.IR, PR.PS, DE.CM, RS.MI, RC.RP
-  - **CIS Controls:** 1, 4, 5, 6, 8, 12, 13, 15, 17
+  - **NIST CSF 2.0:** GV.SC, ID.AM, ID.RA, PR.AA, PR.IR, PR.PS, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 1, 4, 5, 6, 8, 12, 13, 15, 17
   - **Cybersecurity Concepts:** Operational technology, SCADA/ICS security, critical infrastructure, PLC security, remote access, segmentation, asset inventory, manual fallback, resilience, third-party access, attribution confidence
 - **Sources:**
-  - **Official / Primary:** [EPA — EPA, FBI, CISA, NSA Joint Cybersecurity Advisory Regarding Iranian-Affiliated Cyber Attacks, April 7, 2026](https://www.epa.gov/newsreleases/epa-fbi-cisa-nsa-issue-joint-cybersecurity-advisory-water-system-regarding-iranian)
-  - **Official / Primary:** [CISA — Water and Wastewater Systems Sector cybersecurity resources](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-systems-sector)
-  - **Additional Context:** [CBS News — U.S. investigating if Iran was behind cyberattack on water systems in 7 states](https://www.cbsnews.com/news/us-investigating-iran-cyberattack-minnesota-water-systems/)
-  - **Additional Context:** [CBS News — At least 12 states report cyberattacks on water systems possibly linked to Iran-backed hackers](https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/)
-  - **Additional Context:** [Reuters — Trump says Iran not to blame for Minnesota cyberattack](https://www.reuters.com/world/us/trump-says-iran-not-blame-minnesota-cyber-attack-2026-07-31/)
+  - **Official / Primary:** [EPA – EPA, FBI, CISA, NSA Joint Cybersecurity Advisory Regarding Iranian-Affiliated Cyber Attacks, April 7, 2026](https://www.epa.gov/newsreleases/epa-fbi-cisa-nsa-issue-joint-cybersecurity-advisory-water-system-regarding-iranian)
+  - **Official / Primary:** [CISA – Water and Wastewater Systems Sector cybersecurity resources](https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-systems-sector)
+  - **Additional Context:** [CBS News – U.S. investigating if Iran was behind cyberattack on water systems in 7 states](https://www.cbsnews.com/news/us-investigating-iran-cyberattack-minnesota-water-systems/)
+  - **Additional Context:** [CBS News – At least 12 states report cyberattacks on water systems possibly linked to Iran-backed hackers](https://www.cbsnews.com/news/more-states-water-systems-cyberattacks-iran-backed-hackers/)
+  - **Additional Context:** [Reuters – Trump says Iran not to blame for Minnesota cyberattack](https://www.reuters.com/world/us/trump-says-iran-not-blame-minnesota-cyber-attack-2026-07-31/)
+
+**Related reading:** [2015 Ukraine grid case](#8-ukraine-power-grid-attack) illustrates manual fallback in a different sector and campaign. Shared lessons do not establish shared actors or malware.
+
+[Back to index](#incident-index)
 
 ---
 
-## AI Research Prompt Template — Cyber Incident Reference
+## 43. Dread / GoBalance Onion-Service Identity Takeovers
+
+- **Date / Period:** October 5–7, 2026; source review October 24, 2026
+- **Target / Sector:** Dread forum onion addresses and other services reportedly using GoBalance
+- **Vector and Vulnerability:** An onion-service signing-key compromise enabled address impersonation. Dread administrators initially described an accidental key upload. Subsequent takeover of a second address led to acknowledgment of a GoBalance cryptographic flaw. Separate the operator account from the researcher reconstruction.
+- **Attribution:** An administrator of rival Conclave claimed involvement. Identity, database-theft claims, and the complete sequence are not independently established here. Confidence: **reported participant claims; stronger technical evidence for the cryptographic weakness**.
+- **Tools / Tactics Used:**
+  - Compromised signing capability and malicious service descriptors
+  - Address redirection and impersonation
+  - Potential credential interception; database access is not established by address control
+- **Interesting Takeaway / Distinctive Feature:** The identity that users connect to can be taken over even when the legitimate backend remains intact. Restoring the server does not restore a compromised cryptographic identity.
+- **Human Factors:**
+  - The reported accidental archive upload illustrates how much trust can rest with one privileged operator.
+  - Study interpretation: independent deployment review and secret scanning should protect critical releases, rather than relying entirely on operator memory.
+- **Security Principle Reinforced:**
+  - Cryptographic review
+  - Separation of duties
+  - Secret handling and deployment verification
+  - Independent recovery communications
+- **Primary Failure Mode:** Cryptographic trust failure, with a separately reported operational key-handling failure
+- **Estimated Loss / Impact:** Reported takeovers, redirection, service disruption, and loss of trust. No verified financial total or demonstrated database theft is established by the cited report.
+- **Lessons Learned:**
+  1. Distinguish address/key compromise from server or database compromise.
+  2. Replace compromised key material and establish a trusted way to communicate the replacement identity.
+  3. Check whether backup addresses share the vulnerable implementation before declaring them safe.
+  4. Require independent verification for deployments containing high-value secrets.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.RR, PR.AA, PR.DS, PR.PS, RS.CO
+  - **CIS Controls v8:** 3, 4, 6, 16, 17
+  - **Cybersecurity Concepts:** Cryptographic identity, operator trust, dual control, secure deployment, attribution limits
+- **Sources:**
+  - **Original Research:** [Searchlight Cyber: technical analysis and reconstructed timeline, October 8, 2026](https://www.slcyber.io/research/leaking-the-keys-to-the-kingdom-how-a-single-slip-handed-over-a-darknet-empire)
+
+**Related reading:** [eMudhra](#44-emudhra-intermediate-ca-key-compromise) and [DigiNotar](#23-diginotar-certificate-authority-compromise) provide different examples of cryptographic trust failure. The reported GoBalance flaw is not a claim that Tor or the original OnionBalance implementation was broken.
+
+[Back to index](#incident-index)
+
+---
+
+## 44. eMudhra Intermediate-CA Key Compromise
+
+- **Date / Period:** Keys created April 30, 2025; reported October 17, 2026; source review October 24, 2026
+- **Target / Sector:** eMudhra public-trust intermediate certificate authorities and relying applications
+- **Vector and Vulnerability:** Eight intermediate-CA keys were reported recoverable because they were cryptographically weak. eMudhra described a faulty ceremony step that produced a second set of weak keys, followed by selection of that set. Its exact root-cause investigation remained open in the cited update. This is not evidence that an attacker breached the CA network.
+- **Attribution:** An independent researcher reported proof of key control to root programs. No malicious operator or prior exploitation is established by the reviewed evidence. Confidence: **confirmed key weakness; incomplete root-cause and abuse history**.
+- **Tools / Tactics Used:**
+  - Recovery of weak private keys
+  - Potential unauthorized certificate issuance and impersonation
+  - Revocation, browser/root-program distrust, and trust-store updates
+- **Interesting Takeaway / Distinctive Feature:** An HSM certification and a completed audit do not independently prove that the correct, strong key was actually certified and published.
+- **Human Factors:**
+  - eMudhra said the problem passed through two audit cycles.
+  - Study interpretation: ceremony output, certificate public keys, and independently verified key properties must agree; procedural sign-off is insufficient.
+- **Security Principle Reinforced:**
+  - Independent cryptographic validation
+  - Key-ceremony dual control
+  - Trust-store lifecycle management
+  - Vendor incident transparency
+- **Primary Failure Mode:** Key-generation/selection process and validation failure in a trust provider
+- **Estimated Loss / Impact:** Systemic certificate-trust exposure and distrust/remediation work. eMudhra said affected intermediates had issued no end-entity certificates; that does not remove the risk of forged issuance by someone who recovered the keys. No verified stolen-data or financial-loss total is asserted.
+- **Lessons Learned:**
+  1. Verify published key material, not merely the equipment or paperwork used to create it.
+  2. Keep key recovery capability, observed certificate abuse, and infrastructure intrusion as separate findings.
+  3. Assess non-browser relying parties and devices with weak revocation/update support.
+  4. Track root-program actions by product and date rather than assuming one revocation instantly protects every client.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, GV.OV, PR.AA, PR.DS, DE.CM
+  - **CIS Controls v8:** 3, 4, 8, 15
+  - **Cybersecurity Concepts:** PKI, weak keys, audit effectiveness, trust anchors, revocation, residual risk
+- **Sources:**
+  - **Primary Incident Record:** [Mozilla Bug 2083449: reports, evidence, and CA responses](https://bugzilla.mozilla.org/show_bug.cgi?id=2083449)
+  - **Victim / Vendor Disclosure:** [eMudhra: incident statement and investigation updates](https://emudhra.com/en/post/certificate-security-incident)
+  - **Technical Response:** [Cloudflare: affected certificates and relying-party risk](https://blog.cloudflare.com/emudhra-certificate-compromise/)
+
+**Related reading:** [DigiNotar](#23-diginotar-certificate-authority-compromise) involved a different CA compromise mechanism. [Dread / GoBalance](#43-dread--gobalance-onion-service-identity-takeovers) provides another key/identity comparison.
+
+[Back to index](#incident-index)
+
+---
+
+## 45. PHP2Shell Critical-Runtime Vulnerabilities and Exploitation Reports
+
+- **Date / Period:** Emergency security releases October 21, 2026; source review October 24, 2026
+- **Target / Sector:** Servers and applications using affected PHP runtimes
+- **Vector and Vulnerability:** CVE-2026-109618 concerns out-of-memory error handling that can leave invalid request memory; CVE-2026-109619 concerns stale state surviving across requests. The PHP project classified both as critical RCE issues. Application topology and request handling affect exposure; this entry does not assume every PHP website was compromised.
+- **Attribution:** No single actor attribution. watchTowr reported exploitation observations from its honeypot network beginning October 21. That report does not establish a verified global victim count. Confidence: **confirmed vendor advisories; researcher-reported exploitation telemetry**.
+- **Tools / Tactics Used:**
+  - Remote exploitation of runtime memory/state handling
+  - Internet scanning and exploit attempts reported by researchers
+  - Potential subsequent web shells, credential access, or lateral movement; these require victim-specific evidence
+- **Interesting Takeaway / Distinctive Feature:** Updating a CMS or plugin does not necessarily replace the underlying language runtime. A patched file on disk also does not prove every long-lived worker is running it.
+- **Human Factors:**
+  - Study interpretation: application teams, hosting providers, and infrastructure staff need a clear owner for runtime inventory and patch verification.
+  - Unsupported branches and unknown container images make a rapid exposure assessment harder.
+- **Security Principle Reinforced:**
+  - Runtime and dependency inventory
+  - Emergency patching
+  - Deployment verification
+  - Post-exploitation assessment
+- **Primary Failure Mode:** Software memory-safety defect, compounded where runtime ownership and visibility are weak
+- **Estimated Loss / Impact:** Broad remediation demand; no authoritative global compromise or financial-loss total is asserted. Exposure counts, vulnerable installations, exploit attempts, and confirmed victims are different measures.
+- **Lessons Learned:**
+  1. Use the specific vendor advisory and distribution backport status to identify affected deployments.
+  2. The October 21 fixed supported-branch releases were 8.2.35, 8.3.36, 8.4.27, and 8.5.12; use a later fixed release or an appropriate vendor package when applying this historical lesson.
+  3. Restart relevant workers/services and verify deployed runtime state after updating.
+  4. Treat exposure reduction as temporary containment; the PHP advisory says there is no complete mitigation replacing the fix.
+  5. Investigate possible earlier compromise separately from patch installation.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** ID.AM, ID.RA, PR.PS, DE.CM, RS.MI
+  - **CIS Controls v8:** 1, 2, 7, 8, 16
+  - **Cybersecurity Concepts:** Runtime security, memory safety, emergency patching, software inventory, vulnerability versus compromise
+- **Sources:**
+  - **Vendor Advisory:** [PHP: CVE-2026-109618, RCE via OOM corruption](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w)
+  - **Vendor Advisory:** [PHP: CVE-2026-109619, RCE via stale global state](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp)
+  - **Official Release Record:** [PHP: October 2026 security releases](https://www.php.net/archive/2026.php)
+  - **Researcher Telemetry:** [watchTowr: PHP2Shell FAQ and reported exploitation observations](https://watchtowr.com/intelligence/php-cve-2026-109618-faq/)
+
+**Related reading:** [Log4Shell](#15-log4shell-exploitation) illustrates a different hidden-component exposure problem. [eMudhra](#44-emudhra-intermediate-ca-key-compromise) was a separate simultaneous event, not an established technical exploit chain.
+
+[Back to index](#incident-index)
+
+---
+
+## 46. French Supermarket Refrigeration-System Attacks / Danfoss
+
+- **Date / Period:** Attacks reported October 2026; related Team82 research published August 9, 2026; source review October 24, 2026
+- **Target / Sector:** French supermarket refrigeration operations and internet-accessible refrigeration controllers
+- **Vector and Vulnerability:** Published reporting described attacks on Danfoss refrigeration systems. Separately, Team82 demonstrated weaknesses in AK-SM 800A management functionality, including a code-of-the-day authentication mechanism, command injection, and configuration injection. Claroty explicitly said the attack path in the French incidents was unconfirmed.
+- **Attribution:** No independently established actor attribution in the reviewed primary research. Confidence: **reported operational incidents; confirmed researcher-demonstrated vulnerabilities; unknown incident entry path**.
+- **Tools / Tactics Used:**
+  - Reported interference with refrigeration operation
+  - Research-demonstrated authentication weakness and management-interface RCE
+  - Internet-exposure discovery; no assumption that every demonstrated flaw was used in the attacks
+- **Interesting Takeaway / Distinctive Feature:** A controller governing temperature can create business and safety consequences without a conventional enterprise-wide breach. The existence of a useful exploit does not prove how a particular outage happened.
+- **Human Factors:**
+  - Study interpretation: remote vendor access, undocumented maintenance functions, and internet exposure require the same ownership discipline as business IT.
+  - Physical operators need an independent way to recognize and respond to unsafe process changes.
+- **Security Principle Reinforced:**
+  - Remove unnecessary OT exposure
+  - Controller/firmware inventory
+  - Independent process alarms
+  - Safe manual fallback and vendor access control
+- **Primary Failure Mode:** Reported cyber-physical disruption with incompletely established causation; related research exposes authentication and input-validation weaknesses
+- **Estimated Loss / Impact:** Reported food spoilage and financial loss. This guide does not carry forward the transcript’s large store-count or loss estimates as verified totals; the cited sources do not establish those figures.
+- **Lessons Learned:**
+  1. Document whether controllers are externally reachable, including vendor-installed paths.
+  2. Apply vendor-supported firmware fixes and validate authentication and configuration afterward.
+  3. Separate research findings, incident reports, and inferred attack chains in the case record.
+  4. Test temperature alarms and escalation paths independent of the controller interface.
+  5. Prioritize safe refrigeration operation before reconnecting affected equipment.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, ID.AM, PR.AA, PR.PS, PR.IR, DE.CM
+  - **CIS Controls v8:** 1, 4, 7, 12, 15, 17
+  - **Cybersecurity Concepts:** Cyber-physical security, OT exposure, maintenance access, evidence quality, manual fallback
+- **Sources:**
+  - **Original Technical Research:** [Claroty Team82: vulnerabilities in Danfoss refrigeration controllers](https://blog.claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
+  - **Researcher Incident Context:** [Claroty: French supermarket attacks; incident details based on published reporting](https://blog.claroty.com/blog/france-supermarket-hacks-expose-risks-of-internet-facing-refrigeration-systems)
+  - **Research / Scope Limitation:** [Claroty Team82: firmware research; French attack path unconfirmed](https://claroty.com/team82/research/firmware-to-root-in-30-minutes-how-ai-is-changing-threat-intelligence)
+
+**Related reading:** [Water-system campaign](#42-us-water-system-cyberattack-campaign) and [Ukraine grid case](#8-ukraine-power-grid-attack) offer different OT resilience examples. No common malware or actor is implied.
+
+[Back to index](#incident-index)
+
+---
+
+## 47. Operation Shady RAT
+
+- **Date / Period:** Logs covering activity from mid-2006 through 2011; McAfee disclosure August 2011
+- **Target / Sector:** Government bodies, companies, nonprofits, and international organizations across multiple countries
+- **Vector and Vulnerability:** McAfee described spear-phishing exploits against unpatched endpoints, implant download, command-and-control access, and follow-on human-operated activity. The original report analyzed one C2 server’s logs, not complete visibility into every victim environment.
+- **Attribution:** McAfee assessed a coordinated espionage operation and inferred state-related interests from targeting. Its report did not establish a named government sponsor. Confidence: **documented technical investigation; sponsorship inference**.
+- **Tools / Tactics Used:**
+  - Targeted phishing and remote-access implants
+  - Web-based C2, including commands hidden in page comments
+  - Privilege escalation, lateral movement, additional footholds, and exfiltration
+- **Interesting Takeaway / Distinctive Feature:** Persistence turns an intrusion into continuing access to an organization’s changing work. Months inside can expose relationships, negotiations, and new systems, not merely the files present on day one.
+- **Human Factors:**
+  - Study interpretation: weak patching and limited endpoint visibility create an opening; treating one cleaned host as complete recovery can leave the wider intrusion intact.
+  - Long-term staff, vendor, and system changes should trigger renewed access review rather than assumptions that old footholds expired.
+- **Security Principle Reinforced:**
+  - Phishing resistance
+  - Endpoint hardening
+  - Long-retention telemetry
+  - Enterprise-wide scoping and eviction validation
+- **Primary Failure Mode:** Endpoint compromise followed by prolonged detection and containment gaps
+- **Estimated Loss / Impact:** McAfee documented more than 70 affected parties. Durations and counts describe that investigation’s visibility, not a verified count of every victim or proof of uninterrupted access. No consolidated financial total is asserted.
+- **Lessons Learned:**
+  1. Investigate the path from the first foothold to other identities and systems.
+  2. Build an intrusion timeline rather than treating alerts as unrelated endpoint events.
+  3. Measure recovery by loss of attacker access, including alternate footholds and credentials.
+  4. Use business context to identify what a patient adversary could learn over time.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AT, PR.PS, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 7, 8, 10, 13, 17
+  - **Cybersecurity Concepts:** Dwell time, persistence, lateral movement, espionage, organizational continuity
+- **Sources:**
+  - **Original Report (archived copy):** [Dmitri Alperovitch / McAfee: Revealed: Operation Shady RAT, 2011](https://www.archive.ientry.com/webpronews/OperationShadyRAT.pdf)
+
+**Related reading:** [Weaver Ant](#53-weaver-ant-telecommunications-espionage) supplies a later persistence/eviction comparison. [Volt Typhoon](#19-volt-typhoon-critical-infrastructure-campaign) illustrates another purpose for sustained access.
+
+[Back to index](#incident-index)
+
+---
+
+## 48. MafiaBoy Distributed Denial-of-Service Attacks
+
+- **Date / Period:** February 2000 attacks; guilty plea January 18, 2001
+- **Target / Sector:** Major internet services, including CNN, Yahoo, and eBay; compromised systems used in the operation
+- **Vector and Vulnerability:** Distributed denial-of-service traffic prevented legitimate access to victim websites. The FBI’s account also identified unauthorized access to other systems, including U.S. universities; it does not establish one uniform initial exploit for all participating hosts.
+- **Attribution:** The juvenile known as MafiaBoy pleaded guilty in Montreal Youth Court. Confidence: **high, based on the FBI’s report of the Canadian plea and joint investigation**.
+- **Tools / Tactics Used:**
+  - Unauthorized use of third-party computers
+  - Distributed traffic flooding
+  - Cross-border abuse of infrastructure and public-service availability
+- **Interesting Takeaway / Distinctive Feature:** An organization can be a victim of traffic generated by other victims. Availability defense must therefore include both service protection and preventing internal machines from becoming attack infrastructure.
+- **Human Factors:**
+  - Study interpretation: an expectation that major websites were inherently resilient can obscure upstream capacity and response dependencies.
+  - Compromised educational or institutional hosts can impose consequences on unrelated organizations.
+- **Security Principle Reinforced:**
+  - Upstream DDoS coordination
+  - System hardening
+  - Network-abuse monitoring
+  - Availability planning
+- **Primary Failure Mode:** Distributed availability attack exploiting the reach of compromised third-party infrastructure
+- **Estimated Loss / Impact:** Disruption of major commercial web services. The plea covered 56 counts, including unauthorized-access offenses; no speculative global damage estimate is used.
+- **Lessons Learned:**
+  1. Arrange upstream mitigation and escalation contacts before a traffic flood.
+  2. Monitor outbound abuse as well as inbound attacks.
+  3. Separate service availability loss from evidence of data theft.
+  4. Preserve network evidence and coordinate across providers and jurisdictions.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.PS, PR.IR, DE.CM, RS.CO, RC.RP
+  - **CIS Controls v8:** 4, 8, 12, 13, 17
+  - **Cybersecurity Concepts:** DDoS, availability, compromised infrastructure, upstream dependencies, international coordination
+- **Sources:**
+  - **Official / Primary:** [FBI: MafiaBoy Pleads Guilty, January 19, 2001](https://archives.fbi.gov/archives/news/pressrel/press-releases/mafiaboy-pleads-guilty)
+
+**Related reading:** [Estonia DDoS](#2-estonia-ddos-attacks) offers a later societal-impact comparison. [Raptor Train](#51-raptor-train--flax-typhoon-botnet) shows a different infrastructure-abuse campaign; do not assume identical aims.
+
+[Back to index](#incident-index)
+
+---
+
+## 49. ILOVEYOU / LoveLetter Worm Outbreak
+
+- **Date / Period:** May 2000, beginning May 4
+- **Target / Sector:** Windows users, enterprise email systems, government agencies, and businesses worldwide
+- **Vector and Vulnerability:** A socially persuasive email attachment executed VBScript when opened in a permissive Windows environment. The attachment appeared to be a text document because of its double extension. The worm mailed copies using the infected user’s address books and damaged selected files.
+- **Attribution:** The cited contemporary government testimony documents the outbreak, not a criminal conviction establishing authorship. This entry does not infer a legal finding from later authorship reporting.
+- **Tools / Tactics Used:**
+  - Deceptive attachment naming
+  - User-executed scripting
+  - Address-book mass mailing
+  - File modification and email-service overload
+- **Interesting Takeaway / Distinctive Feature:** A familiar sender can be part of automated propagation. The attack exploited a normal communication relationship as well as a technical execution path.
+- **Human Factors:**
+  - Curiosity and familiar-sender trust encouraged execution.
+  - Study interpretation: dangerous default file associations and hidden extensions increase reliance on user interpretation.
+  - Warnings and coordination had to keep pace with rapid spread.
+- **Security Principle Reinforced:**
+  - Attachment and script controls
+  - Safe default configuration
+  - Rapid internal warnings
+  - Containment and tested restoration
+- **Primary Failure Mode:** Socially engineered execution amplified by permissive scripting and automated message propagation
+- **Estimated Loss / Impact:** Widespread email disruption and damaged files. GAO documented effects on federal operations and weaknesses in warning coordination; this entry avoids combining inconsistent global loss estimates.
+- **Lessons Learned:**
+  1. Identify executable file types by actual type, not the displayed name alone.
+  2. Reduce unnecessary scripting and mail-client automation privileges.
+  3. Isolate infections and stop distribution paths before restoring routine mail flow.
+  4. Send concise internal guidance through a channel that remains usable during mail disruption.
+  5. Keep clean backups for overwritten data.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AT, PR.PS, DE.CM, RS.CO, RC.RP
+  - **CIS Controls v8:** 4, 9, 10, 11, 14, 17
+  - **Cybersecurity Concepts:** Email worms, deceptive extensions, social engineering, default security, warning coordination
+- **Sources:**
+  - **Official / Primary:** [GAO/T-AIMD-00-171: ILOVEYOU and agency security improvements, May 10, 2000](https://www.gao.gov/assets/t-aimd-00-171.pdf)
+  - **Official / Primary:** [GAO/T-AIMD-00-181: alert and coordination capabilities, May 18, 2000](https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm)
+
+**Related reading:** [ILOVEYOU malware behavior](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#39-iloveyou--loveletter). [Emotet](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#14-emotet) illustrates a different, later abuse of email relationships.
+
+[Back to index](#incident-index)
+
+---
+
+## 50. Sony PlayStation Network / Qriocity Breach
+
+- **Date / Period:** April 2011 compromise and shutdown; phased restoration from May 2011
+- **Target / Sector:** Sony PlayStation Network and Qriocity online-service users
+- **Vector and Vulnerability:** Sony reported an external criminal intrusion into its data-center environment and exposure of account information. The public disclosures reviewed here do not establish a complete exploit chain. Do not present disputed claims about particular server versions as a confirmed initial vector.
+- **Attribution:** No definitive actor attribution established by the cited Sony disclosures. Confidence: **confirmed victim disclosure; unknown responsible actor here**.
+- **Tools / Tactics Used:**
+  - Unauthorized network access
+  - Account-data exposure
+  - Service shutdown, investigation, and phased restoration
+- **Interesting Takeaway / Distinctive Feature:** A consumer account service is an operational dependency. Restoring availability while users distrust identity and account security is a different challenge from merely bringing servers online.
+- **Human Factors:**
+  - Study interpretation: users need clear information about exposed data, recovery steps, and service status.
+  - The restoration sequence requires coordination among security, infrastructure, customer support, and executives.
+- **Security Principle Reinforced:**
+  - Sensitive-data protection
+  - Incident communications
+  - Recovery validation
+  - Account and service resilience
+- **Primary Failure Mode:** Enterprise intrusion with major account-trust and service-continuity consequences; exact entry path incompletely public
+- **Estimated Loss / Impact:** Account-information exposure and a multi-week interruption affecting a large user base. Service return varied by region and feature; no single date is treated as complete global restoration.
+- **Lessons Learned:**
+  1. Separate confirmed exposed fields from information whose exposure remains uncertain.
+  2. Validate security changes before restoring each service tier.
+  3. Prepare account recovery and customer support for a prolonged interruption.
+  4. Keep the 2011 gaming-network case distinct from the 2014 Sony Pictures incident.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.DS, PR.IR, RS.CO, RC.RP
+  - **CIS Controls v8:** 3, 6, 8, 11, 17
+  - **Cybersecurity Concepts:** Account security, recovery sequencing, customer trust, breach disclosure, service availability
+- **Sources:**
+  - **Victim Disclosure:** [Sony: planned phased restoration and security changes, May 1, 2011](https://www.sony.com/en/SonyInfo/News/Press/201105/11-0501E/)
+  - **Victim Disclosure:** [Sony: restoration begins, May 15, 2011](https://www.sony.com/en/SonyInfo/News/Press/201105/11-0515E/)
+  - **Victim Disclosure:** [Sony: full-service restoration timetable by region, May 31, 2011](https://www.sony.com/en/SonyInfo/News/Press/201105/11-0531E/)
+
+**Related reading:** [Sony Pictures](#6-sony-pictures-entertainment-attack) is a separate incident, with different victims, effects, and attribution.
+
+[Back to index](#incident-index)
+
+---
+
+## 51. Raptor Train / Flax Typhoon Botnet
+
+- **Date / Period:** Activity investigated from 2020; major disclosure and disruption September 2024
+- **Target / Sector:** SOHO routers, cameras, video recorders, and other network/IoT devices used as infrastructure
+- **Vector and Vulnerability:** Lumen described exploitation and enrollment of edge/IoT devices into a tiered botnet using the Nosedive implant. DOJ separately described a court-authorized disruption of a PRC-linked botnet. A common campaign label does not make every device’s entry vulnerability identical.
+- **Attribution:** Lumen linked Raptor Train to Flax Typhoon; U.S. authorities identified Integrity Technology Group involvement in the disrupted infrastructure. Confidence: **strong researcher and government attribution, with claims kept tied to their respective sources**.
+- **Tools / Tactics Used:**
+  - Compromise of network and IoT devices
+  - Tiered command/control and proxy infrastructure
+  - Memory-resident Nosedive implant
+  - Centralized management and replenishment of compromised nodes
+- **Interesting Takeaway / Distinctive Feature:** A camera or router can be valuable for its network position and apparently ordinary traffic origin, even when its own stored data is unimportant.
+- **Human Factors:**
+  - Study interpretation: unmanaged firmware, unsupported devices, exposed services, and unclear ownership make infrastructure easier to reuse.
+  - A reboot that clears volatile code is not equivalent to fixing the device’s exposure.
+- **Security Principle Reinforced:**
+  - Edge-device inventory and lifecycle management
+  - Exposure reduction
+  - Network behavior monitoring
+  - Trusted firmware recovery
+- **Primary Failure Mode:** Compromised-device infrastructure at scale, sustained by weak edge-device governance
+- **Estimated Loss / Impact:** Large-scale abuse of devices across many locations. Counts vary by source, measurement date, and whether cumulative or active devices are counted; no single number is used as a universal victim total.
+- **Lessons Learned:**
+  1. Inventory cameras, routers, and appliances alongside conventional endpoints.
+  2. Patch or replace unsupported devices and restrict management reachability.
+  3. Investigate unexpected outbound traffic even to nearby or reputable-looking addresses.
+  4. After disruption or reboot, confirm the original entry path and unauthorized configurations have been removed.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** ID.AM, PR.PS, PR.IR, DE.CM, RS.MI
+  - **CIS Controls v8:** 1, 4, 7, 12, 13
+  - **Cybersecurity Concepts:** IoT botnets, edge security, proxy infrastructure, volatile malware, reinfection
+- **Sources:**
+  - **Original Research:** [Lumen Black Lotus Labs: Derailing the Raptor Train, September 18, 2024](https://www.lumen.com/blog/en-us/derailing-raptor-train)
+  - **Official / Primary:** [DOJ: court-authorized botnet disruption, September 18, 2024](https://www.justice.gov/archives/opa/pr/court-authorized-operation-disrupts-worldwide-botnet-used-peoples-republic-china-state)
+
+**Related reading:** [Nosedive](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#36-nosedive) and [Pygmy Goat](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#9-pygmy-goat) are distinct edge-device malware examples. [Volt Typhoon](#19-volt-typhoon-critical-infrastructure-campaign) is a separate actor/campaign reference.
+
+[Back to index](#incident-index)
+
+---
+
+## 52. UAT-6382 Exploitation of Cityworks
+
+- **Date / Period:** Intrusions observed beginning January 2025; Cisco Talos disclosure May 22, 2025
+- **Target / Sector:** U.S. local-government enterprise networks running Trimble Cityworks
+- **Vector and Vulnerability:** Cisco Talos observed exploitation of Cityworks deserialization RCE CVE-2025-0994, followed by reconnaissance and web-shell deployment. The adversary showed interest in utility-management systems; that is not proof of a successful OT process attack.
+- **Attribution:** Talos tracked the cluster as UAT-6382 and assessed Chinese-speaking operators with high confidence. Language and tooling do not independently establish a particular government sponsor.
+- **Tools / Tactics Used:**
+  - Public-facing application exploitation
+  - AntSword, Chopper variants, and other web shells
+  - PowerShell-based downloads
+  - TetraLoader deployment of Cobalt Strike or VShell and subsequent persistence
+- **Interesting Takeaway / Distinctive Feature:** An asset-management application can provide a route into a broader municipal network. The application’s business label does not define the consequences of its compromise.
+- **Human Factors:**
+  - Study interpretation: shared application servers and service-account privileges can connect ordinary business software to more sensitive environments.
+  - Response needs coordination among application owners, local IT, and utility operators.
+- **Security Principle Reinforced:**
+  - Application patching
+  - Web-server monitoring
+  - Service-account least privilege
+  - Segmentation and incident scoping
+- **Primary Failure Mode:** Application exploitation followed by backdoor establishment and attempted expansion
+- **Estimated Loss / Impact:** Confirmed intrusions and backdoor deployment described by Talos. No verified aggregate loss or demonstrated utility-service disruption is established by this report.
+- **Lessons Learned:**
+  1. Patch the identified Cityworks vulnerability and hunt for preexisting web shells separately.
+  2. Correlate IIS activity with child processes, downloads, and new persistence.
+  3. Review the application’s credentials and reachable systems, not just its public web directory.
+  4. Distinguish observed interest in utility systems from demonstrated control or physical impact.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** ID.AM, PR.PS, PR.AA, DE.CM, RS.AN
+  - **CIS Controls v8:** 1, 6, 7, 8, 13, 16
+  - **Cybersecurity Concepts:** Deserialization, web shells, local-government risk, service accounts, pivoting
+- **Sources:**
+  - **Original Research:** [Cisco Talos: UAT-6382 exploits Cityworks, May 22, 2025](https://blog.talosintelligence.com/uat-6382-exploits-cityworks-vulnerability/)
+
+**Related reading:** [TetraLoader](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#35-tetraloader) and [China Chopper](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#37-china-chopper). [Weaver Ant](#53-weaver-ant-telecommunications-espionage) is a different campaign using web-shell techniques.
+
+[Back to index](#incident-index)
+
+---
+
+## 53. Weaver Ant Telecommunications Espionage
+
+- **Date / Period:** Multi-year activity investigated by Sygnia; public report March 24, 2025
+- **Target / Sector:** An unnamed telecommunications provider in Asia
+- **Vector and Vulnerability:** Sygnia reconstructed an intrusion using web shells and HTTP tunneling to preserve access across servers. The report does not justify assigning one specific initial CVE to the entire multi-year intrusion.
+- **Attribution:** Sygnia assessed a China-nexus espionage cluster and named it Weaver Ant. Confidence: **researcher attribution; no specific government unit established here**.
+- **Tools / Tactics Used:**
+  - Encrypted China Chopper and INMemory web shells
+  - Tunneled traffic between compromised web servers
+  - In-memory payloads and credential/account abuse
+  - Continued activity discovered during remediation of another intrusion
+- **Interesting Takeaway / Distinctive Feature:** Segmentation must constrain permitted paths as well as blocked ones. A compromised web server can relay authorized-looking traffic into a less exposed segment.
+- **Human Factors:**
+  - Study interpretation: remediation ownership can become fragmented when different teams address different hosts or threat actors.
+  - An account returning after disablement should trigger investigation of the re-enabling authority and origin, not just another password reset.
+- **Security Principle Reinforced:**
+  - Whole-environment threat hunting
+  - Identity-change monitoring
+  - East-west traffic restrictions
+  - Eviction validation
+- **Primary Failure Mode:** Persistent compromise exploiting server trust paths and incomplete visibility across the environment
+- **Estimated Loss / Impact:** Long-term unauthorized access and espionage exposure. Publicly reviewed evidence does not establish a consolidated financial loss or complete stolen-data inventory.
+- **Lessons Learned:**
+  1. Hunt internal as well as internet-facing web servers for related shells.
+  2. Track who can re-enable accounts or restore access after containment.
+  3. Inspect application-to-application traffic and tunneling behavior across trust boundaries.
+  4. Validate sustained loss of attacker access after apparent cleanup.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.IR, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 5, 6, 8, 12, 13, 17
+  - **Cybersecurity Concepts:** Web-shell tunneling, lateral movement, persistence, multiple intruders, eviction
+- **Sources:**
+  - **Original Investigation:** [Sygnia: Weaver Ant, the Web Shell Whisperer, March 24, 2025](https://www.sygnia.co/threat-reports-and-advisories/weaver-ant-tracking-a-china-nexus-cyber-espionage-operation/)
+
+**Related reading:** [China Chopper](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#37-china-chopper), [INMemory](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#38-inmemory-web-shell), and [Shady RAT](#47-operation-shady-rat).
+
+[Back to index](#incident-index)
+
+---
+
+## 54. RA World Ransomware and Espionage-Tool Overlap
+
+- **Date / Period:** Late-November 2024 ransomware case; Symantec disclosure February 13, 2025
+- **Target / Sector:** A South Asian software/services company; separate government and telecom espionage targets used for comparison
+- **Vector and Vulnerability:** Symantec did not establish the ransomware case’s initial infection vector. The attacker claimed PAN-OS exploitation, but the report did not verify that claim. Researchers observed tooling, including a PlugX variant and DLL-sideloading chain, overlapping with earlier espionage intrusions.
+- **Attribution:** RA World ransomware deployment was observed; a relationship to an espionage operator was a researcher assessment. The proposed “moonlighting” explanation remains a hypothesis, not proof of state-directed ransomware.
+- **Tools / Tactics Used:**
+  - Trusted executable used for DLL sideloading
+  - PlugX backdoor
+  - Data theft and ransomware/extortion
+  - Infrastructure and tooling comparison across different intrusions
+- **Interesting Takeaway / Distinctive Feature:** A malware family is evidence about capability, not a complete answer about motive, employer, or sponsorship. An espionage-associated tool can appear in a financially motivated operation.
+- **Human Factors:**
+  - Study interpretation: defenders should follow the intrusion evidence rather than assume the usual business model associated with an actor label.
+  - Cloud credentials and backup-management systems belong in the investigative scope when data-theft claims involve them.
+- **Security Principle Reinforced:**
+  - Behavior-based investigation
+  - Credential and backup-platform protection
+  - Exfiltration monitoring
+  - Attribution discipline
+- **Primary Failure Mode:** Enterprise extortion following intrusion, with incomplete initial-access evidence
+- **Estimated Loss / Impact:** Ransomware and extortion against the reported victim. A ransom demand is not the same as a payment or verified financial loss; no inferred global total is used.
+- **Lessons Learned:**
+  1. Label the PAN-OS access story as an attacker claim unless independently corroborated.
+  2. Investigate shared tools without treating them as conclusive attribution.
+  3. Protect cloud and backup credentials as high-consequence assets.
+  4. Assess data theft and alternate access even after encryption is contained.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.DS, DE.CM, RS.AN, RC.RP
+  - **CIS Controls v8:** 3, 6, 8, 11, 13
+  - **Cybersecurity Concepts:** Attribution, DLL sideloading, shared tooling, extortion, motive versus capability
+- **Sources:**
+  - **Original Investigation:** [Symantec: China-linked espionage tools used in ransomware attacks, February 13, 2025](https://www.security.com/threat-intelligence/chinese-espionage-ransomware)
+
+**Related reading:** [PlugX](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#30-plugx). [TrickBot / Wizard Spider](#38-trickbot--wizard-spider) illustrates a different relationship between tools, operators, and downstream ransomware.
+
+[Back to index](#incident-index)
+
+---
+
+## Study Notes: Methods and Organizational Lessons
+
+These are analytical connections across cases, not a claim that every listed technique occurred in every incident. Use the individual entry's sources for its factual reconstruction.
+
+### Privileged operators and concentrated trust
+
+[Dread](#43-dread--gobalance-onion-service-identity-takeovers), [eMudhra](#44-emudhra-intermediate-ca-key-compromise), and [DigiNotar](#23-diginotar-certificate-authority-compromise) illustrate different failures in systems that other people must trust. Skilled operators need independent verification, constrained authority, protected key material, and review of high-consequence changes. Responsibility should be explicit and auditable; trusting a competent person does not remove the need for controls around their work.
+
+### Persistence as continuing access to an organization
+
+[Shady RAT](#47-operation-shady-rat), [Weaver Ant](#53-weaver-ant-telecommunications-espionage), and [Volt Typhoon](#19-volt-typhoon-critical-infrastructure-campaign) support studying an attacker as a continuing presence rather than a collection of files. Continued access can be sustained by identities, additional hosts, configuration changes, remote services, and repeated exploitation. Host uptime and implant survival are only parts of that larger question. Build a timeline, identify alternate routes, and validate whether the attacker can still act after remediation.
+
+### Methods worth recognizing
+
+| Method | Defensive question | Case / Malware example |
+|---|---|---|
+| DLL sideloading | Which module did the trusted executable actually load? | [RA World](#54-ra-world-ransomware-and-espionage-tool-overlap) / [PlugX](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#30-plugx) |
+| Web shells and tunneling | Can a compromised web tier relay activity into another segment? | [Weaver Ant](#53-weaver-ant-telecommunications-espionage) |
+| Process injection / hollowing | Does the process's memory behavior match its legitimate role? | [TetraLoader](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#35-tetraloader), [ToughProgress](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#34-toughprogress) |
+| Legitimate cloud-service C2 | Which process and identity are using the permitted service? | [ToughProgress](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#34-toughprogress) |
+| Edge-device / proxy infrastructure | Is the device performing its assigned business function? | [Raptor Train](#51-raptor-train--flax-typhoon-botnet) |
+| Cryptographic identity compromise | Which clients still accept the compromised trust material? | [eMudhra](#44-emudhra-intermediate-ca-key-compromise), [Dread](#43-dread--gobalance-onion-service-identity-takeovers) |
+| Malware / phishing as a service | Which dependency links access, delivery, theft, and extortion? | [TrickBot](#38-trickbot--wizard-spider), [ransomware families](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#malware-categories) |
+
+### Cybercrime as an operating model
+
+Developers, access brokers, service operators, and affiliates can supply different stages of one intrusion. Subscription services, builder tools, infrastructure, and support reduce how much each participant must develop independently. Investigate who supplied access and what happened afterward; avoid assuming the name of the final ransomware identifies every earlier operator. This is a general ecosystem model, not an assertion that all the espionage cases above were criminal services. See [TrickBot](#38-trickbot--wizard-spider), [BlackCat](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#26-blackcat--alphv), and [Lumma](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#17-lumma-stealer).
+
+### Simultaneous incidents create operational pressure
+
+The October 2026 [PHP](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) and [eMudhra](#44-emudhra-intermediate-ca-key-compromise) events are separate cases. Their overlap in time supports a planning exercise about competing patch priorities, analyst fatigue, change windows, monitoring noise, and rushed decisions. It does not establish that the two weaknesses were chained in a documented attack. Use explicit ownership, risk-based prioritization, verified deployment, and clear handoffs when several urgent events arrive together.
+
+### Governance, compliance, and public/private response
+
+[Colonial Pipeline](#14-colonial-pipeline-ransomware-incident) raises questions beyond the VPN account: who decides to isolate or restart, what evidence is shared, which business dependencies matter, and how public consequences alter private decisions. Compliance requires named owners, verified implementation, and follow-up when controls fail. The pace of threats also requires periodic reassessment; a documented minimum standard is not proof that the current risk is controlled. These are study conclusions, not claims that a particular reporting rule applied before it existed.
+
+---
+
+## Research Candidates Requiring Further Review
+
+- **U.S.NEXT:** Potential third-party dependency and recovery case. Establish the exact incident, primary disclosures, dates, and scope before drafting a factual entry. No initial-access explanation is adopted here.
+- **Hugging Face / OpenAI AI-agent security example:** Recover the original report and determine whether it describes a controlled evaluation, research demonstration, or operational incident. Do not label an evaluation as a real-world breach without evidence.
+
+These candidates are not included in the incident index or the completed-entry count.
+
+---
+
+## AI Research Prompt Template – Cyber Incident Reference
 
 Use the following prompt with an AI research tool to identify, verify, and prepare candidate incidents for inclusion in this reference.
 
@@ -2244,9 +2938,10 @@ Then prepare full reference entries only for incidents rated **Strong Include** 
 - **Lessons Learned:**
   1.
 - **Control Mapping:**
-  - **NIST CSF:**
-  - **CIS Controls:**
+  - **NIST CSF 2.0:**
+  - **CIS Controls v8:**
   - **Cybersecurity Concepts:**
+- **Related Reading:** *(optional; documented link or labeled comparison)*
 - **Sources:**
   - **Official / Primary:**
   - **Technical Analysis:**
@@ -2287,13 +2982,38 @@ Copy this section when adding a new incident.
 - **Lessons Learned:**
   1.
 - **Control Mapping:** *(optional)*
-  - **NIST CSF:**
-  - **CIS Controls:**
+  - **NIST CSF 2.0:**
+  - **CIS Controls v8:**
   - **Cybersecurity Concepts:**
+- **Related Reading:** *(optional; documented link or labeled comparison)*
 - **Sources:**
   - **Official / Primary:**
   - **Technical Analysis:**
   - **Additional Context:**
 ```
 
-Updated: August 8, 2026
+## Updating This Guide
+
+1. Copy the [blank entry template](#blank-entry-template), and append a new entry immediately before the research prompt using the next unused number.
+2. Add one row to the incident index in year order. Keep existing entry numbers and headings stable so saved links continue working.
+3. Cite specific reports; identify the source date, unknown initial access, attribution basis, and any estimates or criminal claims.
+4. Add a malware cross-reference only when the relationship is documented or clearly labeled as a comparison. No matching malware entry is required.
+5. Update the maintenance date. Refresh changing campaign facts separately and date those changes.
+
+For broader tools and research resources, use the separate [Reference Links](https://github.com/recursiveduck/Reference_Links) directory, especially [frameworks and authoritative references](https://github.com/recursiveduck/Reference_Links#cybersecurity-frameworks-standards-and-authoritative-references), [vulnerability research and hardening](https://github.com/recursiveduck/Reference_Links#vulnerability-research-scoring-and-hardening), and [threat intelligence and OSINT](https://github.com/recursiveduck/Reference_Links#threat-intelligence-reputation-and-osint).
+
+## Review Notes
+
+- **Substantive correction for review:** Entry 39 now separates the 2023 Hot Topic account attacks from the October 2024 dataset. The original heading anchor is retained for existing links.
+- **Scope clarification for review:** Entry 31 now includes Okta's support-system exclusions; entry 35 distinguishes human MFA from noninteractive service-account controls. Entry 41 labels the complaint as not directly reviewed and keeps the theft and litigation claims qualified.
+- **Source repairs:** The TrickBot and Kaseya CISA links had pointed to LokiBot and a Chinese pipeline advisory, respectively. Their targets are corrected. Official Uber, Okta, and Casio links were recovered. The original Kaseya vendor URL returned 404; the Ukraine report and MOVEit vendor URLs redirected to general landing pages and remain flagged at their entries.
+- **Evidence still needing attention:** Some citations remain general guidance rather than case evidence. The Fortitude complaint needs a direct docket/document citation; several financial estimates and operational inferences need more precise supporting sources. Broad human-factor observations are study interpretations unless specifically documented.
+- **October 24 expansion:** Added entries 43–54: Dread/GoBalance, eMudhra, PHP2Shell, Danfoss refrigeration, Shady RAT, MafiaBoy, ILOVEYOU, Sony PSN, Raptor Train, Cityworks/UAT-6382, Weaver Ant, and RA World. Existing case numbers remain unchanged; the chronological index contains 54 entries.
+- **Important source distinctions:** The Dread reconstruction separates operator statements, address control, and unproven data-theft claims. Danfoss laboratory findings do not prove the French incident entry path. eMudhra's exact root-cause explanation remained under investigation in the cited update. PHP exploit telemetry is attributed to the reporting researchers.
+- **Expanded lessons:** Colonial Pipeline now includes public/private coordination and post-incident governance context. The methods/study notes cover privileged trust, persistence and eviction, tunnels, cloud-service C2, service ecosystems, and simultaneous incident pressure.
+- **Review limits:** New case sources were reviewed on October 24, 2026; existing entries were preserved with the earlier flagged corrections. This is not a complete fresh investigation of all 54 cases. The water campaign and Fortitude litigation retain their explicitly bounded source periods. Retrieval blocks are not treated as proof that a link is broken. U.S.NEXT and the Hugging Face/OpenAI example remain research candidates.
+
+Original source edition retained: August 8, 2026. New entries and expanded study notes reviewed October 24, 2026.
+Maintenance update: October 24, 2026.
+
+[Back to incident index](#incident-index)
