@@ -93,9 +93,17 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 53 | [Weaver Ant](#53-weaver-ant-telecommunications-espionage) | 2025 (disclosed) | Telecom espionage | Persistent web-shell access |
 | 41 | [Fortitude Master-Copy Theft at Netflix](#41-fortitude-master-copy-theft-at-netflix) | 2026 | Physical theft / Removable-media exposure | Loss of control over unreleased intellectual property |
 | 42 | [U.S. Water-System Cyberattack Campaign](#42-us-water-system-cyberattack-campaign) | 2026 | OT / Critical-infrastructure disruption | Multi-state disruption of municipal water-system controls |
+| 55 | [FBIJobs.gov Contractor Breach](#55-fbijobsgov-portal-and-contractor-patch-failure) | 2026 | Third-party patch failure | Employee data exposure |
 | 43 | [Dread / GoBalance](#43-dread--gobalance-onion-service-identity-takeovers) | 2026 | Key / Service identity | Address takeover and impersonation |
 | 45 | [PHP2Shell Runtime RCE](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) | 2026 | Runtime RCE | Emergency patching and exploitation reports |
 | 46 | [French Refrigeration / Danfoss](#46-french-supermarket-refrigeration-system-attacks--danfoss) | 2026 | OT / Refrigeration | Reported food spoilage and disruption |
+| 56 | [OPSSHIELD / cPGuard](#56-opsshield-cpguard-update-channel-compromise) | 2026 | Supply-chain update compromise | Root-level credential exposure |
+| 57 | [Emergency-Alert App Hijacks](#57-ukraine-and-russia-emergency-alert-app-hijacks) | 2026 | Alert integrity / False messages | False public emergency warnings |
+| 58 | [Beget Hosting Wiper](#58-beget-hosting-management-plane-wiper-attack) | 2026 | Destructive management-plane attack | Hosting and cloud-service outages |
+| 59 | [French Blood Storage / EFS](#59-french-blood-establishment-refrigeration-system-intrusion) | 2026 | OT / Third-party intrusion | Refrigeration parameter changes contained |
+| 60 | [Queens Public Library](#60-queens-public-library-ransomware-outage) | 2026 | Ransomware | 66-branch digital-service disruption |
+| 61 | [OPTIMJACK / Optimizely](#61-optimjack-optimizely-web-experimentation-supply-chain-attack) | 2026 | Web supply-chain compromise | Malicious JavaScript served to site visitors |
+| 62 | [FBI NCIC Investigation](#62-fbi-ncic-apparent-intrusion-investigation) | 2026 | Suspected intrusion | Scope and integrity impact unconfirmed |
 
 ---
 
@@ -2172,7 +2180,7 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **Researcher Incident Context:** [Claroty: French supermarket attacks; incident details based on published reporting](https://blog.claroty.com/blog/france-supermarket-hacks-expose-risks-of-internet-facing-refrigeration-systems)
   - **Research / Scope Limitation:** [Claroty Team82: firmware research; French attack path unconfirmed](https://claroty.com/team82/research/firmware-to-root-in-30-minutes-how-ai-is-changing-threat-intelligence)
 
-**Related reading:** [Water-system campaign](#42-us-water-system-cyberattack-campaign) and [Ukraine grid case](#8-ukraine-power-grid-attack) offer different OT resilience examples. No common malware or actor is implied.
+**Related reading:** [EFS blood-storage refrigeration incident](#59-french-blood-establishment-refrigeration-system-intrusion), [water-system campaign](#42-us-water-system-cyberattack-campaign), and [Ukraine grid case](#8-ukraine-power-grid-attack) offer different OT resilience examples. The precise entry path in the EFS and supermarket cases is not established as the same, and no common malware or actor is implied.
 
 [Back to index](#incident-index)
 
@@ -2501,6 +2509,369 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 
 ---
 
+## 55. FBIJobs.gov Portal and Contractor Patch Failure
+
+- **Date / Period:** Compromise disclosed September 23, 2026; contractor findings and reported arrest in October 2026; source review November 22, 2026
+- **Target / Sector:** FBI employment website, a third-party-managed platform, and FBI personnel or applicant information
+- **Vector and Vulnerability:** The FBI initially said the point of compromise had not been established. In an October statement reported by ABC News, FBI Cyber Assistant Director Brett Leatherman said a contractor failed to apply an explicitly issued security patch to the third-party-managed platform. The published material reviewed here does not identify the specific CVE or fully reconstruct the intrusion chain.
+- **Attribution:** FBI leadership linked the incident to the criminal group ShinyHunters and announced the arrest of a suspected co-conspirator on October 9. This is an official investigative attribution, not a final judicial finding about every participant.  
+  Confidence: **confirmed victim disclosure and later official contractor finding; suspected actor attribution**
+- **Tools / Tactics Used:**
+  - Compromise of a contractor-managed public-facing portal
+  - Exploitation of an inadequately patched system, as characterized by the FBI
+  - Unauthorized acquisition of personnel-related records
+  - Threats of public disclosure attributed to the criminal group
+- **Interesting Takeaway / Distinctive Feature:** A recruiting portal can expose information about people who perform highly sensitive work, even when the portal itself is not a classified investigative system. A patch directive issued to a contractor is not a completed control until implementation is independently verified.
+- **Human Factors:**
+  - A third party operated an internet-facing service that held sensitive information about the customer organization's workforce.
+  - The FBI's later finding identified a failure to implement an explicitly communicated security patch.
+  - **Study interpretation:** Delegating technology operation without evidence-based patch assurance creates an accountability gap.
+- **Security Principle Reinforced:**
+  - Third-party risk management and contractual security obligations
+  - Patch implementation verification and escalation
+  - Data minimization for personnel and applicant records
+  - Workforce protection and breach notification
+  - Independent monitoring of externally managed systems
+- **Primary Failure Mode:** Reported third-party patch-execution and oversight failure
+- **Estimated Loss / Impact:** The FBI acknowledged the compromise investigation in September. October reporting, citing FBI officials and employee notices, described exposure of information from thousands of employees, potentially including contact, identity, and emergency-contact details. The full affected population and field-level exposure should not be treated as independently established by the initial September FBI statement. The FBI said the affected jobs platform was unclassified.
+- **Lessons Learned:**
+  1. Treat job portals and HR service providers as high-value repositories rather than low-sensitivity marketing websites.
+  2. Require evidence that externally managed systems received critical patches, including version validation and exception tracking.
+  3. Inventory which personnel datasets a vendor stores and reduce retention and accessible fields.
+  4. Prepare protective guidance for employees when identity and family-contact information may be exposed.
+  5. Keep the September recruiting-portal case separate from the [November NCIC investigation](#62-fbi-ncic-apparent-intrusion-investigation).
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, GV.OV, ID.AM, PR.PS, PR.DS, RS.CO
+  - **CIS Controls v8:** 3, 7, 8, 15, 17
+  - **Cybersecurity Concepts:** Third-party assurance, patch governance, personnel-data protection, attack-surface management, breach disclosure
+- **Sources:**
+  - **Official / Primary (initial disclosure):** [FBI: Statement on Compromise of fbijobs.gov Portal, September 23, 2026](https://www.fbi.gov/news/press-releases/fbi-statement-on-compromise-of-fbijobsgov-portal-and-alleged-impact-to-fbi-employee-pii)
+  - **Reported Official Findings:** [ABC News: FBI contractor patch failure, suspected ShinyHunters link, and arrest, October 9, 2026](https://abcnews.com/Politics/suspect-arrested-fbi-hack-exposed-employee-information/story?id=137134928)
+
+[Back to index](#incident-index)
+
+---
+
+## 56. OPSSHIELD cPGuard Update-Channel Compromise
+
+- **Date / Period:** November 1–3, 2026; vendor incident disclosure November 3; source review November 22, 2026
+- **Target / Sector:** OPSSHIELD billing, licensing, and update infrastructure; customer Linux web-hosting servers running the cPGuard security suite
+- **Vector and Vulnerability:** OPSSHIELD reported that the attacker registered as a customer, reached command execution through its billing/licensing application, stole a key used to publish updates, and uploaded a malicious cPGuard update. The company said its request logs did not preserve the exact command or request responsible for the initial server compromise. No specific CVE should be assigned from the available evidence.
+- **Attribution:** Unknown criminal actor; OPSSHIELD published an attacker timeline and indicators but did not establish a publicly verified identity. Confidence: **vendor-confirmed compromise, update deployment, and estimated scope; exact initial exploit unknown**.
+- **Tools / Tactics Used:**
+  - Registered customer/trial account used during reconnaissance
+  - Billing-portal compromise and command execution
+  - Theft of update-publishing credentials
+  - Malicious update deployed through the legitimate cPGuard update channel
+  - Root-level reading and exfiltration of `/etc/shadow`, SSH keys, MySQL credentials, and shell histories
+  - Setuid-root shell and scheduled-task persistence left on affected customer servers
+  - Additional backdoor and anti-visibility artifacts identified on OPSSHIELD's own infrastructure, not automatically attributable to every customer server
+- **Interesting Takeaway / Distinctive Feature:** A product installed to secure Linux hosts became the attacker's root-privileged delivery system. The defender's normal, authorized update behavior carried the malicious code, while a short exposure window created a much longer credential-recovery problem.
+- **Human Factors:**
+  - Legitimate update automation and trusted root execution magnified the effect of a compromised publishing key.
+  - The vendor's normal customer registration workflow became the starting point for a privilege-boundary failure.
+  - **Study interpretation:** Software publishers must treat update keys, billing integrations, and infrastructure management as linked high-consequence assets, not unrelated back-office functions.
+- **Security Principle Reinforced:**
+  - Update-channel and publishing-key protection
+  - Separation of customer-facing applications from release infrastructure
+  - Least privilege, deployment integrity, and independent release approval
+  - Secret rotation, forensic scoping, and trusted-host recovery
+  - Detection for unexpected root-level file access and new persistence
+- **Primary Failure Mode:** Software supply-chain compromise through a privileged update mechanism
+- **Estimated Loss / Impact:** OPSSHIELD estimated that approximately **2,950 servers** executed the malicious update between 02:08 and 03:20 UTC on November 2. It also reported approximately **7,900 billing-portal accounts** exposed. The server count does not establish that every server suffered additional hands-on intrusion, and no consolidated financial loss was published.
+- **Lessons Learned:**
+  1. Compromise of a publisher key can turn routine patching into mass remote execution.
+  2. Protect and independently audit update storage, signing or publishing credentials, and release permissions.
+  3. Recover both the endpoint and its identity dependencies: root SSH keys, database passwords, tokens, and all systems trusting those credentials.
+  4. Investigate both immediate exfiltration and persistence; a clean update alone does not make stolen credentials safe again.
+  5. Retain access and application logs sufficient to reconstruct cross-system privilege escalation.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.PS, PR.DS, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 3, 4, 5, 6, 8, 10, 15, 16, 17
+  - **Cybersecurity Concepts:** Malicious updates, software supply chain, root compromise, release integrity, secret rotation, trust rebuilding
+- **Sources:**
+  - **Victim / Primary Technical Timeline:** [OPSSHIELD: Security Incident Disclosure, November 3, 2026](https://opsshield.com/notice/security-incident-disclosure-servermanage.html)
+  - **Victim Follow-Up:** [OPSSHIELD: cPGuard Updater and Infrastructure Security Update](https://opsshield.com/notice/cpguard-updater-and-infrastructure-update.html)
+  - **Independent Context:** [SecurityWeek: Malicious cPGuard Updates Served in OPSSHIELD Supply Chain Attack, November 4, 2026](https://www.securityweek.com/malicious-cpguard-updates-served-in-opsshield-supply-chain-attack/)
+
+**Related reading:** [Kaseya VSA](#28-kaseya-vsa-ransomware-attack) and [SolarWinds Orion](#13-solarwinds-orion-compromise) demonstrate different abuses of trusted software distribution. This is not evidence of shared operators.
+
+[Back to index](#incident-index)
+
+---
+
+## 57. Ukraine and Russia Emergency-Alert App Hijacks
+
+- **Date / Period:** Evening of November 1 into November 2, 2026; source review November 22, 2026
+- **Target / Sector:** Ukraine's Air Alert mobile application and, in a separate reported incident, Russia's Ministry of Emergency Situations application; emergency communications and public trust
+- **Vector and Vulnerability:** Unauthorized parties interfered with app-controlled notifications and caused false emergency warnings to be delivered. Public disclosures and reporting do not establish the initial technical exploit into the Ukrainian app. A group claiming the Russian incident described API access, but that remains a participant claim rather than a fully independently verified intrusion chain.
+- **Attribution:** A group calling itself Hitcore Corp claimed the Ukrainian-app operation; a group calling itself DC8044 claimed the Russian-app operation. Ukraine's air force suspected an enemy-origin attack, but public evidence reviewed here does not conclusively establish the operators or command relationships. Confidence: **reported and developer-acknowledged notification compromise; claimed rather than confirmed actor identities**.
+- **Tools / Tactics Used:**
+  - Unauthorized issuance of mobile push notifications
+  - Fabricated radiation, chemical, missile, and other emergency warnings
+  - Familiar alert formatting and sounds lending apparent credibility
+  - Link in one warning to a claimed actor's Telegram channel
+  - Temporary suspension and staged restoration of affected app features
+- **Interesting Takeaway / Distinctive Feature:** The attacker did not need to create a real physical emergency. By speaking through a recognized warning channel, the attacker could create confusion and potentially weaken confidence in future authentic alerts. The Ukrainian and Russian app incidents should be recorded separately within this comparison, not assumed to be one intrusion.
+- **Human Factors:**
+  - Residents are conditioned to act rapidly on alerts issued through recognized public-warning systems.
+  - Familiar presentation can make false instructions persuasive without phishing a password or installing conventional malware.
+  - Public officials must correct false messages without causing users to disregard legitimate emergency information.
+- **Security Principle Reinforced:**
+  - Integrity and origin authentication for public warning systems
+  - Segregation of app notification channels and underlying national alert infrastructure
+  - Independent public verification and out-of-band corrective communications
+  - Role separation, audit trails, and high-impact message approval
+  - Emergency-service continuity during notification-system compromise
+- **Primary Failure Mode:** Integrity compromise of a trusted public-information channel; exact app entry paths unconfirmed
+- **Estimated Loss / Impact:** False alerts reached users of the affected services and caused confusion. Ukrainian developers temporarily disabled notifications, then began restoring functionality; authorities said the broader national warning infrastructure remained operational. Russia's emergency ministry similarly stated that its primary public-warning infrastructure was unaffected. No verified injury, financial total, or complete number of recipients is established here.
+- **Lessons Learned:**
+  1. Treat the authority to publish public warnings as a high-consequence privilege.
+  2. Separate supplementary app services from primary warning and dispatch systems.
+  3. Maintain an authenticated alternate channel for rapid corrections and public reassurance.
+  4. Log notification approval, API use, and message origin so false alerts can be reconstructed and attributed.
+  5. Distinguish actor claims, government suspicion, and independently established technical findings.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.DS, PR.IR, DE.CM, RS.CO, RC.RP
+  - **CIS Controls v8:** 5, 6, 8, 12, 13, 17
+  - **Cybersecurity Concepts:** Alert integrity, crisis communications, information operations, public trust, out-of-band verification, availability
+- **Sources:**
+  - **Original Reporting / Developer-Statement Links:** [Recorded Future News: Emergency Apps Hijacked to Spread False Warnings, November 2, 2026](https://therecord.media/ukraine-hackers-russia-alert-system)
+  - **Independent Reporting:** [Reuters: Hackers Hit Ukraine and Russia's Emergency Apps, November 2, 2026](https://www.reuters.com/world/europe/ukrainian-air-force-says-public-air-raid-alert-app-has-been-hacked-2026-11-01/)
+
+**Related reading:** [Estonia DDoS](#2-estonia-ddos-attacks) provides a different kind of digital disruption and public crisis response. Shared public-trust consequences do not establish a shared campaign.
+
+[Back to index](#incident-index)
+
+---
+
+## 58. Beget Hosting Management-Plane Wiper Attack
+
+- **Date / Period:** November 2, 2026; recovery reports through November 19, 2026; source review November 22, 2026
+- **Target / Sector:** Beget, a Russian shared-hosting, cloud, domain, and managed-server provider; websites and services operated by its customers
+- **Vector and Vulnerability:** Beget reported attacker access to management servers at approximately 02:00 Moscow time and execution of data-deleting malware at approximately 02:30. The provider has not established in the cited public timeline how the attacker first obtained management access or which vulnerability, if any, was used.
+- **Attribution:** Unknown. Confidence: **vendor-confirmed management compromise and destructive attack; initial access and actor unknown**.
+- **Tools / Tactics Used:**
+  - Unauthorized access to provider management infrastructure
+  - Deployment of data-deleting malware
+  - Rapid network isolation of servers to limit spread
+  - Recovery of shared hosting, cloud functions, domain services, and control-plane features in stages
+  - Restoration of large numbers of customer websites from backups
+- **Interesting Takeaway / Distinctive Feature:** The attack targeted the hosting provider's management layer, which can affect many unrelated customers at once. The incident also illustrates the difference between restoring customer websites and fully restoring every administrative, cloud, and control-panel service.
+- **Human Factors:**
+  - Customers depend on provider-controlled infrastructure they cannot inspect or rebuild themselves.
+  - Provider staff had to triage containment, infrastructure validation, website restoration, and customer communication simultaneously.
+  - **Study interpretation:** Centralized infrastructure administration creates a concentrated failure domain unless privileged access and recovery paths are compartmentalized.
+- **Security Principle Reinforced:**
+  - Management-plane isolation and privileged-access controls
+  - Offline or separately secured backups
+  - Tested large-scale recovery and restoration sequencing
+  - Provider/customer dependency mapping
+  - Transparent, timestamped incident communications
+- **Primary Failure Mode:** Destructive management-infrastructure compromise, with a recovery and concentration-risk component
+- **Estimated Loss / Impact:** Beget said it had restored **more than 225,000 shared-hosting websites from backups by November 16**. This is a count of restored sites, not a proven count of sites whose data were permanently deleted. Its November 19 update said cloud and control-panel functions were still being restored. The number of affected customers and financial loss have not been conclusively established.
+- **Lessons Learned:**
+  1. Isolate management servers and backup infrastructure from ordinary workloads and administrative sessions.
+  2. An attacker with control-plane privileges may create many downstream outages without separately breaching each hosted site.
+  3. Maintain independently recoverable backups, control-plane configurations, and procedures for bulk re-provisioning.
+  4. Measure recovery by service and dependency, not one binary 'systems restored' label.
+  5. Publish dated restoration updates so customers can understand what functions remain unavailable.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.IR, PR.PS, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 1, 4, 5, 6, 8, 10, 11, 12, 17
+  - **Cybersecurity Concepts:** Destructive malware, infrastructure control plane, multi-tenant concentration, backups, service restoration, continuity
+- **Sources:**
+  - **Victim / Primary Incident and Recovery Timeline:** [Beget: Security and Recovery Status, updated November 19, 2026](https://beget.com/en/security)
+  - **Independent Context:** [The Record: Cyberattack Wipes Cloud Data at Russian Hosting Provider, November 4, 2026](https://therecord.media/russia-cyberattack-beget-cloud)
+
+**Related reading:** [Shamoon](#24-shamoon) illustrates a different destructive-malware recovery problem; [Change Healthcare](#18-change-healthcare-ransomware-attack) illustrates dependency concentration outside hosting.
+
+[Back to index](#incident-index)
+
+---
+
+## 59. French Blood Establishment Refrigeration-System Intrusion
+
+- **Date / Period:** November 2, 2026; victim disclosure November 3; source review November 22, 2026
+- **Target / Sector:** Établissement français du sang (EFS), France's national blood service; refrigeration equipment and storage of plasma and biological samples across three sites
+- **Vector and Vulnerability:** EFS reported a cybersecurity incident involving a refrigeration-equipment service provider, with unauthorized changes to the temperature and defrost thresholds in affected cold rooms. Coolworld separately acknowledged a cyber incident involving remote-monitoring software and a third-party component outside its direct control. The public evidence does not establish the precise access path or prove that laboratory findings from the earlier supermarket attacks were used here.
+- **Attribution:** Unknown. Confidence: **victim-confirmed cyber-physical parameter changes and successful intervention; initial access and actor unknown**.
+- **Tools / Tactics Used:**
+  - Compromise affecting vendor-provided refrigeration monitoring and control
+  - Modification of temperature and defrost settings to abnormally high levels
+  - Detection by EFS monitoring and alarm systems
+  - Isolation or control of affected units and precautionary transfer of stored products
+  - Coordination with French cybersecurity and health authorities
+- **Interesting Takeaway / Distinctive Feature:** A cyberattack reached the physical conditions needed to protect medical products, but independent monitoring and immediate intervention prevented identified harm. This is a useful positive example of controls working during a cyber-physical incident, rather than a case defined only by a failed defense.
+- **Human Factors:**
+  - Medical storage depends on specialist equipment, vendor servicing, and remote supervisory functions.
+  - Physical operators must recognize out-of-range conditions and have authority to isolate equipment or move products promptly.
+  - **Study interpretation:** Vendor security is part of patient-safety assurance, but this incident does not prove operator negligence or a particular credential weakness.
+- **Security Principle Reinforced:**
+  - Independently monitored temperature and alarm thresholds
+  - Vendor-connection inventory and remote-control restrictions
+  - Physical-process anomaly detection
+  - Safe operating fallback and product-transfer procedures
+  - Clinical continuity and cross-functional incident response
+- **Primary Failure Mode:** Third-party cyber-physical control intrusion, contained before reported product loss
+- **Estimated Loss / Impact:** Three EFS locations experienced altered refrigeration settings. EFS reported **no identified health impact, no lost blood products, and continued collection and distribution**. A count of threatened storage chambers or affected products has not been independently established here.
+- **Lessons Learned:**
+  1. Monitor physical outcomes independently from the equipment-management software that an attacker might control.
+  2. Ensure staff can isolate refrigeration controls and relocate products without waiting for complete cyber investigation.
+  3. Review suppliers' remote management, authentication, logging, and patch practices as patient-safety dependencies.
+  4. Validate actual product temperatures and integrity before resuming normal operations.
+  5. Keep this November EFS event distinct from the [October Danfoss/supermarket reports](#46-french-supermarket-refrigeration-system-attacks--danfoss); similar consequences do not establish the same exploit or actor.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, ID.AM, PR.AA, PR.IR, DE.CM, RS.MI, RC.RP
+  - **CIS Controls v8:** 1, 4, 6, 8, 12, 13, 15, 17
+  - **Cybersecurity Concepts:** Cyber-physical security, medical cold chain, independent monitoring, vendor risk, safe fallback, physical integrity
+- **Sources:**
+  - **Victim / Primary:** [EFS: Confirmation of Refrigeration-Provider Cybersecurity Incident, November 3, 2026 (French)](https://presse.efs.sante.fr/actualites/l-efs-confirme-l-incident-de-cybersecurite-impactant-un-de-ces-prestataires-d-equipement-frigorifique-2c07c-08a0a.html)
+  - **Vendor / Primary:** [Coolworld: Cybersecurity Update, November 4, 2026](https://www.coolworld-rentals.com/en-gb/news/cybersecurity-update)
+  - **Independent Context:** [BleepingComputer: Cyberattack Disrupts Blood Storage Refrigeration, November 4, 2026](https://www.bleepingcomputer.com/news/security/cyberattack-disrupts-blood-storage-refrigeration-systems-in-france/)
+
+**Related reading:** [French supermarket refrigeration attacks](#46-french-supermarket-refrigeration-system-attacks--danfoss) and [U.S. water-system attacks](#42-us-water-system-cyberattack-campaign) present different OT exposure and response problems.
+
+[Back to index](#incident-index)
+
+---
+
+## 60. Queens Public Library Ransomware Outage
+
+- **Date / Period:** November 4, 2026 onward; status reviewed through November 18, 2026
+- **Target / Sector:** Queens Public Library, New York City; 66 branches and digital, educational, and public-access services
+- **Vector and Vulnerability:** The library confirmed ransomware caused a systemwide network outage and disrupted online and onsite services. The cited public information does not establish the initial-access mechanism, ransomware family, or degree of data theft.
+- **Attribution:** Unknown. Confidence: **victim-confirmed ransomware disruption; operator and initial-access details unknown**.
+- **Tools / Tactics Used:**
+  - Ransomware-related system and network disruption
+  - Loss of public computers, website, mobile app, and some circulation and digital services
+  - Branch-level manual and partial-service continuity
+  - Cooperation with law enforcement and external cybersecurity specialists
+  - Gradual restoration of Wi-Fi and circulation functions while other services remained unavailable
+- **Interesting Takeaway / Distinctive Feature:** All 66 library branches remained open while significant digital infrastructure was unavailable. Cyber resilience here was not just restoration of servers: it was keeping community access and core services functioning while the technology was rebuilt.
+- **Human Factors:**
+  - The public depends on library computers, internet access, and educational services for tasks beyond borrowing books.
+  - Staff had to deliver available services and explain changes despite limited technical capabilities.
+  - **Study interpretation:** Public-service continuity must account for residents who lack alternate devices or broadband, not just traditional financial downtime measures.
+- **Security Principle Reinforced:**
+  - Ransomware isolation and clean restoration
+  - Continuity of public-facing essential services
+  - Manual workflows and service-priority triage
+  - External incident coordination and public updates
+  - Segregation and recovery of patron-account and public-device systems
+- **Primary Failure Mode:** Ransomware-driven availability disruption, with incomplete public technical reconstruction
+- **Estimated Loss / Impact:** The ransomware attack affected service availability throughout the 66-branch system. By November 18 the website, mobile app, and most public computers remained unavailable, while borrowing and returning materials continued. No confirmed number of stolen patron records, ransom payment, or total financial loss is established by the cited reports.
+- **Lessons Learned:**
+  1. Test continuity plans for public services, not just internal business applications.
+  2. Preserve alternate patron communication and circulation procedures when web and network systems fail.
+  3. Prioritize safe restoration of identity, workstation, and public-access networks in stages.
+  4. Communicate which services are available at each location and update the public as functionality returns.
+  5. Avoid assigning a ransomware family or data-theft claim without supporting investigation evidence.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.IR, PR.PS, DE.CM, RS.MI, RS.CO, RC.RP, RC.CO
+  - **CIS Controls v8:** 4, 8, 10, 11, 12, 13, 17
+  - **Cybersecurity Concepts:** Ransomware, public-sector continuity, manual fallback, staged recovery, service communication
+- **Sources:**
+  - **Victim / Primary Status Notices:** [Queens Public Library: Network Outage Updates, November 2026](https://connect.queenslibrary.org/739)
+  - **Contemporaneous Reporting:** [The Record: Queens Public Library Ransomware Disrupts Services, November 5, 2026](https://therecord.media/queens-library-ransomware-causes-disruptions)
+  - **Recovery Context:** [QNS: Library Services Remain Disrupted Two Weeks Later, November 18, 2026](https://qns.com/2026/11/queens-library-ransomware-attack-update/)
+
+**Related reading:** [Colonial Pipeline](#14-colonial-pipeline-ransomware-incident) and [Change Healthcare](#18-change-healthcare-ransomware-attack) illustrate different downstream operational consequences of IT outages.
+
+[Back to index](#incident-index)
+
+---
+
+## 61. OPTIMJACK Optimizely Web Experimentation Supply-Chain Attack
+
+- **Date / Period:** November 16, 2026; researcher and vendor updates through November 19, 2026; source review November 22, 2026
+- **Target / Sector:** Optimizely Web Experimentation customers and visitors to affected websites across media, finance, technology, retail, and other sectors
+- **Vector and Vulnerability:** Optimizely stated that an attacker exploited a flaw in its Web Experimentation account-signup flow to impersonate users of customer accounts and modify Project JavaScript. The resulting malicious code was delivered as ordinary-looking Optimizely-hosted JavaScript from a legitimate third-party service. Optimizely said this was not a credential breach and was limited to Web Experimentation.
+- **Attribution:** Unknown actor. Confidence: **vendor-confirmed account-impersonation flaw and code injection; independent researcher observation of payloads and affected snippets; operator identity unknown**.
+- **Tools / Tactics Used:**
+  - Account impersonation without known theft of customer passwords, according to Optimizely
+  - Injection into customer Project JavaScript and loading through trusted CDN-hosted scripts
+  - `track.js` payload carrying cryptocurrency wallet-address substitution, payment-card skimming, and collection of accessible cookies or screenshots
+  - Mobile-browser routing to Coruna and DarkSword iOS exploit chains documented by researchers
+  - Obfuscated or changing payload variants and use of multiple attacker-controlled domains
+- **Interesting Takeaway / Distinctive Feature:** The organizations' own application servers did not have to be compromised. A legitimate vendor-hosted script was altered upstream, letting malicious browser behavior inherit the trust visitors and site administrators had already assigned to a third-party integration.
+- **Human Factors:**
+  - Site owners commonly rely on vendor scripts for experiments and analytics that execute on many pages.
+  - A trusted origin and normal CDN delivery can obscure a newly malicious payload.
+  - **Study interpretation:** Vendor script permissions, allowed network destinations, and change monitoring should receive the same attention as first-party application code.
+- **Security Principle Reinforced:**
+  - Third-party JavaScript inventories and integrity monitoring
+  - Least-privilege configuration and change-control for website experiments
+  - Content Security Policy, including restrictive `connect-src`, and browser-side telemetry
+  - Incident scoping that distinguishes an infected script from confirmed data theft or endpoint infection
+  - Customer notification and potentially exposed session-token review
+- **Primary Failure Mode:** Third-party web supply-chain and tenant-authorization failure
+- **Estimated Loss / Impact:** Report URI researchers observed **188 malicious JavaScript snippets across 178 organizations** in their sample of 1,611 fetched snippets. Optimizely said fewer than 5% of its Web Experimentation customers were affected and that it removed the injected code. Researchers observed cryptocurrency transfers to attacker-controlled wallets; the complete number of stolen cards, exposed cookies, or compromised iPhones is not established. Being served a malicious script is not proof that every visitor was exploited.
+- **Lessons Learned:**
+  1. Verify the integrity and behavior of third-party scripts; a trusted CDN domain is not a guarantee of trusted content.
+  2. Use restrictive browser security policies and monitor unexpected outbound destinations, while recognizing that client-side changes such as wallet substitution may occur even when exfiltration is blocked.
+  3. Scope incident response by affected script, actual page usage, visitor exposure, and observed data transfer.
+  4. Review session, payment, and mobile-device risk separately rather than attributing one uniform outcome to all visitors.
+  5. Keep Optimizely's separate November Configured Commerce incident distinct; it used different infrastructure and was described by the vendor as unrelated.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.PS, PR.DS, PR.AA, DE.CM, RS.AN, RS.CO
+  - **CIS Controls v8:** 3, 6, 8, 13, 15, 16
+  - **Cybersecurity Concepts:** Web supply chain, client-side compromise, Magecart-style skimming, crypto clipper, content security policy, exploit delivery
+- **Sources:**
+  - **Victim / Vendor Disclosure:** [Optimizely: Web Experimentation Security Incident, updated November 19, 2026](https://support.optimizely.com/hc/en-us/articles/50521849710605-Security-Advisory-Web-Experimentation-Security-Incident-Updated-November-19-2026)
+  - **Original Technical Investigation:** [Report URI / Scott Helme: World's Largest Brands Infected With Malware Via Optimizely, November 16, 2026](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/)
+  - **Affected Customer Disclosure:** [Salesforce: Our Response to the OPTIMJACK Supply Chain Compromise, November 18, 2026](https://www.salesforce.com/blog/our-response-to-the-optimizely-optimjack-supply-chain-compromise/)
+  - **Related but Separate Vendor Incident:** [Optimizely: Configured Commerce Incident, November 2026](https://support.optimizely.com/hc/en-us/articles/50566997471757-Update-on-Configured-Commerce-Incident)
+
+**Related reading:** [Codecov](#29-codecov-supply-chain-compromise), [3CX](#32-3cx-supply-chain-compromise), and [SolarWinds](#13-solarwinds-orion-compromise) show different supply-chain trust failures. OPTIMJACK is specifically about code executed in visitors' browsers.
+
+[Back to index](#incident-index)
+
+---
+
+## 62. FBI NCIC Apparent Intrusion Investigation
+
+- **Date / Period:** Public reporting November 20–21, 2026; evidence status as of November 22, 2026
+- **Target / Sector:** FBI-operated National Crime Information Center (NCIC); federal, state, and local criminal justice information sharing
+- **Vector and Vulnerability:** Unknown. Multiple news organizations reported an apparent hack involving NCIC, but the FBI had not released a technical reconstruction, identified a vulnerability, or publicly confirmed whether underlying database records had been accessed, altered, or removed as of the source review date.
+- **Attribution:** Unknown. Confidence: **multiple independent reports of an FBI investigation and law-enforcement-source confirmation; technical scope and impact unconfirmed**.
+- **Tools / Tactics Used:**
+  - Suspected unauthorized access to an information-sharing system, as reported by news outlets
+  - **Not established:** a malware family, credential-theft method, specific exploit, lateral movement, exfiltration, record manipulation, or disruption to agency access
+- **Interesting Takeaway / Distinctive Feature:** NCIC is not only a collection of confidential data; it is a shared source of information used to support time-sensitive field decisions. An actual integrity compromise would pose a different problem from a confidentiality breach. At present, this is a **defensive scenario and investigative concern**, not a finding that records were falsified.
+- **Human Factors:**
+  - Many agencies rely on a centrally administered source for operational checks.
+  - In an uncertain investigation, overconfident claims about data theft or tampering can themselves damage trust.
+  - **Study interpretation:** An agency should know how to verify critical records with the originating authority if the shared-system trust boundary is questioned.
+- **Security Principle Reinforced:**
+  - Identity and authorization control for shared criminal-justice systems
+  - Tamper-evident audit logging and change traceability
+  - Data provenance and record-integrity validation
+  - Incident information-sharing across participating agencies
+  - Continuity procedures for critical law-enforcement checks
+- **Primary Failure Mode:** **Not yet established**; reported suspected compromise of a shared law-enforcement information system
+- **Estimated Loss / Impact:** The FBI declined public comment in the cited November 21 reporting. The scope, affected records, persistence, attacker identity, operational outages, and any data theft or alteration were not publicly established. It would be incorrect to describe NCIC records as proven stolen or corrupted.
+- **Lessons Learned:**
+  1. Distinguish a reported investigation from a confirmed, technically reconstructed breach.
+  2. Treat confidentiality, integrity, and availability as separate questions when evaluating an authoritative information system.
+  3. Maintain audit and reconciliation capabilities so unauthorized record changes, if they occurred, can be detected and traced.
+  4. Prepare authenticated communication and verification pathways for law-enforcement partners during an integrity concern.
+  5. Revisit this entry when the FBI or an investigative authority publishes a verified scope or technical findings.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.OC, PR.AA, PR.DS, DE.CM, RS.AN, RS.CO, RC.RP
+  - **CIS Controls v8:** 3, 5, 6, 8, 12, 13, 17
+  - **Cybersecurity Concepts:** Criminal justice information security, authoritative-data integrity, interagency trust, evidence standards, incident coordination, data provenance
+- **Sources:**
+  - **Investigative Reporting:** [Associated Press: FBI Investigating Apparent Hack of NCIC, November 21, 2026](https://apnews.com/article/fbi-database-ncic-hack-d066cff87a64a564db0a00172c124972)
+  - **Independent Confirmation / Scope Limits:** [ABC News: FBI's National Crime Database Targeted in Hack, updated November 21, 2026](https://abcnews.com/amp/US/fbis-national-crime-database-targeted-hack-trump/story?id=138347810)
+  - **Initial Reporting Context:** [Reuters: FBI's Criminal Information Database Hacked, CNN Reports, November 20, 2026](https://www.investing.com/news/world-news/fbis-criminal-information-database-hacked-cnn-reports-5043109)
+
+**Related reading:** [FBIJobs.gov](#55-fbijobsgov-portal-and-contractor-patch-failure) is a separate, earlier FBI incident with a substantially better-established patching failure. This NCIC entry is intentionally provisional and should be updated as more evidence becomes public.
+
+[Back to index](#incident-index)
+
+---
+
 ## Study Notes: Methods and Organizational Lessons
 
 These are analytical connections across cases, not a claim that every listed technique occurred in every incident. Use the individual entry's sources for its factual reconstruction.
@@ -2524,6 +2895,11 @@ These are analytical connections across cases, not a claim that every listed tec
 | Edge-device / proxy infrastructure | Is the device performing its assigned business function? | [Raptor Train](#51-raptor-train--flax-typhoon-botnet) |
 | Cryptographic identity compromise | Which clients still accept the compromised trust material? | [eMudhra](#44-emudhra-intermediate-ca-key-compromise), [Dread](#43-dread--gobalance-onion-service-identity-takeovers) |
 | Malware / phishing as a service | Which dependency links access, delivery, theft, and extortion? | [TrickBot](#38-trickbot--wizard-spider), [ransomware families](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide#malware-categories) |
+| Hijacked vendor updates | Does the update privilege exceed the trust available to the vendor's publishing system? | [OPSSHIELD](#56-opsshield-cpguard-update-channel-compromise) |
+| Third-party browser script | Can a trusted script load code or transmit data outside the site's intended behavior? | [OPTIMJACK](#61-optimjack-optimizely-web-experimentation-supply-chain-attack) |
+| Independent physical alarms | Can operators see dangerous conditions without trusting potentially compromised controller software? | [EFS refrigeration](#59-french-blood-establishment-refrigeration-system-intrusion) |
+| Public-warning channel integrity | How can false messages be withdrawn and genuine alerts verified through a second channel? | [Emergency-alert hijacks](#57-ukraine-and-russia-emergency-alert-app-hijacks) |
+| Shared data-system integrity | What evidence would show that a trusted operational record was or was not altered? | [NCIC investigation](#62-fbi-ncic-apparent-intrusion-investigation) (provisional) |
 
 ### Cybercrime as an operating model
 
@@ -2533,6 +2909,10 @@ Developers, access brokers, service operators, and affiliates can supply differe
 
 The October 2026 [PHP](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) and [eMudhra](#44-emudhra-intermediate-ca-key-compromise) events are separate cases. Their overlap in time supports a planning exercise about competing patch priorities, analyst fatigue, change windows, monitoring noise, and rushed decisions. It does not establish that the two weaknesses were chained in a documented attack. Use explicit ownership, risk-based prioritization, verified deployment, and clear handoffs when several urgent events arrive together.
 
+### November 2026: trusted systems as attack surfaces
+
+The [OPSSHIELD](#56-opsshield-cpguard-update-channel-compromise), [OPTIMJACK](#61-optimjack-optimizely-web-experimentation-supply-chain-attack), [EFS](#59-french-blood-establishment-refrigeration-system-intrusion), and [emergency-alert](#57-ukraine-and-russia-emergency-alert-app-hijacks) cases show different kinds of delegated trust: an automatic security update, hosted JavaScript, a refrigeration vendor's remote controls, and an app authorized to issue public warnings. The lessons differ, but all require review of who can act through the trusted channel and how an independent observer would detect misuse. The [Beget](#58-beget-hosting-management-plane-wiper-attack) and [Queens Public Library](#60-queens-public-library-ransomware-outage) cases illustrate different restoration and continuity problems. The [NCIC investigation](#62-fbi-ncic-apparent-intrusion-investigation) must not be described as proven record tampering before forensic findings are published. No common threat actor or coordinated campaign is inferred from these events occurring in the same month.
+
 ### Governance, compliance, and public/private response
 
 [Colonial Pipeline](#14-colonial-pipeline-ransomware-incident) raises questions beyond the VPN account: who decides to isolate or restart, what evidence is shared, which business dependencies matter, and how public consequences alter private decisions. Compliance requires named owners, verified implementation, and follow-up when controls fail. The pace of threats also requires periodic reassessment; a documented minimum standard is not proof that the current risk is controlled. These are study conclusions, not claims that a particular reporting rule applied before it existed.
@@ -2541,10 +2921,13 @@ The October 2026 [PHP](#45-php2shell-critical-runtime-vulnerabilities-and-exploi
 
 ## Research Candidates Requiring Further Review
 
+- **USDA Farm Production and Conservation systems (November 2026):** Internal security-incident reporting and outages affecting farmer payment and loan tools were documented by Nextgov/FCW, with supporting reporting from agricultural media. Hold as a candidate until the USDA publishes more technical details; the access path, data exposure, and attribution remain uncertain. Sources: [Nextgov/FCW, November 19](https://www.nextgov.com/cybersecurity/2026/11/usda-grapples-security-breach-it-staff-take-multiple-systems-offline/417350/), [Reuters, November 20](https://www.reuters.com/legal/litigation/us-department-agriculture-breached-by-hackers-this-week-nbc-news-reports-2026-11-20/).
+- **Financial-provider third-party breaches (November 2026):** Verify each victim company's disclosure, exact service-provider relationship, affected data fields, and distinction from unrelated availability outages before combining accounts or writing an incident entry.
+- **Optimizely Configured Commerce (November 10–12, 2026):** Vendor reported unauthorized access to a retiring legacy build/deployment server and explicitly said this was unrelated to OPTIMJACK. Review separately for an independently instructive case: [Optimizely vendor update](https://support.optimizely.com/hc/en-us/articles/50566997471757-Update-on-Configured-Commerce-Incident).
 - **U.S.NEXT:** Potential third-party dependency and recovery case. Establish the exact incident, primary disclosures, dates, and scope before drafting a factual entry. No initial-access explanation is adopted here.
 - **Hugging Face / OpenAI AI-agent security example:** Recover the original report and determine whether it describes a controlled evaluation, research demonstration, or operational incident. Do not label an evaluation as a real-world breach without evidence.
 
-These candidates are not included in the incident index or the completed-entry count.
+These candidates are not included in the incident index or the completed-entry count. Several November reports remain provisional or lack a public technical reconstruction.
 
 ---
 
@@ -3011,9 +3394,11 @@ For broader tools and research resources, use the separate [Reference Links](htt
 - **October 24 expansion:** Added entries 43–54: Dread/GoBalance, eMudhra, PHP2Shell, Danfoss refrigeration, Shady RAT, MafiaBoy, ILOVEYOU, Sony PSN, Raptor Train, Cityworks/UAT-6382, Weaver Ant, and RA World. Existing case numbers remain unchanged; the chronological index contains 54 entries.
 - **Important source distinctions:** The Dread reconstruction separates operator statements, address control, and unproven data-theft claims. Danfoss laboratory findings do not prove the French incident entry path. eMudhra's exact root-cause explanation remained under investigation in the cited update. PHP exploit telemetry is attributed to the reporting researchers.
 - **Expanded lessons:** Colonial Pipeline now includes public/private coordination and post-incident governance context. The methods/study notes cover privileged trust, persistence and eviction, tunnels, cloud-service C2, service ecosystems, and simultaneous incident pressure.
+- **November 22 expansion:** Added entries 55–62, preserving the original 54 entries and their links: FBIJobs.gov (September), OPSSHIELD cPGuard, Ukrainian/Russian emergency-alert apps, Beget, French Blood Establishment refrigeration, Queens Public Library, OPTIMJACK/Optimizely, and the provisional FBI NCIC investigation. The index now lists **62 entries**. New entries include explicit evidence status, original disclosures where available, and NIST CSF 2.0/CIS v8 study mappings.
+- **November source discipline:** NCIC is an ongoing investigation, not proof of stolen or altered records. OPTIMJACK's 188 scripts / 178 organizations are researcher-observed samples, not confirmed infections of all visitors. EFS reported no damaged blood products. Beget's restored-site count is not a count of permanently destroyed sites. OPSSHIELD's exact entry request and actor remain unknown. The Ukrainian and Russian alert-app incidents are not assumed to share an operator. USDA and financial-provider incidents remain research candidates.
 - **Review limits:** New case sources were reviewed on October 24, 2026; existing entries were preserved with the earlier flagged corrections. This is not a complete fresh investigation of all 54 cases. The water campaign and Fortitude litigation retain their explicitly bounded source periods. Retrieval blocks are not treated as proof that a link is broken. U.S.NEXT and the Hugging Face/OpenAI example remain research candidates.
 
-Original source edition retained: August 8, 2026. New entries and expanded study notes reviewed October 24, 2026.
-Maintenance update: October 24, 2026.
+Original source edition retained: August 8, 2026. Entries 43–54 and associated review notes dated October 24, 2026. Entries 55–62 and added comparisons reviewed November 22, 2026.
+Maintenance update: November 22, 2026.
 
 [Back to incident index](#incident-index)
