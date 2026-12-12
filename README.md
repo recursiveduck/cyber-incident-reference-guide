@@ -3107,6 +3107,8 @@ The [OPSSHIELD](#56-opsshield-cpguard-update-channel-compromise), [OPTIMJACK](#6
 
 ## Strategic Observations and Emerging Trends
 
+[Institutional acceleration and the limits of hierarchical decision-making](#institutional-acceleration)
+
 ### December 2026 | The potential convergence of AI, cryptanalysis, intelligence collection, and computing capacity
 
 **What we know.** [Salt Typhoon](#20-salt-typhoon-telecommunications-campaign) illustrates the intelligence value of communications infrastructure. On November 30, Anthropic released [four papers on lattice problems and machine-checked proofs](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) crediting an internal Claude model with the discoveries. That is a research milestone. The [December 5 joint statement](https://www.anthropic.com/news/joint-statement-cryptography) concerned separate mathematical weaknesses and explicitly distinguished them from the lattice papers. Neither disclosure establishes a compromise of deployed NIST post-quantum standards.
@@ -3132,6 +3134,28 @@ Keep two timelines. On one, record the earliest supported activity, changes in a
 **A hypothesis to test.** If AI helps independent researchers rediscover weaknesses sooner, the advantage of keeping an exploit private may expire faster. Compare discovery, disclosure, first observed use, and remediation dates. Account for changes in reporting and visibility before attributing a shorter interval to AI.
 
 **Further reading.** François Jullien’s [*The Propensity of Things*](https://press.princeton.edu/books/paperback/9780942299953/the-propensity-of-things), *A Treatise on Efficacy*, *The Silent Transformations*, and *Detour and Access* offer ways to think about gradual change and the advantage of waiting. They cannot establish the intent of any contemporary actor.
+
+<a id="institutional-acceleration"></a>
+
+### December 12, 2026 | Institutional acceleration and the limits of hierarchical decision-making
+
+In a [1995 interview](https://www.youtube.com/watch?v=pTvDHYvME3U&t=466s), Alvin Toffler recalled working on a foundry maintenance crew. When an assembly line stopped, the worker who spotted the problem told a foreman. Word traveled up through production management, across to maintenance, and back down to the mechanic. A thousand people waited.
+
+**Which of those people needed to know the line was down, and which of them needed to give permission to fix it?**
+
+Toffler argued that the rising cost of delay would force organizations to remove layers of management. I would draw a narrower conclusion. The worker can call the mechanic directly while the supervisor remains responsible for production. The route information takes, the authority to act, and the obligation to account for the outcome can follow different paths.
+
+That distinction matters when [AI-assisted intrusions](#66-agentic-ai-intrusion-campaigns) compress the time available to respond. An organization can automate detection and still leave the most consequential decision waiting for someone to return a phone call. It can also make an expensive mistake by giving a technically capable responder authority over a public service whose dependencies the responder cannot see.
+
+Consider a hypothetical exercise drawn from [Maryland’s BEACON shutdown](#64-maryland-beacon-unemployment-insurance-shutdown) and [Cook County’s return to paper filing](#68-cook-county-circuit-court-service-disruption). A public portal is offline. The technical team reports that the application is available again. A filing deadline is two hours away. The clerk responsible for intake says some submissions still produce no receipt. **Who can authorize an alternate filing method, and what evidence will establish that a filing was timely?** The exercise combines features of both cases. The deadline and missing receipts are hypothetical.
+
+- **Herbert Simon** helps explain why sending every detail to the highest office can make the decision harder. Under [bounded rationality](https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf#page=12), time and attention limit what any decision-maker can evaluate. The clerk’s observation about receipts may carry more weight for this decision than an entire dashboard of healthy servers.
+- **John Boyd’s** [observation, orientation, decision, and action loop](https://www.airuniversity.af.edu/Portals/10/AUPress/Books/B_0151_Boyd_Discourse_Winning_Losing.pdf#page=391) gives that observation a role in reassessing the situation. If the objective is a timely, provable filing, a successful login tells us very little. Follow a test submission through to a dated receipt and a matching entry in the official record. Let the result change the recovery decision.
+- **François Jullien** asks us to consider the potential already present in a situation. Reading [*A Treatise on Efficacy*](https://www.ubcpress.ca/a-treatise-on-efficacy) with this exercise in mind shifts attention to the months before the outage. An agency that has already established who may accept an alternate filing, how to preserve its date, and how to reconcile it later has created room to act while the facts are still developing.
+
+**A test for the next exercise.** Record when someone recognized the filing problem, when the authorized official learned of it, when that person decided, and when a member of the public could obtain a valid receipt. Identify which waits involved verification, which involved finding an authorized person, and where the work overlapped. Repeat the exercise after changing one approval requirement. Compare elapsed time, missed deadlines, duplicate records, and unresolved filings.
+
+A review that catches a filing error may earn every minute it takes. A relay that adds no information, judgment, or authority is a good place to start asking why people are still waiting.
 
 [Back to incident index](#incident-index)
 
