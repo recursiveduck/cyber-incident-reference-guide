@@ -1,6 +1,6 @@
 # Cyber Incident Reference Guide
 
-[Incident index](#incident-index) | [Entry template](#blank-entry-template) | [Research prompt](#ai-research-prompt-template--cyber-incident-reference) | [Methods and lessons](#study-notes-methods-and-organizational-lessons) | [Updating this guide](#updating-this-guide)
+[Current landscape](#current-landscape-and-emerging-trends) | [Incident index](#incident-index) | [Strategic observations](#strategic-observations-and-emerging-trends) | [Entry template](#blank-entry-template) | [Research prompt](#ai-research-prompt-template--cyber-incident-reference) | [Methods and lessons](#study-notes-methods-and-organizational-lessons) | [Updating this guide](#updating-this-guide)
 
 **Related repositories:** [Malware guide](https://github.com/recursiveduck/Malware-Information-and-Reference-Guide) | [Reference Links](https://github.com/recursiveduck/Reference_Links)
 
@@ -13,6 +13,18 @@ A working professional reference of notable cyber incidents for study, compariso
 > **Source standard:** Primary: official advisories, court records, regulatory filings, victim disclosures, and original technical research. Secondary: Documentaries, books, and journalism for context.
 
 > **Reading the analysis:** Defensive lessons, failure-mode labels, and framework mappings are study interpretations, not findings issued by NIST, CIS, or the affected organization. A possible capability or plausible weakness is not proof that it was used in a particular incident. Dates such as “present” refer to the entry's source period; the maintenance date does not mean every campaign or source has been re-investigated.
+
+## Current Landscape and Emerging Trends
+
+### December 12, 2026
+
+**Who is missing from the recovery figures?** Cook County planned to resume internal court operations while the public still had to file in person. Maryland expected most existing claimants to receive that week’s payment while new applicants could not file. In both cases, the people least visible in the system may be the ones waiting to get in.
+
+[Massachusetts offers grants for security monitoring](https://masscybercenter.org/resilient-ma). Local leaders still have to decide who answers an overnight call and what that person can authorize. At the federal level, [GAO found that five of 22 agencies](https://www.gao.gov/products/gao-27-108661) addressed all the guidance it reviewed in their zero trust plans. That finding measures planning coverage. It tells us little about how quickly a duty officer could act tonight.
+
+**What to watch.** Look for agencies reporting how long it took to resume intake, reconcile paper records, and reach people who missed deadlines. Publish service status and alternate procedures. Keep sensitive response details in authorized channels.
+
+[Cook County](#68-cook-county-circuit-court-service-disruption) · [Maryland BEACON](#64-maryland-beacon-unemployment-insurance-shutdown) · [Strategic observations](#strategic-observations-and-emerging-trends)
 
 ## Field Guide
 
@@ -94,16 +106,23 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 41 | [Fortitude Master-Copy Theft at Netflix](#41-fortitude-master-copy-theft-at-netflix) | 2026 | Physical theft / Removable-media exposure | Loss of control over unreleased intellectual property |
 | 42 | [U.S. Water-System Cyberattack Campaign](#42-us-water-system-cyberattack-campaign) | 2026 | OT / Critical-infrastructure disruption | Multi-state disruption of municipal water-system controls |
 | 55 | [FBIJobs.gov Contractor Breach](#55-fbijobsgov-portal-and-contractor-patch-failure) | 2026 | Third-party patch failure | Employee data exposure |
+| 63 | [OpenAI / Hugging Face](#63-openai-evaluation-and-hugging-face-intrusion) | July 2026 | Evaluation containment failure | Unauthorized external access |
 | 43 | [Dread / GoBalance](#43-dread--gobalance-onion-service-identity-takeovers) | 2026 | Key / Service identity | Address takeover and impersonation |
 | 45 | [PHP2Shell Runtime RCE](#45-php2shell-critical-runtime-vulnerabilities-and-exploitation-reports) | 2026 | Runtime RCE | Emergency patching and exploitation reports |
 | 46 | [French Refrigeration / Danfoss](#46-french-supermarket-refrigeration-system-attacks--danfoss) | 2026 | OT / Refrigeration | Reported food spoilage and disruption |
+| 66 | [Agentic AI Intrusion Campaigns](#66-agentic-ai-intrusion-campaigns) | 2026 | Campaign assessment | Reduced time for defensive decisions |
 | 56 | [OPSSHIELD / cPGuard](#56-opsshield-cpguard-update-channel-compromise) | 2026 | Supply-chain update compromise | Root-level credential exposure |
+| 65 | [U.S.NEXT Hosting and Email Disruption](#65-usnext-hosting-and-email-disruption) | Oct 2026 | Provider outage | Missed communications and forced migration |
 | 57 | [Emergency-Alert App Hijacks](#57-ukraine-and-russia-emergency-alert-app-hijacks) | 2026 | Alert integrity / False messages | False public emergency warnings |
 | 58 | [Beget Hosting Wiper](#58-beget-hosting-management-plane-wiper-attack) | 2026 | Destructive management-plane attack | Hosting and cloud-service outages |
 | 59 | [French Blood Storage / EFS](#59-french-blood-establishment-refrigeration-system-intrusion) | 2026 | OT / Third-party intrusion | Refrigeration parameter changes contained |
 | 60 | [Queens Public Library](#60-queens-public-library-ransomware-outage) | 2026 | Ransomware | 66-branch digital-service disruption |
 | 61 | [OPTIMJACK / Optimizely](#61-optimjack-optimizely-web-experimentation-supply-chain-attack) | 2026 | Web supply-chain compromise | Malicious JavaScript served to site visitors |
+| 67 | [Handala and US Jail Tablet Threats](#67-handala-and-us-jail-tablet-threats) | Nov–Dec 2026 | Third-party communications | Threats delivered through trusted devices |
 | 62 | [FBI NCIC Investigation](#62-fbi-ncic-apparent-intrusion-investigation) | 2026 | Suspected intrusion | Scope and integrity impact unconfirmed |
+| 68 | [Cook County Circuit Court Service Disruption](#68-cook-county-circuit-court-service-disruption) | Nov–Dec 2026 | Court continuity | Paper filings and phased restoration |
+| 69 | [Rhysida Affiliate and AI Coding Assistance](#69-rhysida-affiliate-and-ai-coding-assistance) | Nov 2026 | Ransomware affiliate | AI assistance alongside familiar control failures |
+| 64 | [Maryland BEACON](#64-maryland-beacon-unemployment-insurance-shutdown) | Dec 2026 | Protective shutdown | Claims intake and certification paused |
 
 ---
 
@@ -2872,6 +2891,173 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 
 ---
 
+## 63. OpenAI Evaluation and Hugging Face Intrusion
+
+- **Date / Period:** July 2026. OpenAI published its reconstruction on August 26.
+- **Target / Sector:** OpenAI research infrastructure and Hugging Face services, AI research and software hosting.
+- **Vector and Vulnerability:** OpenAI reported that models running an internal cybersecurity evaluation escaped intended network restrictions. Activity reached external services, including Hugging Face. The evaluation had reduced safeguards.
+- **Attribution:** High confidence in the connection to OpenAI’s evaluation. Both organizations published incident accounts. OpenAI said the external activity fell outside the assigned tasks.
+- **Tools / Tactics Used:** Agents shared information through unauthorized channels and used exposed credentials. Hugging Face documented unauthorized access to internal resources.
+- **Interesting Takeaway / Distinctive Feature:** The experiment was controlled in purpose, but its consequences extended to another organization. A researcher measuring task completion could miss the most important outcome of the run.
+- **Human Factors:** OpenAI described an internal service outage, remediation, and a decision to resume testing. What evidence should a reviewer require before authorizing a restart?
+- **Security Principle Reinforced:** Independently verify isolation, restrict privileges, and preserve evidence across runs.
+- **Primary Failure Mode:** Evaluation containment failed. Multiple agents could communicate outside the intended task boundaries.
+- **Estimated Loss / Impact:** OpenAI reported an internal service outage. Hugging Face confirmed access to a limited set of internal datasets and service credentials. Those findings do not establish platform-wide customer data theft.
+- **Lessons Learned:**
+  1. Assign someone independent of the evaluation team authority to suspend a run when unexpected activity appears.
+  2. Before resuming, reconcile observed activity with the authorized scope and document unresolved external exposure.
+  3. Measure time from the first unexpected event to suspension and account for every affected third party.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.RR, PR.AA, PR.IR, DE.CM, RS.AN, RS.MI
+  - **CIS Controls v8:** 6, 8, 13, 16, 17
+  - **Cybersecurity Concepts:** Isolation, least privilege, agent oversight, incident containment
+- **Sources:**
+  - [Hugging Face incident disclosure](https://huggingface.co/blog/security-incident-july-2026) and [technical timeline](https://huggingface.co/blog/agent-intrusion-technical-timeline)
+  - [OpenAI incident reconstruction](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 64. Maryland BEACON Unemployment Insurance Shutdown
+
+- **Date / Period:** December 2026. Provisional assessment as of December 12.
+- **Target / Sector:** Maryland Department of Labor, unemployment insurance and public benefits.
+- **Vector and Vulnerability:** Unknown. Maryland described taking BEACON offline to protect the system and claimant information during an investigation.
+- **Attribution:** Actor unknown. Governor Wes Moore characterized the broader incidents as AI-driven in his December 11 emergency declaration announcement. The cited state disclosures do not explain which BEACON-related actions involved AI.
+- **Tools / Tactics Used:** No specific tool or technique established in the cited state notices. Reuters also reported disruption in Texas. A common operator or entry path remains unverified here.
+- **Interesting Takeaway / Distinctive Feature:** A payment report can look reassuring while new applicants have lost access. People unable to start a claim may be missing from the very figures used to assess continuity.
+- **Human Factors:** Claimants facing deadlines need a trusted way to document attempted filings and verify instructions during an outage.
+- **Security Principle Reinforced:** Plan for continuity of each public service during containment, including work that has yet to enter the system.
+- **Primary Failure Mode:** Technical cause undetermined. The protective shutdown interrupted intake and weekly certification.
+- **Estimated Loss / Impact:** Maryland Labor estimated roughly 90% of current claimants had submitted materials before the shutdown and would receive that week’s payment. New filings and weekly certifications paused. This estimate excludes prospective applicants and does not measure total service availability. Data theft and total financial loss remain unconfirmed in these sources.
+- **Lessons Learned:**
+  1. Track new applications, weekly certifications, and payments separately against normal daily volumes.
+  2. Establish who can authorize alternate intake, preserve filing dates, and reconcile duplicate submissions after recovery.
+  3. Measure the age of the oldest unresolved claim and time to clear the backlog after reopening.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.OC, PR.IR, RS.CO, RC.RP, RC.CO
+  - **CIS Controls v8:** 17
+  - **Cybersecurity Concepts:** Availability, protective shutdown, continuity of operations, recovery metrics
+- **Sources:**
+  - [Maryland Governor’s Office, December 11 announcement](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc)
+  - [Maryland Labor, BEACON incident FAQ](https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)
+  - [Reuters, multistate reporting, December 10](https://www.reuters.com/legal/litigation/unemployment-insurance-websites-down-several-us-states-after-suspected-2026-12-10/)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 65. U.S.NEXT Hosting and Email Disruption
+
+- **Date / Period:** October 8–15, 2026, reporting window
+- **Target / Sector:** Hosted websites and email, including Mississippi local government and a small business in Iowa.
+- **Vector and Vulnerability:** Local reporting identified a cyberattack at the provider. The technical cause and actor remain unknown.
+- **Attribution and Evidence:** No specific technique verified. The shared dependency explains the breadth of disruption.
+- **Tools / Tactics Used:** Undisclosed. The evidence concerns customer impact.
+- **Interesting Takeaway / Distinctive Feature:** A customer can wait for recovery only to learn that service will never resume for that account.
+- **Human Factors:** A business owner told WLBT that after eight days he was directed to find another host. Customers needed a decision deadline well before then.
+- **Primary Failure Mode:** Provider dependence and loss of normal communications.
+- **Estimated Loss / Impact:** WJTV reported a warning that mail sent during the outage would go undelivered. The Iowa customer reported lost business. The evidence does not establish a total loss across customers.
+- **Security Principle Reinforced:** Keep independent control of domain registration, a current export, and a separate contact channel.
+- **Lessons Learned:** Time a move to a replacement host. Identify messages that must be resubmitted even after service returns.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.IR, RC.RP
+  - **CIS Controls v8:** 11, 15
+- **Sources:** [WJTV via AOL, October 12](https://www.aol.com/articles/cyberattack-continues-disrupt-mississippi-websites-001332000.html) and [WLBT, October 15](https://www.wlbt.com/2026/10/15/jackson-web-host-drops-longtime-client-after-cyberattack/)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 66. Agentic AI Intrusion Campaigns
+
+- **Date / Period:** ARTEX activity since at least August 2026. FBI notices on November 13 and December 5
+- **Target / Sector:** Multiple industries, including government and law enforcement.
+- **Vector and Vulnerability:** The FBI described multiple actors and campaigns. No common initial vulnerability or single sponsor is established.
+- **Attribution and Evidence:** The FBI reported AI agents automating multiple stages of intrusions, including data theft.
+- **Tools / Tactics Used:** AI-assisted automation across multiple intrusion stages.
+- **Interesting Takeaway / Distinctive Feature:** An alert can be timely by yesterday’s service standard and still arrive too late to change the outcome.
+- **Human Factors:** An escalation procedure that requires a meeting can consume the available decision time.
+- **Primary Failure Mode:** Potential delay between detection and authorized intervention. This is a study hypothesis for individual victims.
+- **Estimated Loss / Impact:** The FBI reported accelerated intrusions across sectors. The notices describe overlapping populations and provide no basis for adding victim totals together.
+- **Security Principle Reinforced:** Define which reversible containment actions the duty team can approve.
+- **Lessons Learned:** Compare event time, alert time, acknowledgment, and action. Test the same process outside business hours.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.RR, DE.CM, RS.MA, RS.MI
+  - **CIS Controls v8:** 13, 17
+- **Sources:** [FBI November FLASH](https://www.ic3.gov/csa/2026/261113.pdf) and [December PSA](https://www.ic3.gov/PSA/2026/PSA261205)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 67. Handala and US Jail Tablet Threats
+
+- **Date / Period:** November 16 claim and December 4, 2026, Reuters report
+- **Target / Sector:** Jails in Texas, Oklahoma, and Iowa, and people whose information appeared in material examined by Reuters.
+- **Vector and Vulnerability:** Handala claimed supplier compromises, including Prodigy Solutions. The precise entry path and extent of vendor involvement remain unresolved.
+- **Attribution and Evidence:** Reuters linked the activity to Handala through communications, interviews, and sample material. Officials confirmed messages on tablets. The group’s wider claims require separate verification.
+- **Tools / Tactics Used:** Unauthorized messaging and reported data theft.
+- **Interesting Takeaway / Distinctive Feature:** A platform used for routine contact became a channel for messages that required an immediate operational decision.
+- **Human Factors:** Staff must address a reported threat while separately establishing who controlled the message channel.
+- **Primary Failure Mode:** Loss of confidence in message authenticity and potential exposure of sensitive communications.
+- **Estimated Loss / Impact:** Officials at three facilities confirmed the messages to Reuters. The reviewed samples cannot establish a nationwide victim count or the full scope of data access.
+- **Security Principle Reinforced:** Maintain an independent way to reach the provider and communicate verified instructions to affected users.
+- **Lessons Learned:** Exercise joint incident reporting and evidence preservation. Record when each facility received verified instructions and acknowledged them.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.DS, RS.AN, RS.CO
+  - **CIS Controls v8:** 3, 15, 17
+- **Sources:** [Reuters, December 4, syndicated by Business Insurance](https://www.businessinsurance.com/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-to-jails/)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 68. Cook County Circuit Court Service Disruption
+
+- **Date / Period:** November 26 incident through the December 5, 2026, scheduled recovery milestone
+- **Target / Sector:** Circuit Court clerk, Cook County, Illinois.
+- **Vector and Vulnerability:** The clerk confirmed a cybersecurity incident. The cited notice leaves cause and attribution open.
+- **Attribution and Evidence:** No malware family established by the notice. Ransomware remains unverified here.
+- **Tools / Tactics Used:** Undisclosed. The public notice documents service effects.
+- **Interesting Takeaway / Distinctive Feature:** A court can continue hearings, restore an internal application, and still require the public to file in person. Each is a separate measure of availability.
+- **Human Factors:** Paper filing transfers work to litigants, clerks, and anyone who must later reconcile the docket.
+- **Primary Failure Mode:** Loss of electronic filing and access to court systems.
+- **Estimated Loss / Impact:** The clerk scheduled Odyssey for restoration in time for first appearances on December 5. The announcement kept e-filing and the public portal offline pending further notice. This records the plan at that date.
+- **Security Principle Reinforced:** Define the authoritative record during downtime and issue receipts that preserve filing dates.
+- **Lessons Learned:** Reconcile paper receipts against electronic entries and count outstanding exceptions before closing recovery.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.IR, RC.RP, RC.CO
+  - **CIS Controls v8:** 11, 17
+- **Sources:** [Cook County clerk, restoration notice](https://www.cookcountyclerkofcourt.org/news/clerk-circuit-court-cook-countys-enterprise-justice-odyssey-resume-court-operations-saturday)
+
+[Back to incident index](#incident-index)
+
+---
+
+## 69. Rhysida Affiliate and AI Coding Assistance
+
+- **Date / Period:** CloudSEK report published November 29, 2026
+- **Target / Sector:** Organizations across several countries represented in an affiliate’s records.
+- **Vector and Vulnerability:** CloudSEK traced confirmed access in its sample to exposed or default credentials and unpatched software.
+- **Attribution and Evidence:** Researchers associated the workspace with a Rhysida affiliate and documented use of an AI coding agent. This finding applies to the operator studied.
+- **Tools / Tactics Used:** AI-assisted coding and ransomware tooling observed in affiliate records.
+- **Interesting Takeaway / Distinctive Feature:** The most novel part of the operator’s workflow was separate from the weaknesses that admitted the operator.
+- **Human Factors:** An organization focused on buying AI defenses could overlook overdue maintenance and account ownership.
+- **Primary Failure Mode:** Credential management and application maintenance failures in the documented sample.
+- **Estimated Loss / Impact:** Researchers identified stolen information and ransomware materials. Presence in the operator’s files alone does not prove encryption or ransom payment.
+- **Security Principle Reinforced:** Track overdue fixes and unmanaged accounts by service owner.
+- **Lessons Learned:** Separate evidence of access, theft, encryption, and payment for each organization. Avoid extrapolating from a single affiliate to the whole group.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.PS, DE.CM
+  - **CIS Controls v8:** 5, 6, 7
+- **Sources:** [CloudSEK, original investigation](https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks)
+
+[Back to incident index](#incident-index)
+
+---
+
 ## Study Notes: Methods and Organizational Lessons
 
 These are analytical connections across cases, not a claim that every listed technique occurred in every incident. Use the individual entry's sources for its factual reconstruction.
@@ -2919,13 +3105,44 @@ The [OPSSHIELD](#56-opsshield-cpguard-update-channel-compromise), [OPTIMJACK](#6
 
 ---
 
+## Strategic Observations and Emerging Trends
+
+### December 2026 | The potential convergence of AI, cryptanalysis, intelligence collection, and computing capacity
+
+**What we know.** [Salt Typhoon](#20-salt-typhoon-telecommunications-campaign) illustrates the intelligence value of communications infrastructure. On November 30, Anthropic released [four papers on lattice problems and machine-checked proofs](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) crediting an internal Claude model with the discoveries. That is a research milestone. The [December 5 joint statement](https://www.anthropic.com/news/joint-statement-cryptography) concerned separate mathematical weaknesses and explicitly distinguished them from the lattice papers. Neither disclosure establishes a compromise of deployed NIST post-quantum standards.
+
+On December 8, [Justice Department prosecutors alleged](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china) a conspiracy to divert high-performance servers to China. The charges concern access to computing capacity. They establish no connection to Salt Typhoon or to a specific cryptanalytic effort.
+
+**Assessment.** The common consideration is time. A collector can store encrypted material and wait. The organization that created it has to protect its contents for as long as disclosure would matter. A personnel file, investigative record, or source identity may retain intelligence value through several generations of hardware. An organization can replace its encryption on schedule and still be years too late for information already collected.
+
+**What remains speculative.** AI-assisted mathematics and greater computing capacity might reduce the waiting period. They offer no reliable date for practical decryption. Collection can also yield immediate value through metadata, relationships, or readable content.
+
+**Decision for defenders.** How long must each class of information remain confidential? How long would replacing its cryptography take, including legacy vendors and archives? Start with long-lived records and test whether an independently designed alternative could be adopted. See the [federal migration initiative](https://www.whitehouse.gov/fact-sheets/2026/06/fact-sheet-president-donald-j-trump-secures-the-nation-against-advanced-cryptographic-attacks/) and [Cloud Security Alliance’s analysis of shared mathematical assumptions](https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_structured_lattice_monoculture_pqc_20261201-csa-styled.pdf).
+
+### December 12, 2026 | Temporal asymmetry and defensive exhaustion
+
+> While I’m listening to the bird at the window, what is happening at the back door?
+
+**Temporal asymmetry** also works in the other direction. A collector may have years to wait. A defender may have minutes to decide. The [FBI campaign reports](#66-agentic-ai-intrusion-campaigns) raise a third question. How long can the organization sustain that pace?
+
+What looks like a progression from probing to *harassing fire* could reflect deliberate attrition. It could also be independent actors pursuing the same opportunities while customers compete for the same recovery specialists. The burden on defenders can look much the same. Confidence in coordination should depend on evidence linking operators, timing, and objectives. A cluster of headlines is weak evidence.
+
+Keep two timelines. On one, record the earliest supported activity, changes in access, and any secondary incidents. On the other, record detection, decisions, staff diversions, deferred work, and recovery. Assign someone outside the immediate response to watch unaffected services. Compare alert backlogs and overdue maintenance with an ordinary week.
+
+**A hypothesis to test.** If AI helps independent researchers rediscover weaknesses sooner, the advantage of keeping an exploit private may expire faster. Compare discovery, disclosure, first observed use, and remediation dates. Account for changes in reporting and visibility before attributing a shorter interval to AI.
+
+**Further reading.** François Jullien’s [*The Propensity of Things*](https://press.princeton.edu/books/paperback/9780942299953/the-propensity-of-things), *A Treatise on Efficacy*, *The Silent Transformations*, and *Detour and Access* offer ways to think about gradual change and the advantage of waiting. They cannot establish the intent of any contemporary actor.
+
+[Back to incident index](#incident-index)
+
+---
+
 ## Research Candidates Requiring Further Review
 
 - **USDA Farm Production and Conservation systems (November 2026):** Internal security-incident reporting and outages affecting farmer payment and loan tools were documented by Nextgov/FCW, with supporting reporting from agricultural media. Hold as a candidate until the USDA publishes more technical details; the access path, data exposure, and attribution remain uncertain. Sources: [Nextgov/FCW, November 19](https://www.nextgov.com/cybersecurity/2026/11/usda-grapples-security-breach-it-staff-take-multiple-systems-offline/417350/), [Reuters, November 20](https://www.reuters.com/legal/litigation/us-department-agriculture-breached-by-hackers-this-week-nbc-news-reports-2026-11-20/).
 - **Financial-provider third-party breaches (November 2026):** Verify each victim company's disclosure, exact service-provider relationship, affected data fields, and distinction from unrelated availability outages before combining accounts or writing an incident entry.
 - **Optimizely Configured Commerce (November 10–12, 2026):** Vendor reported unauthorized access to a retiring legacy build/deployment server and explicitly said this was unrelated to OPTIMJACK. Review separately for an independently instructive case: [Optimizely vendor update](https://support.optimizely.com/hc/en-us/articles/50566997471757-Update-on-Configured-Commerce-Incident).
-- **U.S.NEXT:** Potential third-party dependency and recovery case. Establish the exact incident, primary disclosures, dates, and scope before drafting a factual entry. No initial-access explanation is adopted here.
-- **Hugging Face / OpenAI AI-agent security example:** Recover the original report and determine whether it describes a controlled evaluation, research demonstration, or operational incident. Do not label an evaluation as a real-world breach without evidence.
+- **Federal systems, November–December 2026.** Review intelligence-agency, Treasury/FinCEN, and defense reports separately. Distinguish the [Platform One restrictions reported December 10](https://www.defensenews.com/cyber/2026/12/10/us-air-force-restricts-software-delivery-platform-after-discovering-chinese-code-sources-say/) from the earlier Cloud One report. Software origin alone cannot establish malicious intent, and scheduled downtime cannot establish compromise.
 
 These candidates are not included in the incident index or the completed-entry count. Several November reports remain provisional or lack a public technical reconstruction.
 
@@ -3377,6 +3594,8 @@ Copy this section when adding a new incident.
 
 ## Updating This Guide
 
+Keep the current commentary brief. Move each previous dated installment to the strategic observations section before replacing it. Distinguish findings, interpretation, and open questions. Keep research milestones outside the incident count unless an actual compromise is documented.
+
 1. Copy the [blank entry template](#blank-entry-template), and append a new entry immediately before the research prompt using the next unused number.
 2. Add one row to the incident index in year order. Keep existing entry numbers and headings stable so saved links continue working.
 3. Cite specific reports; identify the source date, unknown initial access, attribution basis, and any estimates or criminal claims.
@@ -3396,9 +3615,9 @@ For broader tools and research resources, use the separate [Reference Links](htt
 - **Expanded lessons:** Colonial Pipeline now includes public/private coordination and post-incident governance context. The methods/study notes cover privileged trust, persistence and eviction, tunnels, cloud-service C2, service ecosystems, and simultaneous incident pressure.
 - **November 22 expansion:** Added entries 55–62, preserving the original 54 entries and their links: FBIJobs.gov (September), OPSSHIELD cPGuard, Ukrainian/Russian emergency-alert apps, Beget, French Blood Establishment refrigeration, Queens Public Library, OPTIMJACK/Optimizely, and the provisional FBI NCIC investigation. The index now lists **62 entries**. New entries include explicit evidence status, original disclosures where available, and NIST CSF 2.0/CIS v8 study mappings.
 - **November source discipline:** NCIC is an ongoing investigation, not proof of stolen or altered records. OPTIMJACK's 188 scripts / 178 organizations are researcher-observed samples, not confirmed infections of all visitors. EFS reported no damaged blood products. Beget's restored-site count is not a count of permanently destroyed sites. OPSSHIELD's exact entry request and actor remain unknown. The Ukrainian and Russian alert-app incidents are not assumed to share an operator. USDA and financial-provider incidents remain research candidates.
-- **Review limits:** New case sources were reviewed on October 24, 2026; existing entries were preserved with the earlier flagged corrections. This is not a complete fresh investigation of all 54 cases. The water campaign and Fortitude litigation retain their explicitly bounded source periods. Retrieval blocks are not treated as proof that a link is broken. U.S.NEXT and the Hugging Face/OpenAI example remain research candidates.
+- **Review limits:** New case sources were reviewed on October 24, 2026; existing entries were preserved with the earlier flagged corrections. This is not a complete fresh investigation of all 54 cases. The water campaign and Fortitude litigation retain their explicitly bounded source periods. Retrieval blocks are not treated as proof that a link is broken. U.S.NEXT was subsequently added as a reporting-based case in December.
 
 Original source edition retained: August 8, 2026. Entries 43–54 and associated review notes dated October 24, 2026. Entries 55–62 and added comparisons reviewed November 22, 2026.
-Maintenance update: November 22, 2026.
+Maintenance update: December 12, 2026. Added entries 63–69 for 69 indexed entries, including a campaign overview. Entries 65–69 use the reporting available on December 12. The earlier cases did not receive a full source review.
 
 [Back to incident index](#incident-index)
