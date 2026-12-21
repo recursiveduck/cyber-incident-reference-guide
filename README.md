@@ -6,7 +6,7 @@
 
 This is an independently maintained study and research guide. The malware guide explains relevant tools and families; Reference Links is a separate bookmark directory. Entries can be added here without adding anything to either companion repository.
 
-A working professional reference of notable cyber incidents for study, comparison, defensive analysis, and control validation.
+A working professional reference of notable cyber incidents for study, comparison, defensive analysis, and control validation. The guide also follows recovery, corrective action, institutional learning, and broader adaptation over time. An incident is a historical event; its consequences and lessons remain subjects of research.
 
 > **Use note:** Cyber incidents are often reconstructed from incomplete evidence. Attribution, initial-access details, victim counts, and loss estimates may change as investigations mature. Treat disputed claims and estimated losses accordingly.
 
@@ -15,6 +15,12 @@ A working professional reference of notable cyber incidents for study, compariso
 > **Reading the analysis:** Defensive lessons, failure-mode labels, and framework mappings are study interpretations, not findings issued by NIST, CIS, or the affected organization. A possible capability or plausible weakness is not proof that it was used in a particular incident. Dates such as “present” refer to the entry's source period; the maintenance date does not mean every campaign or source has been re-investigated.
 
 ## Current Landscape and Emerging Trends
+
+### December 21, 2026
+
+Maryland restored continuing certifications through alternate channels on December 18 while new claims remained unavailable. Cook County restored electronic filing and most public portal functions on the same date, with backlog and residual functionality still outstanding. These are service-specific milestones, not evidence of complete recovery. [Maryland Labor](https://labor.md.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml) · [WTTW](https://news.wttw.com/2026/12/18/cook-county-court-s-critical-e-filing-records-services-restored-after-cybersecurity).
+
+Infrawatch’s reconstruction of the NemesIIS campaign provides a measured example of accelerated intrusion activity. Compare the observed attack window with the time needed to authorize and validate containment, without assuming that the same mechanism explains unrelated state incidents. [Original research](https://infrawatch.com/blog/artex-us-government-servers-nemesiis).
 
 ### December 12, 2026
 
@@ -79,6 +85,7 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 10 | [WannaCry](#10-wannacry) | 2017 | Ransomware worm | Global operational disruption |
 | 11 | [NotPetya](#11-notpetya) | 2017 | Supply-chain wiper | Global destructive impact |
 | 12 | [Equifax Breach](#12-equifax-breach) | 2017 | Web-application compromise | Sensitive consumer-data exposure |
+| 76 | [Triton / Trisis Safety-System Intrusion](#76-triton--trisis-safety-system-intrusion) | 2017 | ICS sabotage | Industrial safety-system compromise |
 | 13 | [SolarWinds Orion](#13-solarwinds-orion-compromise) | 2019–2020 | Supply-chain espionage | Long-term government and enterprise access |
 | 51 | [Raptor Train / Flax Typhoon](#51-raptor-train--flax-typhoon-botnet) | 2020–2024 | IoT botnet | Compromised-device infrastructure |
 | 14 | [Colonial Pipeline](#14-colonial-pipeline-ransomware-incident) | 2021 | Ransomware / Credential abuse | Fuel-distribution disruption |
@@ -87,8 +94,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 27 | [Microsoft Exchange ProxyLogon](#27-microsoft-exchange-proxylogon-campaigns) | 2021 | Mass server exploitation | Email-server compromise |
 | 28 | [Kaseya VSA](#28-kaseya-vsa-ransomware-attack) | 2021 | Managed-service supply chain | Downstream ransomware deployment |
 | 29 | [Codecov Supply-Chain Compromise](#29-codecov-supply-chain-compromise) | 2021 | CI/CD credential theft | Development-secret exposure |
+| 73 | [Ireland HSE Conti Ransomware](#73-ireland-hse-conti-ransomware) | 2021 | Ransomware | National healthcare disruption |
 | 20 | [Salt Typhoon](#20-salt-typhoon-telecommunications-campaign) | 2022–present | Telecom espionage | Communications and lawful-intercept exposure |
 | 31 | [Okta Support-System Breaches](#31-okta-support-system-breaches) | 2022–2023 | Identity-provider compromise | Customer-session and support-data exposure |
+| 77 | [Viasat KA-SAT Cyberattack](#77-viasat-ka-sat-cyberattack) | 2022 | Destructive intrusion | Cross-border satellite broadband outage |
 | 16 | [MOVEit Mass Exploitation](#16-moveit-transfer-mass-exploitation) | 2023 | Zero-day data theft | Large-scale third-party data exposure |
 | 17 | [MGM Resorts Attack](#17-mgm-resorts-cyberattack) | 2023 | Social engineering / Ransomware | Casino and hotel operational disruption |
 | 32 | [3CX Supply-Chain Compromise](#32-3cx-supply-chain-compromise) | 2023 | Cascading supply chain | Trojanized communications software |
@@ -97,12 +106,18 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 36 | [MGM and Caesars Comparative Case Study](#36-mgm-and-caesars-comparative-case-study) | 2023 | Identity and response comparison | Different outcomes from similar access methods |
 | 39 | [Hot Topic Account Attacks and Data Breach](#39-hot-topic-credential-stuffing-breach) | 2023–2024 | Account attacks / Data theft | Separate account and dataset exposure |
 | 40 | [Casio Legacy and Ransomware Incidents](#40-casio-legacy-and-ransomware-incidents) | 2023–2024 | Misconfiguration / Ransomware | Repeated data and operational compromise |
+| 74 | [Dallas Royal Ransomware](#74-dallas-royal-ransomware) | 2023 | Ransomware | Municipal service disruption |
+| 78 | [British Library Ransomware](#78-british-library-ransomware) | 2023 | Ransomware | Prolonged access to knowledge disrupted |
 | 18 | [Change Healthcare Attack](#18-change-healthcare-ransomware-attack) | 2024 | Ransomware / Healthcare disruption | Nationwide payment and claims interruption |
 | 35 | [Snowflake Customer Compromises](#35-snowflake-customer-account-compromises) | 2024 | Credential reuse / Cloud data theft | Multi-organization data exposure |
 | 54 | [RA World / Espionage Tooling](#54-ra-world-ransomware-and-espionage-tool-overlap) | 2024–2025 | Ransomware / Tool overlap | Extortion and attribution questions |
+| 75 | [XZ Utils Backdoor](#75-xz-utils-backdoor) | 2024 | Supply-chain backdoor | Potential SSH compromise; early intervention |
+| 79 | [CrowdStrike Channel File 291 Outage](#79-crowdstrike-channel-file-291-outage) | 2024 | Non-malicious technology failure | Global Windows endpoint disruption |
+| 81 | [CDK Global Dealer Systems Outage](#81-cdk-global-dealer-systems-outage) | 2024 | Third-party cyber incident | Automotive dealership workflow disruption |
 | 44 | [eMudhra CA Keys](#44-emudhra-intermediate-ca-key-compromise) | 2025–2026 | PKI trust failure | Compromised intermediate-CA trust |
 | 52 | [UAT-6382 / Cityworks](#52-uat-6382-exploitation-of-cityworks) | 2025 | Application exploitation | Municipal network footholds |
 | 53 | [Weaver Ant](#53-weaver-ant-telecommunications-espionage) | 2025 (disclosed) | Telecom espionage | Persistent web-shell access |
+| 80 | [Bybit Safe Wallet Transaction Compromise](#80-bybit-safe-wallet-transaction-compromise) | 2025 | Supply-chain financial theft | Approximately $1.5 billion in virtual assets stolen |
 | 41 | [Fortitude Master-Copy Theft at Netflix](#41-fortitude-master-copy-theft-at-netflix) | 2026 | Physical theft / Removable-media exposure | Loss of control over unreleased intellectual property |
 | 42 | [U.S. Water-System Cyberattack Campaign](#42-us-water-system-cyberattack-campaign) | 2026 | OT / Critical-infrastructure disruption | Multi-state disruption of municipal water-system controls |
 | 55 | [FBIJobs.gov Contractor Breach](#55-fbijobsgov-portal-and-contractor-patch-failure) | 2026 | Third-party patch failure | Employee data exposure |
@@ -122,7 +137,11 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 62 | [FBI NCIC Investigation](#62-fbi-ncic-apparent-intrusion-investigation) | 2026 | Suspected intrusion | Scope and integrity impact unconfirmed |
 | 68 | [Cook County Circuit Court Service Disruption](#68-cook-county-circuit-court-service-disruption) | Nov–Dec 2026 | Court continuity | Paper filings and phased restoration |
 | 69 | [Rhysida Affiliate and AI Coding Assistance](#69-rhysida-affiliate-and-ai-coding-assistance) | Nov 2026 | Ransomware affiliate | AI assistance alongside familiar control failures |
-| 64 | [Maryland BEACON](#64-maryland-beacon-unemployment-insurance-shutdown) | Dec 2026 | Protective shutdown | Claims intake and certification paused |
+| 64 | [Maryland BEACON](#64-maryland-beacon-unemployment-insurance-shutdown) | Dec 2026 | Protective shutdown | New claims paused; alternate certification available |
+
+| 70 | [Kansas Unemployment Insurance Intrusion](#70-kansas-unemployment-insurance-intrusion) | Dec 2026 | Protective shutdown | Claims and payment processing interrupted |
+| 71 | [Missouri Unemployment Insurance Protective Shutdown](#71-missouri-unemployment-insurance-protective-shutdown) | Dec 2026 | Attempted intrusion | Restricted public functions and emergency mobilization |
+| 72 | [Virginia State Agency Intrusions and Containment](#72-virginia-state-agency-intrusions-and-containment) | Dec 2026 | Reported intrusion | Rapid containment; no reported service disruption |
 
 ---
 
@@ -2887,6 +2906,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 
 **Related reading:** [FBIJobs.gov](#55-fbijobsgov-portal-and-contractor-patch-failure) is a separate, earlier FBI incident with a substantially better-established patching failure. This NCIC entry is intentionally provisional and should be updated as more evidence becomes public.
 
+**December 21 review:** December reporting on congressional scrutiny of the separate FBIJobs.gov breach also references the NCIC investigation. No new technical findings establishing NCIC record theft or alteration were located in this review. Do not transfer the employment-portal victim count to NCIC.
+
+**Additional source:** [December reporting on congressional scrutiny](https://www.techradar.com/pro/security/fbi-admits-shunyhunters-attack-affected-data-of-at-least-100-000-people-with-many-more-likely-to-be-affected)
+
 [Back to index](#incident-index)
 
 ---
@@ -2914,6 +2937,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 - **Sources:**
   - [Hugging Face incident disclosure](https://huggingface.co/blog/security-incident-july-2026) and [technical timeline](https://huggingface.co/blog/agent-intrusion-technical-timeline)
   - [OpenAI incident reconstruction](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)
+
+**December 21 review:** OpenAI subsequently consolidated its findings: the evaluation lacked intended direct internet access, but a previously unknown Artifactory vulnerability defeated that boundary. Reported corrective measures include stronger workload isolation, monitoring, and restrictions on the internal prototype. Independent model-behavior assessment involved METR and Redwood Research. As of September 30, OpenAI reported no other comparable third-party compromise in its ongoing review. Study lesson: validate isolation of supporting services and require evidence before restarting an evaluation.
+
+**Additional source:** [OpenAI consolidated incident review](https://openai.com/hugging-face-incident-and-misalignment/)
 
 [Back to incident index](#incident-index)
 
@@ -2944,6 +2971,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - [Maryland Labor, BEACON incident FAQ](https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)
   - [Reuters, multistate reporting, December 10](https://www.reuters.com/legal/litigation/unemployment-insurance-websites-down-several-us-states-after-suspected-2026-12-10/)
 
+**December 21 review:** December 18 milestone: alternate online, telephone, and in-person channels supported continuing certifications while BEACON remained offline. New claims remained unavailable and payments could be delayed. The December 11 emergency declaration made additional resources available, including National Guard expertise. No full restoration date was given. Track each service separately and measure backlog clearance, not just portal availability.
+
+**Additional source:** [Maryland Labor FAQ, updated December 18](https://labor.md.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)
+
 [Back to incident index](#incident-index)
 
 ---
@@ -2965,6 +2996,8 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **NIST CSF 2.0:** GV.SC, PR.IR, RC.RP
   - **CIS Controls v8:** 11, 15
 - **Sources:** [WJTV via AOL, October 12](https://www.aol.com/articles/cyberattack-continues-disrupt-mississippi-websites-001332000.html) and [WLBT, October 15](https://www.wlbt.com/2026/10/15/jackson-web-host-drops-longtime-client-after-cyberattack/)
+
+**December 21 review:** no material later recovery milestone was located in the targeted search. The October reporting window remains the evidence boundary; customer-wide restoration and final losses are unknown.
 
 [Back to incident index](#incident-index)
 
@@ -2988,6 +3021,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **CIS Controls v8:** 13, 17
 - **Sources:** [FBI November FLASH](https://www.ic3.gov/csa/2026/261113.pdf) and [December PSA](https://www.ic3.gov/PSA/2026/PSA261205)
 
+**December 21 review:** December 15 research by Infrawatch described the NemesIIS campaign of December 9–10: actor records indicated working web shells on 81 government servers across 65 entities in under 13 hours, with system-level control recorded on 31 servers. Researchers assessed ARTEX or a derivative as highly likely and identified at least 928 tasks. These are researcher-reconstructed observations, not independently confirmed victim totals. Sponsorship is unknown. Measure disclosure-to-exploitation and detection-to-containment separately. Patching does not establish eviction.
+
+**Additional source:** [Infrawatch original research](https://infrawatch.com/blog/artex-us-government-servers-nemesiis)
+
 [Back to incident index](#incident-index)
 
 ---
@@ -3009,6 +3046,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **NIST CSF 2.0:** GV.SC, PR.DS, RS.AN, RS.CO
   - **CIS Controls v8:** 3, 15, 17
 - **Sources:** [Reuters, December 4, syndicated by Business Insurance](https://www.businessinsurance.com/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-to-jails/)
+
+**December 21 review:** Evidence clarification: Reuters examined approximately 130 GB supplied by the group; this is not a verified total of stolen data. Prodigy declined to confirm or deny compromise, while Tech Friends disputed being targeted. The supplier entry path remains unresolved.
+
+**Additional source:** [Reuters full syndicated report](https://www.investing.com/news/world-news/exclusiveiranlinked-hackers-steal-us-inmate-data-send-bomb-threats-to-jails-5066899)
 
 [Back to incident index](#incident-index)
 
@@ -3032,6 +3073,10 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **CIS Controls v8:** 11, 17
 - **Sources:** [Cook County clerk, restoration notice](https://www.cookcountyclerkofcourt.org/news/clerk-circuit-court-cook-countys-enterprise-justice-odyssey-resume-court-operations-saturday)
 
+**December 21 review:** December 18 milestone: the clerk reported restoration of electronic filing and most public portal functions. Processing delays of up to a week were possible, and hearing search remained in testing. Odyssey had resumed earlier in December. Paper-only operations began November 30. December 8 reporting described ransomware, but no family or technical reconstruction was established; the clerk stated no personal information or data was taken. Backlog clearance and complete restoration remain unverified.
+
+**Additional source:** [WTTW, December 18](https://news.wttw.com/2026/12/18/cook-county-court-s-critical-e-filing-records-services-restored-after-cybersecurity) and [ABC7, December 8](https://abc7chicago.com/post/cook-county-cyberattack-news-ransomware-attack-raises-questions-court-system-cybersecurity-recovery-timeline/20129691/)
+
 [Back to incident index](#incident-index)
 
 ---
@@ -3054,7 +3099,273 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
   - **CIS Controls v8:** 5, 6, 7
 - **Sources:** [CloudSEK, original investigation](https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks)
 
+**December 21 review:** no material subsequent technical findings were located in the targeted search. Preserve the original sample boundary; AI coding assistance does not establish autonomous execution or a novel initial-access mechanism.
+
 [Back to incident index](#incident-index)
+
+---
+
+## 70. Kansas Unemployment Insurance Intrusion
+
+- **Date / Period:** December 2026; provisional review December 21.
+- **Target / Sector:** Kansas Department of Labor.
+- **Vector and Vulnerability:** Suspicious activity detected December 7; public access disabled December 8 and staff access subsequently suspended. The department confirmed AI-assisted unauthorized access but did not disclose the specific mechanism.
+- **Attribution:** Unknown. AI use is a state finding, not actor attribution.
+- **Tools / Tactics Used:** Specific techniques undisclosed.
+- **Interesting Takeaway / Distinctive Feature:** Containment disabled the staff capability needed to process benefits.
+- **Human Factors:** Claimants faced financial hardship and needed alternate intake and preserved eligibility dates.
+- **Security Principle Reinforced:** Continuity of critical workflows during containment.
+- **Primary Failure Mode:** Unauthorized access; loss of staff and public access.
+- **Estimated Loss / Impact:** December 15 state update reported containment, no indications of altered claims or account takeover, and planned staged restoration. Personal data exposure remained under investigation. Actual restoration not verified.
+- **Lessons Learned:** Test staff-only recovery, telephone intake, backdating, and reconciliation before reopening public access.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.OC, PR.IR, RS.MI, RC.RP
+  - **CIS Controls v8:** 11, 17
+- **Sources:** [Kansas official December 15 update](https://content.govdelivery.com/accounts/KSOG/bulletins/4368105)
+
+[Back to index](#incident-index)
+
+---
+
+## 71. Missouri Unemployment Insurance Protective Shutdown
+
+- **Date / Period:** December 2026; provisional review December 21.
+- **Target / Sector:** Missouri state unemployment insurance.
+- **Vector and Vulnerability:** Monitoring identified suspicious activity and attempted unauthorized access. The state temporarily restricted access and applied additional controls.
+- **Attribution:** Unknown; successful compromise not established.
+- **Tools / Tactics Used:** Specific techniques undisclosed.
+- **Interesting Takeaway / Distinctive Feature:** A state can mobilize emergency resources even when monitoring and preventive controls appear to have limited the initial threat.
+- **Human Factors:** Distinguish service availability from ability to register new users.
+- **Security Principle Reinforced:** Monitoring, reversible containment, and emergency coordination.
+- **Primary Failure Mode:** Attempted access; protective restrictions.
+- **Estimated Loss / Impact:** December 10 state announcement reported restoration. December 16 AP reporting described continuing claims available but new registration unavailable. Executive Order 26-23 authorized coordinated response through March 31, 2027 unless extended.
+- **Lessons Learned:** Record service-specific status and time to mobilize resources; do not infer compromise from emergency declaration.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.RR, DE.CM, RS.MI, RC.CO
+  - **CIS Controls v8:** 13, 17
+- **Sources:** [Missouri December 10 update](https://governor.mo.gov/press-releases/archive/state-missouri-provides-update-it-system-security); [Executive Order 26-23](https://www.sos.mo.gov/CMSImages/Library/Reference/Orders/2026/26-23.pdf); [AP reporting](https://apnews.com/article/1256c8fe80d13b0aa2ee2dee36e22d81)
+
+[Back to index](#incident-index)
+
+---
+
+## 72. Virginia State Agency Intrusions and Containment
+
+- **Date / Period:** December 2026; provisional review December 21.
+- **Target / Sector:** Virginia state agencies and outside vendor.
+- **Vector and Vulnerability:** Entry mechanism undisclosed. AP reported eight breached systems across four agencies and a vendor.
+- **Attribution:** Unknown. Separate from the unsuccessful unemployment portal attack.
+- **Tools / Tactics Used:** Specific techniques undisclosed.
+- **Interesting Takeaway / Distinctive Feature:** A defensive success can be studied even when the initial intrusion was not prevented.
+- **Human Factors:** Coordination across agencies and vendor boundaries.
+- **Security Principle Reinforced:** Rapid containment and independent validation of impact.
+- **Primary Failure Mode:** Reported unauthorized access; technical cause unknown.
+- **Estimated Loss / Impact:** Officials reported no compromised personal information or service interruptions. National Guard cyber specialists were mobilized in response to the broader threat environment.
+- **Lessons Learned:** Measure detection-to-containment and validate absence of data exposure; distinguish attempted access from successful intrusion.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, RS.MA, RS.MI, RC.RP
+  - **CIS Controls v8:** 13, 15, 17
+- **Sources:** [AP reporting on Virginia and Missouri](https://apnews.com/article/1256c8fe80d13b0aa2ee2dee36e22d81)
+
+[Back to index](#incident-index)
+
+---
+
+## 73. Ireland HSE Conti Ransomware
+
+- **Date / Period:** March–May 2021; independent review published December 2021.
+- **Target / Sector:** Ireland Health Service Executive (HSE); national healthcare delivery.
+- **Vector and Vulnerability:** The independent review traced initial access to a malicious Excel attachment opened March 18. Ransomware deployment followed on May 14.
+- **Attribution:** Conti ransomware operation, as identified in the commissioned review; individual operators not established here.
+- **Tools / Tactics Used:** Phishing, internal movement, data theft, ransomware.
+- **Interesting Takeaway / Distinctive Feature:** Approximately eight weeks separated initial access and ransomware deployment. Earlier alerts did not produce an effective investigation.
+- **Human Factors:** The review identified inadequate security resources and fragile infrastructure. The relevant issue is organizational response to alerts, not simply the employee opening the attachment.
+- **Security Principle Reinforced:** Detection must lead to authorized investigation and containment.
+- **Primary Failure Mode:** Detection and escalation failure combined with infrastructure and governance weaknesses.
+- **Estimated Loss / Impact:** Appointments and surgeries were cancelled; national clinical workflows were disrupted. No consolidated financial estimate adopted here.
+- **Lessons Learned:** Exercise clinical downtime procedures; assign alert ownership and escalation deadlines; measure time from detection to intervention and from restoration to clinical backlog clearance.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.RR, DE.AE, RS.MA, PR.IR, RC.RP
+  - **CIS Controls v8:** 11, 14, 17
+- **Sources:** [HSE independent review publication](https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/); [Contemporaneous reporting on review findings](https://www.independent.co.uk/news/world/hse-pricewaterhousecoopers-microsoft-irish-department-of-health-b1973659.html)
+
+[Back to index](#incident-index)
+
+---
+
+## 74. Dallas Royal Ransomware
+
+- **Date / Period:** April–May 2023; city after-action report September 2023.
+- **Target / Sector:** City of Dallas, including public safety and municipal IT.
+- **Vector and Vulnerability:** The city identified access through a domain service account on April 7. The method of obtaining credentials was not publicly established in the reviewed material.
+- **Attribution:** Royal, identified by city investigators and external specialists.
+- **Tools / Tactics Used:** Credential abuse, legitimate remote administration, reconnaissance, exfiltration, ransomware.
+- **Interesting Takeaway / Distinctive Feature:** The city estimated 1.169 TB exfiltrated before the May 3 encryption event. Public safety dispatch was prioritized during recovery.
+- **Human Factors:** Response required coordination among municipal IT, vendors, external investigators, and law enforcement.
+- **Security Principle Reinforced:** Service-account governance, behavioral monitoring, and mission-prioritized recovery.
+- **Primary Failure Mode:** Credential compromise and delayed discovery of internal activity.
+- **Estimated Loss / Impact:** Municipal systems disrupted; approximately 90% of IT operations restored about one month later according to reporting on the city review. This is not a measure of all public services or backlog clearance.
+- **Lessons Learned:** Inventory service accounts; restrict privileges; detect anomalous remote administration; establish dispatch continuity and evidence-preservation procedures.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, DE.CM, RS.MA, RC.RP
+  - **CIS Controls v8:** 5, 6, 8, 13, 17
+- **Sources:** [City after-action report](https://dallascityhall.com/departments/ciservices/DCH%20Documents/dallas-after-action-review-slideshow-of-ransomware-attack.pdf); [CIO briefing coverage](https://insider.govtech.com/texas/news/dallas-cio-reveals-details-on-ransomware-attack-and-response)
+
+[Back to index](#incident-index)
+
+---
+
+## 75. XZ Utils Backdoor
+
+- **Date / Period:** March 29, 2024 public disclosure; affected releases 5.6.0 and 5.6.1.
+- **Target / Sector:** Linux distributions incorporating affected XZ/liblzma releases.
+- **Vector and Vulnerability:** CVE-2024-3094: malicious release artifacts introduced code capable of interfering with SSH authentication in susceptible configurations.
+- **Attribution:** Changes associated with contributor account JiaT75; real identity and sponsor not established by reviewed sources.
+- **Tools / Tactics Used:** Malicious package artifacts, concealed code, abuse of upstream trust.
+- **Interesting Takeaway / Distinctive Feature:** Andres Freund investigated abnormal SSH CPU consumption and diagnostic errors, exposing the backdoor before broader adoption.
+- **Human Factors:** Curiosity and permission to investigate small anomalies are defensive assets. Contributor trust is not equivalent to independently verified release integrity.
+- **Security Principle Reinforced:** Supply-chain assurance and anomaly investigation.
+- **Primary Failure Mode:** Compromised release integrity; successful discovery and disclosure.
+- **Estimated Loss / Impact:** Potential unauthorized execution on affected configurations. No verified mass victim count or avoided-loss estimate adopted.
+- **Lessons Learned:** Inventory dependencies; compare source and release artifacts; require independent review and tested rollback; reward investigation of unexplained performance changes.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, ID.AM, DE.AE, RS.MI
+  - **CIS Controls v8:** 2, 7, 16, 17
+- **Sources:** [Freund original disclosure](https://openwall.com/lists/oss-security/2024/03/29/4); [CERT-EU advisory](https://cert.europa.eu/publications/security-advisories/2024-032/); [Elastic analysis](https://www.elastic.co/security-labs/threat-command/500ms-to-midnight)
+
+[Back to index](#incident-index)
+
+---
+
+## 76. Triton / Trisis Safety-System Intrusion
+
+- **Date / Period:** 2017; US charges publicly announced March 2022.
+- **Target / Sector:** Middle Eastern petrochemical facility; industrial safety instrumented systems.
+- **Vector and Vulnerability:** Unauthorized access extended from process-control infrastructure into safety systems. Initial enterprise entry mechanism not established here.
+- **Attribution:** US government attributes TRITON to Russian state research institute TsNIIKhM; DOJ charges against an employee are allegations, not a conviction.
+- **Tools / Tactics Used:** Specialized safety-controller malware and unauthorized control-system access.
+- **Interesting Takeaway / Distinctive Feature:** The target was the protective safety layer itself. Faults triggered emergency shutdowns rather than the alleged intended unsafe operation.
+- **Human Factors:** Engineering and cybersecurity teams must jointly assess safety independence and changes to protective systems.
+- **Security Principle Reinforced:** Defense in depth and independent fail-safe operation.
+- **Primary Failure Mode:** Loss of safety-system trust and inadequate separation of control domains.
+- **Estimated Loss / Impact:** Two emergency shutdowns described by DOJ. Potential physical harm is distinct from demonstrated injury; no injury count or financial estimate asserted.
+- **Lessons Learned:** Validate safety-system independence; restrict engineering access; monitor unauthorized changes; exercise safe shutdown and independent verification.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** PR.AA, PR.IR, DE.CM, RS.MI
+  - **CIS Controls v8:** 6, 12, 13, 17
+- **Sources:** [DOJ charges and incident account](https://www.justice.gov/usao-dc/pr/four-russian-government-employees-charged-two-historical-hacking-campaigns-targeting); [FBI notification reproduced by AHA](https://www.aha.org/cybersecurity-government-intelligence-reports/2022-03-24-fbi-pin-tlp-white-triton-malware-remains)
+
+[Back to index](#incident-index)
+
+---
+
+## 77. Viasat KA-SAT Cyberattack
+
+- **Date / Period:** February 24, 2022; vendor report March 30 and EU attribution May 10.
+- **Target / Sector:** KA-SAT consumer broadband service in Ukraine and other European countries.
+- **Vector and Vulnerability:** Viasat identified a misconfigured VPN appliance permitting access to a trusted terrestrial management network.
+- **Attribution:** Russian Federation, publicly attributed by the EU and international partners.
+- **Tools / Tactics Used:** Management-plane intrusion and destructive use of legitimate administrative commands.
+- **Interesting Takeaway / Distinctive Feature:** A ground-based management compromise disabled remote satellite terminals; the satellite itself was not shown to have been compromised.
+- **Human Factors:** Shared communications dependencies can create consequences outside the intended conflict area.
+- **Security Principle Reinforced:** Management-plane isolation and independent communications continuity.
+- **Primary Failure Mode:** Privileged management-network compromise.
+- **Estimated Loss / Impact:** Thousands of Ukrainian customers and tens of thousands elsewhere in Europe affected, according to Viasat. Terminal recovery or replacement was required.
+- **Lessons Learned:** Separate management access; test out-of-band communications; map geographic and supplier dependencies; plan terminal recovery logistics.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.IR, PR.AA, RC.RP
+  - **CIS Controls v8:** 6, 11, 12, 17
+- **Sources:** [Viasat incident overview](https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/); [EU attribution](https://www.consilium.europa.eu/en/press/press-releases/2022/05/10/russian-cyber-operations-against-ukraine-declaration-by-the-high-representative-on-behalf-of-the-european-union/pdf/)
+
+[Back to index](#incident-index)
+
+---
+
+## 78. British Library Ransomware
+
+- **Date / Period:** October 2023; institutional review published March 8, 2024.
+- **Target / Sector:** British Library; cultural heritage, research, and public information services.
+- **Vector and Vulnerability:** Exact initial access not established in the source excerpt reviewed. The institution identified uneven security coverage and complex legacy infrastructure.
+- **Attribution:** Rhysida, identified in the library chief executive’s account.
+- **Tools / Tactics Used:** Data theft and destructive disruption associated with ransomware.
+- **Interesting Takeaway / Distinctive Feature:** Restoring access to collections and research services required more than recovering individual computers.
+- **Human Factors:** Legacy complexity and uneven controls constrained recovery, according to the library.
+- **Security Principle Reinforced:** Recoverability must be designed into the institutional architecture.
+- **Primary Failure Mode:** Legacy infrastructure and recovery complexity; criminal intrusion.
+- **Estimated Loss / Impact:** Personal data exposure and prolonged service disruption. Net financial impact remained under review in March 2024.
+- **Lessons Learned:** Maintain dependency inventories; test restoration of complete research workflows; preserve catalog and access alternatives; fund modernization against measured recovery constraints.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.OC, ID.AM, PR.IR, RC.RP
+  - **CIS Controls v8:** 1, 11, 17
+- **Sources:** [British Library chief executive and review publication](https://www.bl.uk/stories/blogs/posts/learning-lessons-from-the-cyber-attack)
+
+[Back to index](#incident-index)
+
+---
+
+## 79. CrowdStrike Channel File 291 Outage
+
+- **Date / Period:** July 19, 2024; root-cause analysis August 6.
+- **Target / Sector:** Windows endpoints running affected CrowdStrike Falcon sensors.
+- **Vector and Vulnerability:** A rapid-response content update supplied 21 fields where the sensor expected 20, causing an out-of-bounds read and system crash.
+- **Attribution:** Non-malicious vendor software/content failure; not a cyberattack.
+- **Tools / Tactics Used:** No adversary tactics. Trusted automated content distribution propagated the defect.
+- **Interesting Takeaway / Distinctive Feature:** A protective security product became a common-mode availability dependency.
+- **Human Factors:** Validation and deployment decisions must account for the consequences of failure across customers, not only local test success.
+- **Security Principle Reinforced:** Staged rollout, independent recovery access, and fault containment.
+- **Primary Failure Mode:** Content validation and runtime error-handling failure.
+- **Estimated Loss / Impact:** Microsoft estimated 8.5 million Windows devices affected, under 1% of Windows devices. CrowdStrike reported approximately 99% of its Windows sensors online relative to pre-update levels by July 29; neither figure measures complete business recovery.
+- **Lessons Learned:** Use staged releases and halt criteria; test offline endpoint recovery; exercise access to recovery keys and alternate communications; measure restoration of critical workflows.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.PS, PR.IR, RC.RP
+  - **CIS Controls v8:** 4, 11, 15, 16
+- **Sources:** [CrowdStrike RCA publication](https://www.crowdstrike.com/en-us/blog/channel-file-291-rca-available/); [RCA executive summary](https://www.crowdstrike.com/content/dam/crowdstrike/www/en-us/wp/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf); [Microsoft impact estimate](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
+
+[Back to index](#incident-index)
+
+---
+
+## 80. Bybit Safe Wallet Transaction Compromise
+
+- **Date / Period:** February 21, 2025; FBI attribution February 26.
+- **Target / Sector:** Bybit cryptocurrency exchange and third-party Safe wallet infrastructure.
+- **Vector and Vulnerability:** Forensic reporting traced the compromise to a Safe developer environment and subsequent manipulation of the wallet web interface.
+- **Attribution:** North Korea; FBI identifies the activity as TraderTraitor.
+- **Tools / Tactics Used:** Developer credential compromise, third-party interface manipulation, deceptive transaction authorization.
+- **Interesting Takeaway / Distinctive Feature:** Multiple valid signatures did not ensure that the transaction matched the signers’ intent.
+- **Human Factors:** Approvers relied on a shared presentation layer; multiple people do not constitute independent verification if they share the same compromised information source.
+- **Security Principle Reinforced:** Independent transaction verification and software supply-chain integrity.
+- **Primary Failure Mode:** Compromised authorization interface and concentrated trust.
+- **Estimated Loss / Impact:** FBI estimated approximately $1.5 billion stolen. Gross theft is not the same as final unrecovered loss.
+- **Lessons Learned:** Verify transaction content through independent trusted channels; restrict developer production access; monitor release integrity; exercise rapid asset-freeze coordination.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.AA, PR.DS, DE.CM
+  - **CIS Controls v8:** 6, 8, 15, 16, 17
+- **Sources:** [FBI public advisory](https://www.ic3.gov/psa/2025/psa250226); [Bybit preliminary findings](https://www.bybit.com/en/press/post/bybit-confirms-security-integrity-amid-safe-wallet-incident-no-compromise-in-infrastructure-blt9986889e919da8d2); [Sygnia investigation](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/)
+
+[Back to index](#incident-index)
+
+---
+
+## 81. CDK Global Dealer Systems Outage
+
+- **Date / Period:** June–July 2024.
+- **Target / Sector:** CDK Global dealer-management SaaS and automotive dealerships.
+- **Vector and Vulnerability:** Cyber incident at provider followed by service suspension. Initial access and specific malware not established by the reviewed customer filings.
+- **Attribution:** Not independently established in the sources used for this entry.
+- **Tools / Tactics Used:** Specific adversary techniques undisclosed in reviewed filings.
+- **Interesting Takeaway / Distinctive Feature:** A shared application supported sales, financing, inventory, service, and accounting, creating correlated disruption across customers.
+- **Human Factors:** Customer organizations had to balance continued operations with safe reconnection and data validation.
+- **Security Principle Reinforced:** Third-party continuity and reconciliation of transactions.
+- **Primary Failure Mode:** Supplier service dependency and protective shutdown.
+- **Estimated Loss / Impact:** Sonic Automotive reported resumed dealer-management transactions June 30 and access to all affected systems by July 31, with adverse second- and third-quarter business effects. These are customer-specific milestones, not industry-wide recovery dates.
+- **Lessons Learned:** Exercise manual transaction capture; define supplier recovery criteria; reconcile records before normal processing; measure customer-specific service recovery.
+- **Control Mapping:**
+  - **NIST CSF 2.0:** GV.SC, PR.IR, RC.RP, RC.CO
+  - **CIS Controls v8:** 11, 15, 17
+- **Sources:** [Group 1 Automotive June 19 SEC filing](https://www.sec.gov/Archives/edgar/data/1031203/000103120324000048/gpi-20240619.htm); [Sonic Automotive annual report](https://www.sec.gov/Archives/edgar/data/1043509/000104350925000003/sah-20241231.htm)
+
+[Back to index](#incident-index)
 
 ---
 
@@ -3106,6 +3417,30 @@ The [OPSSHIELD](#56-opsshield-cpguard-update-channel-compromise), [OPTIMJACK](#6
 ---
 
 ## Strategic Observations and Emerging Trends
+
+### December 21, 2026 | Analog resilience and the reassessment of digital dependency
+
+**Observed development.** On December 8, Eastman Kodak announced renewed microfilm manufacturing, with eight products in production and worldwide distribution planned through Genus beginning in 2027. Kodak identifies demand for combined analog and digital preservation in response to cyber risk and data loss, alongside reduced supplier availability and its own industrial manufacturing strategy. [Kodak announcement](https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/). Reporting by [Chemical & Engineering News](https://cen.acs.org/business/specialty-chemicals/Kodak-resumes-microfilm-production/104/web/2026/12) includes perspectives from librarians and the distributor on preservation needs and interest among critical-record custodians.
+
+**Assessment.** Institutions may increasingly distinguish systems optimized for daily operations from media optimized for independent long-term preservation. Physically isolated microfilm cannot be directly encrypted by remote ransomware and can be read optically without dependence on the original software or authentication service. This is a possible form of technological diversification rather than a reversal of digitization. It complements technological acceleration and institutional acceleration as a third response to cyber risk: dependency reduction.
+
+**Limitations.** Analog copies cannot restore executable systems or current transactional databases. Their value depends on accurate source records, indexing, physical protection, access controls, and tested retrieval. They can preserve errors or manipulated information already present at capture. Kodak's announcement establishes renewed manufacturing, not quantified production growth, widespread adoption, or causation by specific recent attacks. Supplier and distributor statements are market signals, not independent procurement measurements.
+
+**Comparative context.** Consider [British Library](#78-british-library-ransomware), [Cook County](#68-cook-county-circuit-court-service-disruption), and [CrowdStrike](#79-crowdstrike-channel-file-291-outage) when examining which essential records could remain accessible during digital disruption. These are research comparisons, not claims that these organizations adopted microfilm.
+
+**Research question.** As offensive capabilities advance, will deliberately reducing technological dependency become a more important defensive strategy? Monitor procurement awards, archival standards, offline storage investment, and continuity exercises. Where evidence is available, compare retrieval time, record completeness, confidentiality, and reconciliation outcomes against the existing digital-only baseline.
+
+### December 21, 2026 | From incident recovery to institutional learning
+
+Follow the incident lifecycle from preconditions, compromise, and impact through response, recovery, adaptation, and sustained learning. Distinguish technical restoration from service restoration, backlog clearance, and the resolution of residual harm. A lesson identified in an after-action report is not necessarily a lesson implemented; implementation is not proof of effectiveness.
+
+For follow-up research, distinguish lessons identified, accepted, implemented, validated, and institutionalized. Record dated evidence of each stage where available. Compare baseline performance with subsequent exercises or incidents, accounting for changes in scope and conditions. Do not infer improvement from a new policy, procurement announcement, or absence of reported incidents alone.
+
+Adaptation may extend beyond the affected organization to suppliers, regulators, insurers, professional training, and other institutions. Document these second-order effects as strategic context, distinguishing observed changes from proposed causal explanations. Revisit cases when material evidence becomes available; one-, three-, and five-year reviews may be useful for selected cases with substantial public documentation.
+
+### December 21, 2026 | Comparative recovery and concentrated trust
+
+Compare [HSE](#73-ireland-hse-conti-ransomware), [Dallas](#74-dallas-royal-ransomware), and [British Library](#78-british-library-ransomware) for escalation and recovery constraints. Compare [XZ](#75-xz-utils-backdoor), [Bybit](#80-bybit-safe-wallet-transaction-compromise), and [CrowdStrike](#79-crowdstrike-channel-file-291-outage) for the consequences of shared trust. CrowdStrike is not an attack; its inclusion tests whether continuity controls work independently of cause. [CDK](#81-cdk-global-dealer-systems-outage) illustrates why customer-specific recovery milestones matter. These comparisons are research interpretations, not evidence of a shared actor or mechanism. Record detection-to-intervention time, minimum viable service restoration, and backlog clearance separately when sources support them.
 
 [Institutional acceleration and the limits of hierarchical decision-making](#institutional-acceleration)
 
@@ -3162,6 +3497,9 @@ A review that catches a filing error may earn every minute it takes. A relay tha
 ---
 
 ## Research Candidates Requiring Further Review
+
+- **December 21 candidates:** Vimo, CGI payment systems, CIA OSINT, Canadian government and UK DWP reports require individual source verification. The nine historical priorities were completed as entries 73–81; retain the contemporary candidates outside the completed-entry count pending verification.
+
 
 - **USDA Farm Production and Conservation systems (November 2026):** Internal security-incident reporting and outages affecting farmer payment and loan tools were documented by Nextgov/FCW, with supporting reporting from agricultural media. Hold as a candidate until the USDA publishes more technical details; the access path, data exposure, and attribution remain uncertain. Sources: [Nextgov/FCW, November 19](https://www.nextgov.com/cybersecurity/2026/11/usda-grapples-security-breach-it-staff-take-multiple-systems-offline/417350/), [Reuters, November 20](https://www.reuters.com/legal/litigation/us-department-agriculture-breached-by-hackers-this-week-nbc-news-reports-2026-11-20/).
 - **Financial-provider third-party breaches (November 2026):** Verify each victim company's disclosure, exact service-provider relationship, affected data fields, and distinction from unrelated availability outages before combining accounts or writing an incident entry.
@@ -3266,6 +3604,8 @@ Examples include:
 Do not select incidents merely because they received extensive media attention.
 
 ### For Each Candidate Incident
+
+When evidence permits, document dated response and recovery milestones, residual service impacts, corrective actions, and evidence of subsequent effectiveness. Distinguish recommendations, implementation, validation, and sustained capability. For broader market or institutional adaptation, use strategic commentary rather than a numbered incident unless the incident inclusion criteria are independently met.
 
 Provide the following fields.
 
@@ -3625,10 +3965,17 @@ Keep the current commentary brief. Move each previous dated installment to the s
 3. Cite specific reports; identify the source date, unknown initial access, attribution basis, and any estimates or criminal claims.
 4. Add a malware cross-reference only when the relationship is documented or clearly labeled as a comparison. No matching malware entry is required.
 5. Update the maintenance date. Refresh changing campaign facts separately and date those changes.
+6. Add dated recovery and adaptation findings when supported by evidence. Preserve prior evidence boundaries, distinguish restoration from validated improvement, and keep broader market observations outside the incident count.
 
 For broader tools and research resources, use the separate [Reference Links](https://github.com/recursiveduck/Reference_Links) directory, especially [frameworks and authoritative references](https://github.com/recursiveduck/Reference_Links#cybersecurity-frameworks-standards-and-authoritative-references), [vulnerability research and hardening](https://github.com/recursiveduck/Reference_Links#vulnerability-research-scoring-and-hardening), and [threat intelligence and OSINT](https://github.com/recursiveduck/Reference_Links#threat-intelligence-reputation-and-osint).
 
 ## Review Notes
+
+- **December 21 contextual update:** Added analog resilience and institutional learning commentary, verified Kodak’s announcement and corroborating C&EN reporting, and extended the research and maintenance guidance. Corrected the stale historical candidate list. No numbered incident text or index entries changed.
+
+- **December 21 historical expansion:** Added entries 73–81, preserving all previous numbers and entry text. New sources reviewed at publication-page, advisory, report excerpt, or filing level; full HSE and British Library report PDFs were not independently reviewed in this pass. CrowdStrike is explicitly a non-malicious comparator. Control mappings and lessons are study interpretations. Index now contains 81 entries.
+
+- **December 21 maintenance:** Targeted review of entries 62–69; added entries 70–72 and updated landscape. No material later findings located for U.S.NEXT or Rhysida in this limited search. Earlier entries and historical candidate sources were not comprehensively revalidated. The indexed count is now 72.
 
 - **Substantive correction for review:** Entry 39 now separates the 2023 Hot Topic account attacks from the October 2024 dataset. The original heading anchor is retained for existing links.
 - **Scope clarification for review:** Entry 31 now includes Okta's support-system exclusions; entry 35 distinguishes human MFA from noninteractive service-account controls. Entry 41 labels the complaint as not directly reviewed and keeps the theft and litigation claims qualified.
@@ -3645,3 +3992,5 @@ Original source edition retained: August 8, 2026. Entries 43–54 and associated
 Maintenance update: December 12, 2026. Added entries 63–69 for 69 indexed entries, including a campaign overview. Entries 65–69 use the reporting available on December 12. The earlier cases did not receive a full source review.
 
 [Back to incident index](#incident-index)
+
+Maintenance update: December 21, 2026. Current indexed count: 81. Contextual commentary and longitudinal research guidance updated; no comprehensive revalidation of earlier case sources.
