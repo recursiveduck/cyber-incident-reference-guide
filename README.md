@@ -138,7 +138,6 @@ Listed by the first year shown. Entry numbers remain stable so new cases can be 
 | 68 | [Cook County Circuit Court Service Disruption](#68-cook-county-circuit-court-service-disruption) | Nov–Dec 2026 | Court continuity | Paper filings and phased restoration |
 | 69 | [Rhysida Affiliate and AI Coding Assistance](#69-rhysida-affiliate-and-ai-coding-assistance) | Nov 2026 | Ransomware affiliate | AI assistance alongside familiar control failures |
 | 64 | [Maryland BEACON](#64-maryland-beacon-unemployment-insurance-shutdown) | Dec 2026 | Protective shutdown | New claims paused; alternate certification available |
-
 | 70 | [Kansas Unemployment Insurance Intrusion](#70-kansas-unemployment-insurance-intrusion) | Dec 2026 | Protective shutdown | Claims and payment processing interrupted |
 | 71 | [Missouri Unemployment Insurance Protective Shutdown](#71-missouri-unemployment-insurance-protective-shutdown) | Dec 2026 | Attempted intrusion | Restricted public functions and emergency mobilization |
 | 72 | [Virginia State Agency Intrusions and Containment](#72-virginia-state-agency-intrusions-and-containment) | Dec 2026 | Reported intrusion | Rapid containment; no reported service disruption |
